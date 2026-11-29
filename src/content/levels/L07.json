@@ -1,0 +1,399 @@
+{
+  "id": "L07",
+  "version": 1,
+  "kind": "grid",
+  "workshop": "logistics",
+  "title": "地面会打滑",
+  "intro": [
+    "新车间的地面刚打过蜡，有的地方会打滑。哪里滑、怎么滑，地图上没有，谁也说不清。",
+    "这回来的不是导航芯片，是一个 AGV 学徒：它不看地图，靠一趟一趟试跑来学。你用奖励贴纸告诉它什么是好、什么是坏。"
+  ],
+  "order": [
+    "先把学徒教会：试送 20 趟，要全部送到；",
+    "平均每趟不超过 18 步。"
+  ],
+  "hints": [
+    "什么贴纸都不贴，学徒不知道该去哪儿。先给终点贴上加分。",
+    "贴好之后点“试跑 50 趟”，看每格上的箭头。箭头还没从起点连到装配线，就再试跑几趟。",
+    "终点 +10、每一步 −1，试跑 100 趟，再送检。"
+  ],
+  "debrief": [
+    "AGV 学徒做的是“强化学习”：没有人告诉它该怎么走，它自己试，每做一步得到一个分数（奖励），再按分数调整下一次的做法。",
+    "它给“在这一格朝这个方向走”记一个分数，叫 Q 值；每格的箭头指向 Q 值最高的方向。这种学法叫 Q-Learning。",
+    "试跑时它偶尔故意不照箭头走，这叫“探索”。不探索，它就发现不了外圈那条不打滑的路。",
+    "你没有改学徒的程序，只换了贴纸，它走的路就变了。奖励怎么定，学徒就学成什么样。",
+    "为什么不用导航芯片？因为哪里打滑事先不知道，芯片只能照着地图算。要是打滑的规律已经摸清，把它记进地图重新规划就够了，就像油污区那样。"
+  ],
+  "terms": [
+    "reinforcement-learning",
+    "mdp",
+    "reward",
+    "q-value",
+    "exploration"
+  ],
+  "tags": [
+    "rl",
+    "q-learning"
+  ],
+  "labs": [
+    "Q-Learning导航"
+  ],
+  "map": {
+    "rows": [
+      "...........",
+      "....###....",
+      "....###....",
+      "S.........G",
+      "....###....",
+      "....###....",
+      "..........."
+    ]
+  },
+  "mode": "learn",
+  "learn": {
+    "slick": [
+      37,
+      38,
+      39
+    ],
+    "slipChance": 0.4,
+    "alpha": 0.2,
+    "gamma": 0.95,
+    "epsilon": 0.2,
+    "batch": 50,
+    "maxEpisodes": 500,
+    "episodeCap": 200,
+    "frameEvery": 5,
+    "trips": 20,
+    "tripCap": 60,
+    "seed": "agv-12",
+    "stickers": {
+      "goal": [
+        0,
+        10
+      ],
+      "step": [
+        0,
+        -1
+      ],
+      "bump": [
+        0,
+        -10
+      ]
+    }
+  },
+  "pass": [
+    {
+      "type": "maxAvgSteps",
+      "value": 18
+    }
+  ],
+  "followUps": [
+    {
+      "id": "fragile",
+      "intro": [
+        "学徒学会了。它走的多半是中间那条通道，和照着地图规划出来的一样。",
+        "可是通道里地面打滑，AGV 老往两边的货架上撞。进来时先让“按地图规划”的箭头试送了 20 趟，看看它的碰撞。"
+      ],
+      "order": [
+        "这一批是玻璃罩，经不起撞：",
+        "平均每趟碰撞不超过 0.5 次；",
+        "仍然要全部送到，平均每趟不超过 18 步。"
+      ],
+      "hints": [
+        "学徒只在乎贴纸上的分。没人告诉它“撞了不好”，它就不会去躲。",
+        "给碰撞贴上扣分，再试跑。换了贴纸，学徒要从头学。",
+        "终点 +10、碰撞 −10，试跑 50 趟以上。看箭头是不是改走外圈了。"
+      ],
+      "pass": [
+        {
+          "type": "maxAvgBumps",
+          "value": 0.5
+        },
+        {
+          "type": "maxAvgSteps",
+          "value": 18
+        }
+      ],
+      "start": {
+        "plan": "planned"
+      }
+    }
+  ],
+  "plans": {
+    "planned": {
+      "policy": "planned"
+    },
+    "none": {
+      "stickers": {
+        "goal": 0,
+        "step": 0,
+        "bump": 0
+      },
+      "episodes": 500
+    },
+    "bump-only": {
+      "stickers": {
+        "goal": 0,
+        "step": 0,
+        "bump": -10
+      },
+      "episodes": 500
+    },
+    "goal-step-50": {
+      "stickers": {
+        "goal": 10,
+        "step": -1,
+        "bump": 0
+      },
+      "episodes": 50
+    },
+    "goal-step-100": {
+      "stickers": {
+        "goal": 10,
+        "step": -1,
+        "bump": 0
+      },
+      "episodes": 100
+    },
+    "goal-step-500": {
+      "stickers": {
+        "goal": 10,
+        "step": -1,
+        "bump": 0
+      },
+      "episodes": 500
+    },
+    "all-200": {
+      "stickers": {
+        "goal": 10,
+        "step": -1,
+        "bump": -10
+      },
+      "episodes": 200
+    },
+    "goal-bump-50": {
+      "stickers": {
+        "goal": 10,
+        "step": 0,
+        "bump": -10
+      },
+      "episodes": 50
+    },
+    "too-long": {
+      "stickers": {
+        "goal": 10,
+        "step": -1,
+        "bump": -10
+      },
+      "episodes": 550
+    }
+  },
+  "rating": {
+    "quality": {
+      "metric": "avgSteps",
+      "good": 17,
+      "excellent": 16
+    },
+    "cost": {
+      "metric": "episodes",
+      "good": 200,
+      "excellent": 100
+    }
+  },
+  "ratingNames": {
+    "quality": "路程",
+    "cost": "试跑趟数"
+  },
+  "contract": [
+    {
+      "name": "什么贴纸都不贴，试跑多少趟也学不会",
+      "plan": "none",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "arrive"
+        ]
+      },
+      "expectMetric": {
+        "arrivals": {
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "只贴碰撞扣分也学不会：没有东西指向装配线",
+      "plan": "bump-only",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "arrive"
+        ]
+      },
+      "expectMetric": {
+        "arrivals": {
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "终点加分、每步扣分，只试跑 50 趟还没学会",
+      "plan": "goal-step-50",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "arrive"
+        ]
+      }
+    },
+    {
+      "name": "同样的贴纸试跑 100 趟：全部送到，但每趟要撞 1 次以上",
+      "plan": "goal-step-100",
+      "expect": {
+        "pass": true
+      },
+      "expectMetric": {
+        "avgBumps": {
+          "min": 1
+        }
+      }
+    },
+    {
+      "name": "按地图规划的箭头也能全部送到，也要撞",
+      "plan": "planned",
+      "expect": {
+        "pass": true
+      },
+      "expectMetric": {
+        "avgBumps": {
+          "min": 1
+        }
+      }
+    },
+    {
+      "name": "试跑超过 500 趟不能运行",
+      "plan": "too-long",
+      "expect": {
+        "halted": true,
+        "issues": [
+          "badEpisodes"
+        ]
+      }
+    },
+    {
+      "name": "玻璃罩：按地图规划的箭头撞得太多",
+      "task": "fragile",
+      "plan": "planned",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxAvgBumps"
+        ]
+      }
+    },
+    {
+      "name": "玻璃罩：不贴碰撞，试跑到 500 趟还是撞",
+      "task": "fragile",
+      "plan": "goal-step-500",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxAvgBumps"
+        ]
+      }
+    },
+    {
+      "name": "玻璃罩：三张都贴，试跑 200 趟，改走外圈，不再撞",
+      "task": "fragile",
+      "plan": "all-200",
+      "expect": {
+        "pass": true
+      },
+      "expectMetric": {
+        "avgBumps": {
+          "max": 0.5
+        }
+      }
+    },
+    {
+      "name": "玻璃罩：终点加分、碰撞扣分，50 趟就够，两项评级都是优秀",
+      "task": "fragile",
+      "plan": "goal-bump-50",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "quality": "excellent",
+          "cost": "excellent"
+        }
+      }
+    },
+    {
+      "name": "走外圈平均每趟至少多走 2 步",
+      "task": "fragile",
+      "compare": {
+        "a": "all-200",
+        "b": "goal-step-500",
+        "metric": "avgSteps",
+        "aMinusB": {
+          "min": 2
+        }
+      }
+    },
+    {
+      "name": "只贴终点加分和每步扣分：试跑满 100 趟后，每一档都能过第一张订单",
+      "every": {
+        "stickers": {
+          "goal": 10,
+          "step": -1,
+          "bump": 0
+        },
+        "minEpisodes": 100
+      },
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "玻璃罩：没贴碰撞扣分的，任何一档都过不了",
+      "task": "fragile",
+      "every": {
+        "stickers": {
+          "bump": 0
+        }
+      },
+      "expect": {
+        "pass": false
+      }
+    },
+    {
+      "name": "玻璃罩：三张都贴，试跑满 200 趟后每一档都能过",
+      "task": "fragile",
+      "every": {
+        "stickers": {
+          "goal": 10,
+          "step": -1,
+          "bump": -10
+        },
+        "minEpisodes": 200
+      },
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "玻璃罩：终点加分、碰撞扣分（第三层提示），试跑 50 趟以上每一档都能过",
+      "task": "fragile",
+      "every": {
+        "stickers": {
+          "goal": 10,
+          "step": 0,
+          "bump": -10
+        },
+        "minEpisodes": 50
+      },
+      "expect": {
+        "pass": true
+      }
+    }
+  ]
+}

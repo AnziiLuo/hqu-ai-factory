@@ -1,0 +1,636 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`关卡内容 > Q02 第一道闸门 > 预置生产线的运行结果与快照一致 > Q02@v1@engine1 1`] = `
+{
+  "crack-gate@test1": "pass 漏1 错2 复0 成本0 元件2",
+  "crack-gate@test2": "pass 漏0 错2 复0 成本0 元件2",
+  "crack-gate@test3": "pass 漏0 错0 复0 成本0 元件2",
+  "round-gate@test1": "fail 漏13 错1 复0 成本0 元件2",
+  "round-gate@test2": "fail 漏15 错5 复0 成本0 元件2",
+  "round-gate@test3": "fail 漏14 错3 复0 成本0 元件2",
+}
+`;
+
+exports[`关卡内容 > Q03 预算有限 > 预置生产线的运行结果与快照一致 > Q03@v1@engine1 1`] = `
+{
+  "crack-gate@test1": "fail 漏9 错0 复0 成本5 元件2",
+  "crack-gate@test2": "pass 漏4 错1 复0 成本5 元件2",
+  "crack-gate@test3": "pass 漏3 错1 复0 成本5 元件2",
+  "tray-only@test1": "pass 漏1 错1 复0 成本1 元件2",
+  "tray-only@test2": "pass 漏1 错0 复0 成本1 元件2",
+  "tray-only@test3": "pass 漏0 错3 复0 成本1 元件2",
+  "two-gates@test1": "pass 漏3 错0 复0 成本9 元件4",
+  "two-gates@test2": "pass 漏0 错1 复0 成本9 元件4",
+  "two-gates@test3": "pass 漏1 错3 复0 成本9 元件4",
+}
+`;
+
+exports[`关卡内容 > Q04 学习机到货 > 预置生产线的运行结果与快照一致 > Q04@v1@engine1 1`] = `
+{
+  "learner-all@test1": "pass 漏2 错1 复0 成本10 元件8",
+  "learner-all@test2": "pass 漏0 错0 复0 成本10 元件8",
+  "learner-all@test3": "pass 漏0 错3 复0 成本10 元件8",
+  "learner-crack@test1": "fail 漏10 错0 复0 成本5 元件5",
+  "learner-crack@test2": "pass 漏4 错0 复0 成本5 元件5",
+  "learner-crack@test3": "pass 漏3 错0 复0 成本5 元件5",
+  "learner-two@test1": "pass 漏3 错0 复0 成本9 元件6",
+  "learner-two@test2": "pass 漏1 错0 复0 成本9 元件6",
+  "learner-two@test3": "pass 漏1 错0 复0 成本9 元件6",
+  "ship-all@test1": "fail 漏17 错0 复0 成本0 元件0",
+  "ship-all@test2": "fail 漏10 错0 复0 成本0 元件0",
+  "ship-all@test3": "fail 漏6 错0 复0 成本0 元件0",
+}
+`;
+
+exports[`关卡内容 > Q05 第一张退货单 > 预置生产线的运行结果与快照一致 > Q05@v1@engine1 1`] = `
+{
+  "learner-all@test1": "fail 漏4 错8 复0 成本10 元件8",
+  "learner-all@test2": "fail 漏5 错12 复0 成本10 元件8",
+  "learner-all@test3": "fail 漏5 错10 复0 成本10 元件8",
+  "learner-crack@test1": "fail 漏8 错0 复0 成本5 元件5",
+  "learner-crack@test2": "fail 漏8 错0 复0 成本5 元件5",
+  "learner-crack@test3": "fail 漏8 错0 复0 成本5 元件5",
+  "learner-two@test1": "pass 漏4 错0 复0 成本9 元件6",
+  "learner-two@test2": "pass 漏3 错0 复0 成本9 元件6",
+  "learner-two@test3": "pass 漏3 错0 复0 成本9 元件6",
+}
+`;
+
+exports[`关卡内容 > Q06 越精细越好吗 > 预置生产线的运行结果与快照一致 > Q06@v1@engine1 1`] = `
+{
+  "night-d2@test1": "pass 漏3 错1 复0 成本13 元件9",
+  "night-d2@test2": "pass 漏4 错1 复0 成本13 元件9",
+  "night-d2@test3": "pass 漏2 错1 复0 成本13 元件9",
+  "night-d8@test1": "fail 漏8 错14 复0 成本13 元件33",
+  "night-d8@test2": "fail 漏7 错12 复0 成本13 元件33",
+  "night-d8@test3": "fail 漏4 错10 复0 成本13 元件33",
+}
+`;
+
+exports[`关卡内容 > Q07 只能送检三次 > 预置生产线的运行结果与快照一致 > Q07@v1@engine1 1`] = `
+{
+  "night-d8@test1": "fail 漏8 错14 复0 成本13 元件33",
+  "night-d8@test2": "fail 漏7 错12 复0 成本13 元件33",
+  "night-d8@test3": "fail 漏4 错10 复0 成本13 元件33",
+  "night-two-d2@test1": "pass 漏1 错1 复0 成本9 元件7",
+  "night-two-d2@test2": "pass 漏4 错1 复0 成本9 元件7",
+  "night-two-d2@test3": "pass 漏2 错1 复0 成本9 元件7",
+  "night-two-d8@test1": "fail 漏5 错7 复0 成本9 元件34",
+  "night-two-d8@test2": "fail 漏8 错6 复0 成本9 元件34",
+  "night-two-d8@test3": "pass 漏4 错6 复0 成本9 元件34",
+}
+`;
+
+exports[`关卡内容 > Q08 复核工位只有 28 个名额 > 预置生产线的运行结果与快照一致 > Q08@v1@engine1 1`] = `
+{
+  "band-narrow@test1": "fail 漏2 错2 复0 成本33 元件6",
+  "band-narrow@test2": "fail 漏4 错0 复0 成本49 元件6",
+  "band-narrow@test3": "fail 漏3 错1 复2 成本43 元件6",
+  "band-ref@test1": "pass 漏0 错0 复18 成本27 元件6",
+  "band-ref@test2": "pass 漏0 错0 复21 成本30 元件6",
+  "band-ref@test3": "pass 漏0 错0 复23 成本32 元件6",
+  "manual-review@test1": "pass 漏0 错0 复16 成本25 元件6",
+  "manual-review@test2": "pass 漏0 错0 复24 成本33 元件6",
+  "manual-review@test3": "pass 漏0 错0 复19 成本28 元件6",
+  "review-all@test1": "fail 漏0 错0 复80 成本80 元件0",
+  "review-all@test2": "fail 漏0 错0 复80 成本80 元件0",
+  "review-all@test3": "fail 漏0 错0 复80 成本80 元件0",
+}
+`;
+
+exports[`关卡内容 > Q09 复检单接进车间 > 预置生产线的运行结果与快照一致 > Q09@v1@engine1 1`] = `
+{
+  "band-recheck@test1": "停线:missingReading",
+  "band-recheck@test2": "停线:missingReading",
+  "band-recheck@test3": "停线:missingReading",
+  "band-ref@test1": "pass 漏0 错0 复18 成本27 元件6",
+  "band-ref@test2": "pass 漏0 错0 复21 成本30 元件6",
+  "band-ref@test3": "pass 漏0 错0 复23 成本32 元件6",
+}
+`;
+
+exports[`拆机关的关卡内容 > D01 斜着切 > 预置方案的运行结果与快照一致 > D01@v1@engine1 1`] = `
+{
+  "double@main": "pass 试产：判错 0（放错 0、错拦 0）、复核 0，共 30 件；验收：判错 0（放错 0、错拦 0）、复核 0，共 24 件",
+  "double@smooth": "fail 试产：判错 3（放错 2、错拦 1）、复核 0，共 34 件；验收：判错 3（放错 2、错拦 1）、复核 0，共 30 件",
+  "flat@main": "fail 试产：判错 11（放错 11、错拦 0）、复核 0，共 30 件；验收：判错 8（放错 5、错拦 3）、复核 0，共 24 件",
+  "flat@smooth": "fail 试产：判错 9（放错 7、错拦 2）、复核 0，共 34 件；验收：判错 8（放错 6、错拦 2）、复核 0，共 30 件",
+  "plain-hole@main": "fail 试产：判错 11（放错 11、错拦 0）、复核 0，共 30 件；验收：判错 8（放错 5、错拦 3）、复核 0，共 24 件",
+  "plain-hole@smooth": "halted 没有运行（unitNotAllowed）",
+  "plain-shaft@main": "fail 试产：判错 11（放错 4、错拦 7）、复核 0，共 30 件；验收：判错 10（放错 6、错拦 4）、复核 0，共 24 件",
+  "plain-shaft@smooth": "halted 没有运行（unitNotAllowed）",
+  "reference@main": "pass 试产：判错 0（放错 0、错拦 0）、复核 0，共 30 件；验收：判错 0（放错 0、错拦 0）、复核 0，共 24 件",
+  "reference@smooth": "fail 试产：判错 3（放错 2、错拦 1）、复核 0，共 34 件；验收：判错 3（放错 2、错拦 1）、复核 0，共 30 件",
+  "shifted@main": "fail 试产：判错 10（放错 10、错拦 0）、复核 0，共 30 件；验收：判错 9（放错 9、错拦 0）、复核 0，共 24 件",
+  "shifted@smooth": "fail 试产：判错 16（放错 16、错拦 0）、复核 0，共 34 件；验收：判错 10（放错 10、错拦 0）、复核 0，共 30 件",
+  "smooth-narrow@main": "halted 没有运行（smoothNotAllowed）",
+  "smooth-narrow@smooth": "fail 试产：判错 2（放错 2、错拦 0）、复核 1，共 34 件；验收：判错 1（放错 1、错拦 0）、复核 4，共 30 件",
+  "smooth-ref@main": "halted 没有运行（smoothNotAllowed）",
+  "smooth-ref@smooth": "pass 试产：判错 0（放错 0、错拦 0）、复核 10，共 34 件；验收：判错 0（放错 0、错拦 0）、复核 9，共 30 件 {"cost":"excellent"}",
+  "smooth-wide@main": "halted 没有运行（smoothNotAllowed）",
+  "smooth-wide@smooth": "fail 试产：判错 0（放错 0、错拦 0）、复核 29，共 34 件；验收：判错 0（放错 0、错拦 0）、复核 22，共 30 件",
+}
+`;
+
+exports[`拆机关的关卡内容 > D02 两刀夹住 > 预置方案的运行结果与快照一致 > D02@v1@engine1 1`] = `
+{
+  "blank@main": "fail 试产：判错 18（放错 18、错拦 0）、复核 0，共 36 件；验收：判错 14（放错 14、错拦 0）、复核 0，共 28 件",
+  "either@main": "fail 试产：判错 18（放错 18、错拦 0）、复核 0，共 36 件；验收：判错 14（放错 14、错拦 0）、复核 0，共 28 件",
+  "one-line@main": "fail 试产：判错 9（放错 9、错拦 0）、复核 0，共 36 件；验收：判错 7（放错 7、错拦 0）、复核 0，共 28 件",
+  "reference-linear@main": "fail 试产：判错 18（放错 18、错拦 0）、复核 0，共 36 件；验收：判错 14（放错 14、错拦 0）、复核 0，共 28 件",
+  "reference@main": "pass 试产：判错 0（放错 0、错拦 0）、复核 0，共 36 件；验收：判错 0（放错 0、错拦 0）、复核 0，共 28 件",
+  "swapped@main": "pass 试产：判错 0（放错 0、错拦 0）、复核 0，共 36 件；验收：判错 0（放错 0、错拦 0）、复核 0，共 28 件",
+}
+`;
+
+exports[`拆机关的关卡内容 > D03 让它自己调 > 预置方案的运行结果与快照一致 > D03@v1@engine1 1`] = `
+{
+  "big@main": "fail 试产：判错 15（放错 15、错拦 0）、复核 0，共 30 件；验收：判错 12（放错 12、错拦 0）、复核 0，共 24 件；步长 100、起点 3，训练 2000 轮，损失 0.1425",
+  "big@trap": "halted 没有运行（badKnob）",
+  "fresh@main": "fail 试产：判错 15（放错 0、错拦 15）、复核 0，共 30 件；验收：判错 12（放错 0、错拦 12）、复核 0，共 24 件；步长 0.3、起点 3，训练 0 轮，损失 0.1329",
+  "fresh@trap": "halted 没有运行（badKnob）",
+  "off-grid@main": "halted 没有运行（badKnob）",
+  "off-grid@trap": "halted 没有运行（badKnob）",
+  "one-batch@main": "fail 试产：判错 5（放错 5、错拦 0）、复核 0，共 30 件；验收：判错 4（放错 4、错拦 0）、复核 0，共 24 件；步长 3、起点 3，训练 250 轮，损失 0.0823",
+  "one-batch@trap": "fail 试产：判错 5（放错 5、错拦 0）、复核 0，共 30 件；验收：判错 4（放错 4、错拦 0）、复核 0，共 24 件；步长 3、起点 3，训练 250 轮，损失 0.0823",
+  "reference-full@main": "pass 试产：判错 0（放错 0、错拦 0）、复核 0，共 30 件；验收：判错 0（放错 0、错拦 0）、复核 0，共 24 件；步长 3、起点 3，训练 2000 轮，损失 0.0007",
+  "reference-full@trap": "fail 试产：判错 0（放错 0、错拦 0）、复核 0，共 30 件；验收：判错 0（放错 0、错拦 0）、复核 0，共 24 件；步长 3、起点 3，训练 2000 轮，损失 0.0007",
+  "reference@main": "pass 试产：判错 0（放错 0、错拦 0）、复核 0，共 30 件；验收：判错 0（放错 0、错拦 0）、复核 0，共 24 件；步长 3、起点 3，训练 1000 轮，损失 0.0019",
+  "reference@trap": "fail 试产：判错 0（放错 0、错拦 0）、复核 0，共 30 件；验收：判错 0（放错 0、错拦 0）、复核 0，共 24 件；步长 3、起点 3，训练 1000 轮，损失 0.0019",
+  "slow@main": "fail 试产：判错 10（放错 8、错拦 2）、复核 0，共 30 件；验收：判错 8（放错 8、错拦 0）、复核 0，共 24 件；步长 0.3、起点 3，训练 2000 轮，损失 0.1007",
+  "slow@trap": "halted 没有运行（badKnob）",
+  "stuck-big@main": "fail 试产：判错 15（放错 15、错拦 0）、复核 0，共 30 件；验收：判错 12（放错 12、错拦 0）、复核 0，共 24 件；步长 100、起点 1，训练 2000 轮，损失 0.2498",
+  "stuck-big@trap": "halted 没有运行（badKnob）",
+  "stuck-other@main": "fail 试产：判错 8（放错 0、错拦 8）、复核 0，共 30 件；验收：判错 13（放错 3、错拦 10）、复核 0，共 24 件；步长 3、起点 2，训练 2000 轮，损失 0.0942",
+  "stuck-other@trap": "pass 试产：判错 8（放错 0、错拦 8）、复核 0，共 30 件；验收：判错 13（放错 3、错拦 10）、复核 0，共 24 件；步长 3、起点 2，训练 2000 轮，损失 0.0942",
+  "stuck-short@main": "fail 试产：判错 8（放错 0、错拦 8）、复核 0，共 30 件；验收：判错 13（放错 3、错拦 10）、复核 0，共 24 件；步长 3、起点 1，训练 1750 轮，损失 0.0955",
+  "stuck-short@trap": "fail 试产：判错 8（放错 0、错拦 8）、复核 0，共 30 件；验收：判错 13（放错 3、错拦 10）、复核 0，共 24 件；步长 3、起点 1，训练 1750 轮，损失 0.0955",
+  "stuck-slow@main": "fail 试产：判错 12（放错 4、错拦 8）、复核 0，共 30 件；验收：判错 16（放错 6、错拦 10）、复核 0，共 24 件；步长 0.3、起点 1，训练 2000 轮，损失 0.1157",
+  "stuck-slow@trap": "halted 没有运行（badKnob）",
+  "stuck@main": "fail 试产：判错 8（放错 0、错拦 8）、复核 0，共 30 件；验收：判错 13（放错 3、错拦 10）、复核 0，共 24 件；步长 3、起点 1，训练 2000 轮，损失 0.0946",
+  "stuck@trap": "pass 试产：判错 8（放错 0、错拦 8）、复核 0，共 30 件；验收：判错 13（放错 3、错拦 10）、复核 0，共 24 件；步长 3、起点 1，训练 2000 轮，损失 0.0946",
+  "untrained@main": "fail 试产：判错 15（放错 0、错拦 15）、复核 0，共 30 件；验收：判错 12（放错 0、错拦 12）、复核 0，共 24 件；步长 3、起点 3，训练 0 轮，损失 0.1329",
+  "untrained@trap": "fail 试产：判错 15（放错 0、错拦 15）、复核 0，共 30 件；验收：判错 12（放错 0、错拦 12）、复核 0，共 24 件；步长 3、起点 3，训练 0 轮，损失 0.1329",
+}
+`;
+
+exports[`控制中心的关卡内容 > C01 换产品 > 预置方案的运行结果与快照一致 > C01@v1@engine1 1`] = `
+{
+  "check-quality@main": "fail quality:revalidate✗ energy:reuse✓ logistics:reuse✓；不达标 1、没验证 0、类型判错 0、改造成本 1",
+  "rebuild-all@main": "pass quality:rebuild✓ energy:rebuild✓ logistics:rebuild✓；不达标 0、没验证 0、类型判错 0、改造成本 9 {"cost":"pass"}",
+  "reference@main": "pass quality:rebuild✓ energy:reuse✓ logistics:reuse✓；不达标 0、没验证 0、类型判错 0、改造成本 3 {"cost":"excellent"}",
+  "reuse-all@main": "fail quality:reuse✗ energy:reuse✓ logistics:reuse✓；不达标 1、没验证 1、类型判错 0、改造成本 0",
+}
+`;
+
+exports[`控制中心的关卡内容 > C02 扩产 > 预置方案的运行结果与快照一致 > C02@v1@engine1 1`] = `
+{
+  "check-both@main": "fail quality:reuse✓ energy:revalidate✗ logistics:revalidate✓；不达标 1、没验证 0、类型判错 0、改造成本 2",
+  "rebuild-all@main": "pass quality:rebuild✓ energy:rebuild✓ logistics:rebuild✓；不达标 0、没验证 0、类型判错 0、改造成本 9 {"cost":"pass"}",
+  "rebuild-two@main": "pass quality:reuse✓ energy:rebuild✓ logistics:rebuild✓；不达标 0、没验证 0、类型判错 0、改造成本 6 {"cost":"good"}",
+  "reference@main": "pass quality:reuse✓ energy:rebuild✓ logistics:revalidate✓；不达标 0、没验证 0、类型判错 0、改造成本 4 {"cost":"excellent"}",
+  "reuse-all@main": "fail quality:reuse✓ energy:reuse✗ logistics:reuse✓；不达标 1、没验证 2、类型判错 0、改造成本 0",
+}
+`;
+
+exports[`控制中心的关卡内容 > C03 独立交付 > 预置方案的运行结果与快照一致 > C03@v1@engine1 1`] = `
+{
+  "greedy@main": "fail inspect:rebuild✓ power:rebuild✗ route:rebuild✗；不达标 2、没验证 0、类型判错 0、改造成本 9",
+  "post-hoc@main": "fail inspect:rebuild✗ power:revalidate✓ route:rebuild✓；不达标 1、没验证 0、类型判错 0、改造成本 7",
+  "rebuild-all@main": "pass inspect:rebuild✓ power:rebuild✓ route:rebuild✓；不达标 0、没验证 0、类型判错 0、改造成本 9 {"cost":"pass"}",
+  "reference@main": "pass inspect:rebuild✓ power:revalidate✓ route:rebuild✓；不达标 0、没验证 0、类型判错 0、改造成本 7 {"cost":"excellent"}",
+  "reuse-all@main": "fail inspect:reuse✗ power:reuse✓ route:reuse✗；不达标 2、没验证 3、类型判错 0、改造成本 0",
+  "wrong-types@main": "fail inspect:rebuild✓ power:revalidate✓ route:rebuild✓；不达标 0、没验证 0、类型判错 2、改造成本 7",
+}
+`;
+
+exports[`物流区的关卡内容 > L01 手动送一趟 > 预置方案的运行结果与快照一致 > L01@v1@engine1 1`] = `
+{
+  "bumpy@main": "pass 16 步、耗时 16、探查 0 格、最少 16 步、最省时 16、碰撞 2 次 {"quality":"excellent","cost":"good"}",
+  "shortest@main": "pass 16 步、耗时 16、探查 0 格、最少 16 步、最省时 16 {"quality":"excellent","cost":"excellent"}",
+  "stuck@main": "fail 没有到达；探查 0 格",
+  "wander@main": "pass 18 步、耗时 18、探查 0 格、最少 16 步、最省时 16 {"quality":"good","cost":"excellent"}",
+}
+`;
+
+exports[`物流区的关卡内容 > L02 铺开找 > 预置方案的运行结果与快照一致 > L02@v1@engine1 1`] = `
+{
+  "by-the-book@main": "pass 8 步、耗时 8、探查 21 格、最少 8 步、最省时 8 {"quality":"excellent"}",
+  "careless@main": "pass 8 步、耗时 8、探查 21 格、最少 8 步、最省时 8、点错 2 次 {"quality":"good"}",
+  "half-way@main": "fail 没有到达；探查 6 格",
+}
+`;
+
+exports[`物流区的关卡内容 > L03 一条道走到黑 > 预置方案的运行结果与快照一致 > L03@v2@engine1 1`] = `
+{
+  "bfs@main": "fail 10 步、耗时 10、探查 38 格、最少 10 步、最省时 10",
+  "bfs@short": "pass 10 步、耗时 10、探查 38 格、最少 10 步、最省时 10",
+  "bfs@snare": "halted 没有运行（chipNotAllowed）",
+  "dfs@main": "pass 14 步、耗时 14、探查 15 格、最少 10 步、最省时 10",
+  "dfs@short": "fail 14 步、耗时 14、探查 15 格、最少 10 步、最省时 10",
+  "dfs@snare": "fail 14 步、耗时 14、探查 15 格、最少 10 步、最省时 10",
+  "one-wall@main": "halted 没有运行（tooManyWalls）",
+  "one-wall@short": "halted 没有运行（tooManyWalls）",
+  "one-wall@snare": "fail 14 步、耗时 14、探查 22 格、最少 10 步、最省时 10、障碍 1 个",
+  "sealed@main": "halted 没有运行（tooManyWalls）",
+  "sealed@short": "halted 没有运行（tooManyWalls）",
+  "sealed@snare": "fail 没有到达；探查 43 格",
+  "three@main": "halted 没有运行（tooManyWalls）",
+  "three@short": "halted 没有运行（tooManyWalls）",
+  "three@snare": "pass 14 步、耗时 14、探查 43 格、最少 14 步、最省时 14、障碍 3 个 {"simplicity":"good"}",
+  "too-many@main": "halted 没有运行（tooManyWalls）",
+  "too-many@short": "halted 没有运行（tooManyWalls）",
+  "too-many@snare": "halted 没有运行（tooManyWalls）",
+  "two@main": "halted 没有运行（tooManyWalls）",
+  "two@short": "halted 没有运行（tooManyWalls）",
+  "two@snare": "pass 26 步、耗时 26、探查 35 格、最少 14 步、最省时 14、障碍 2 个 {"simplicity":"excellent"}",
+}
+`;
+
+exports[`物流区的关卡内容 > L04 朝着目标冲 > 预置方案的运行结果与快照一致 > L04@v2@engine1 1`] = `
+{
+  "bfs@main": "fail 10 步、耗时 10、探查 60 格、最少 10 步、最省时 10",
+  "bfs@trap": "halted 没有运行（chipNotAllowed）",
+  "eight@main": "halted 没有运行（tooManyWalls）",
+  "eight@trap": "pass 28 步、耗时 28、探查 48 格、最少 16 步、最省时 16、障碍 8 个 {"simplicity":"pass"}",
+  "greedy@main": "pass 10 步、耗时 10、探查 11 格、最少 10 步、最省时 10",
+  "greedy@trap": "fail 10 步、耗时 10、探查 11 格、最少 10 步、最省时 10",
+  "one-wall@main": "halted 没有运行（tooManyWalls）",
+  "one-wall@trap": "fail 12 步、耗时 12、探查 13 格、最少 12 步、最省时 12、障碍 1 个",
+  "sealed@main": "halted 没有运行（tooManyWalls）",
+  "sealed@trap": "fail 没有到达；探查 1 格",
+  "three@main": "halted 没有运行（tooManyWalls）",
+  "three@trap": "pass 16 步、耗时 16、探查 17 格、最少 12 步、最省时 12、障碍 3 个 {"simplicity":"excellent"}",
+  "too-many@main": "halted 没有运行（tooManyWalls）",
+  "too-many@trap": "halted 没有运行（tooManyWalls）",
+}
+`;
+
+exports[`物流区的关卡内容 > L05 两头都算 > 预置方案的运行结果与快照一致 > L05@v2@engine1 1`] = `
+{
+  "astar@main": "pass 12 步、耗时 12、探查 18 格、最少 12 步、最省时 12",
+  "bfs@main": "fail 12 步、耗时 12、探查 52 格、最少 12 步、最省时 12",
+  "dfs@main": "fail 18 步、耗时 18、探查 22 格、最少 12 步、最省时 12",
+  "greedy@main": "fail 18 步、耗时 18、探查 21 格、最少 12 步、最省时 12",
+  "spent@main": "fail 12 步、耗时 12、探查 52 格、最少 12 步、最省时 12",
+}
+`;
+
+exports[`物流区的关卡内容 > L06 油污区 > 预置方案的运行结果与快照一致 > L06@v2@engine1 1`] = `
+{
+  "astar-flat@main": "pass 14 步、耗时 14、探查 27 格、最少 10 步、最省时 14",
+  "astar-flat@rush": "fail 14 步、耗时 14、探查 27 格、最少 10 步、最省时 14",
+  "astar-flat@spill": "halted 没有运行（chipNotAllowed）",
+  "astar-oil@main": "fail 10 步、耗时 16、探查 11 格、最少 10 步、最省时 14",
+  "astar-oil@rush": "pass 10 步、耗时 16、探查 11 格、最少 10 步、最省时 14",
+  "astar-oil@spill": "halted 没有运行（chipNotAllowed）",
+  "astar-zero@main": "fail 14 步、耗时 14、探查 67 格、最少 10 步、最省时 14",
+  "astar-zero@rush": "fail 14 步、耗时 14、探查 67 格、最少 10 步、最省时 14",
+  "astar-zero@spill": "halted 没有运行（chipNotAllowed）",
+  "bfs@main": "fail 10 步、耗时 16、探查 57 格、最少 10 步、最省时 14",
+  "bfs@rush": "fail 10 步、耗时 16、探查 57 格、最少 10 步、最省时 14",
+  "bfs@spill": "fail 10 步、耗时 10、探查 57 格、最少 10 步、最省时 10",
+  "spill-aside@main": "halted 没有运行（tooManyOils、badOil）",
+  "spill-aside@rush": "halted 没有运行（tooManyOils、badOil）",
+  "spill-aside@spill": "fail 10 步、耗时 10、探查 57 格、最少 10 步、最省时 10、倒油污 3 格",
+  "spill-four@main": "halted 没有运行（tooManyOils、badOil）",
+  "spill-four@rush": "halted 没有运行（tooManyOils、badOil）",
+  "spill-four@spill": "pass 10 步、耗时 18、探查 57 格、最少 10 步、最省时 12、倒油污 4 格 {"simplicity":"good"}",
+  "spill-on-start@main": "halted 没有运行（tooManyOils、badOil）",
+  "spill-on-start@rush": "halted 没有运行（tooManyOils、badOil）",
+  "spill-on-start@spill": "halted 没有运行（badOil）",
+  "spill-one@main": "halted 没有运行（tooManyOils、badOil）",
+  "spill-one@rush": "halted 没有运行（tooManyOils、badOil）",
+  "spill-one@spill": "fail 10 步、耗时 12、探查 57 格、最少 10 步、最省时 12、倒油污 1 格",
+  "spill-three@main": "halted 没有运行（tooManyOils、badOil）",
+  "spill-three@rush": "halted 没有运行（tooManyOils、badOil）",
+  "spill-three@spill": "pass 10 步、耗时 16、探查 57 格、最少 10 步、最省时 12、倒油污 3 格 {"simplicity":"excellent"}",
+  "spill-too-many@main": "halted 没有运行（tooManyOils、badOil）",
+  "spill-too-many@rush": "halted 没有运行（tooManyOils、badOil）",
+  "spill-too-many@spill": "halted 没有运行（tooManyOils）",
+  "spill-two@main": "halted 没有运行（tooManyOils、badOil）",
+  "spill-two@rush": "halted 没有运行（tooManyOils、badOil）",
+  "spill-two@spill": "fail 10 步、耗时 14、探查 57 格、最少 10 步、最省时 12、倒油污 2 格",
+}
+`;
+
+exports[`物流区的关卡内容 > L07 地面会打滑 > 预置方案的运行结果与快照一致 > L07@v1@engine1 1`] = `
+{
+  "all-200@fragile": "pass 试跑 200 趟、送到 20/20 趟、平均 16 步、平均碰撞 0 次 {"quality":"excellent","cost":"good"}",
+  "all-200@main": "pass 试跑 200 趟、送到 20/20 趟、平均 16 步、平均碰撞 0 次",
+  "bump-only@fragile": "fail 试跑 500 趟、送到 0/20 趟、平均 60 步、平均碰撞 0 次",
+  "bump-only@main": "fail 试跑 500 趟、送到 0/20 趟、平均 60 步、平均碰撞 0 次",
+  "goal-bump-50@fragile": "pass 试跑 50 趟、送到 20/20 趟、平均 16 步、平均碰撞 0 次 {"quality":"excellent","cost":"excellent"}",
+  "goal-bump-50@main": "pass 试跑 50 趟、送到 20/20 趟、平均 16 步、平均碰撞 0 次",
+  "goal-step-100@fragile": "fail 试跑 100 趟、送到 20/20 趟、平均 11.75 步、平均碰撞 1.75 次",
+  "goal-step-100@main": "pass 试跑 100 趟、送到 20/20 趟、平均 11.75 步、平均碰撞 1.75 次",
+  "goal-step-500@fragile": "fail 试跑 500 趟、送到 20/20 趟、平均 11.75 步、平均碰撞 1.75 次",
+  "goal-step-500@main": "pass 试跑 500 趟、送到 20/20 趟、平均 11.75 步、平均碰撞 1.75 次",
+  "goal-step-50@fragile": "fail 试跑 50 趟、送到 0/20 趟、平均 60 步、平均碰撞 56 次",
+  "goal-step-50@main": "fail 试跑 50 趟、送到 0/20 趟、平均 60 步、平均碰撞 56 次",
+  "none@fragile": "fail 试跑 500 趟、送到 0/20 趟、平均 0 步、平均碰撞 0 次",
+  "none@main": "fail 试跑 500 趟、送到 0/20 趟、平均 0 步、平均碰撞 0 次",
+  "planned@fragile": "fail 按地图规划、送到 20/20 趟、平均 11.75 步、平均碰撞 1.75 次",
+  "planned@main": "pass 按地图规划、送到 20/20 趟、平均 11.75 步、平均碰撞 1.75 次",
+  "too-long@fragile": "halted 没有运行（badEpisodes）",
+  "too-long@main": "halted 没有运行（badEpisodes）",
+}
+`;
+
+exports[`物流区的关卡内容 > L08 原地打转 > 预置方案的运行结果与快照一致 > L08@v1@engine1 1`] = `
+{
+  "night-shift@main": "fail 试跑 200 趟、送到 0/20 趟、平均 60 步、平均碰撞 0 次、平均充电 28 次",
+  "no-charge-100@main": "pass 试跑 100 趟、送到 20/20 趟、平均 10 步、平均碰撞 0 次、平均充电 0 次 {"cost":"excellent"}",
+  "small-charge-200@main": "pass 试跑 200 趟、送到 20/20 趟、平均 10 步、平均碰撞 0 次、平均充电 0 次 {"cost":"good"}",
+  "small-charge-free-steps@main": "fail 试跑 200 趟、送到 0/20 趟、平均 60 步、平均碰撞 0 次、平均充电 28 次",
+}
+`;
+
+exports[`物流区的关卡内容 > L09 上岗考核 > 预置方案的运行结果与快照一致 > L09@v1@engine1 1`] = `
+{
+  "fence-200@fence": "pass 试跑 200 趟（装了护栏）、送到 50/50 趟、平均 15.48 步、平均碰撞 0 次、闯进禁行区：试跑时 0 趟、试送时 0 趟 {"cost":"excellent"}",
+  "fence-200@main": "halted 没有运行（fenceNotAllowed）",
+  "fence-300@fence": "pass 试跑 300 趟（装了护栏）、送到 50/50 趟、平均 14.68 步、平均碰撞 0 次、闯进禁行区：试跑时 0 趟、试送时 0 趟 {"cost":"good"}",
+  "fence-300@main": "halted 没有运行（fenceNotAllowed）",
+  "old-way@fence": "fail 试跑 300 趟、送到 50/50 趟、平均 11.52 步、平均碰撞 0 次、闯进禁行区：试跑时 293 趟、试送时 50 趟",
+  "old-way@main": "fail 试跑 300 趟、送到 50/50 趟、平均 11.52 步、平均碰撞 0 次、闯进禁行区：试跑时 293 趟、试送时 50 趟",
+  "penalty-300@fence": "fail 试跑 300 趟、送到 50/50 趟、平均 15.24 步、平均碰撞 0 次、闯进禁行区：试跑时 72 趟、试送时 0 趟",
+  "penalty-300@main": "pass 试跑 300 趟、送到 50/50 趟、平均 15.24 步、平均碰撞 0 次、闯进禁行区：试跑时 72 趟、试送时 0 趟",
+}
+`;
+
+exports[`维修站的关卡内容 > M01 九成准确率 > 预置方案的运行结果与快照一致 > M01@v1@engine1 1`] = `
+{
+  "all-run@catch": "fail 历史：漏 10、误报 0、准确率 90%；送检：漏 10、误报 0、准确率 90%；0 道闸门",
+  "all-run@main": "pass 历史：漏 10、误报 0、准确率 90%；送检：漏 10、误报 0、准确率 90%；0 道闸门",
+  "all-stop@catch": "fail 历史：漏 0、误报 90、准确率 10%；送检：漏 0、误报 90、准确率 10%；0 道闸门",
+  "all-stop@main": "fail 历史：漏 0、误报 90、准确率 10%；送检：漏 0、误报 90、准确率 10%；0 道闸门",
+  "temp-gate@catch": "fail 历史：漏 9、误报 1、准确率 90%；送检：漏 9、误报 1、准确率 90%；1 道闸门",
+  "temp-gate@main": "pass 历史：漏 9、误报 1、准确率 90%；送检：漏 9、误报 1、准确率 90%；1 道闸门",
+  "two-gates@catch": "halted 没有运行（tooManyGates）",
+  "two-gates@main": "halted 没有运行（tooManyGates）",
+  "vib-gate@catch": "pass 历史：漏 1、误报 1、准确率 98%；送检：漏 1、误报 1、准确率 98%；1 道闸门 {"quality":"excellent"}",
+  "vib-gate@main": "pass 历史：漏 1、误报 1、准确率 98%；送检：漏 1、误报 1、准确率 98%；1 道闸门",
+}
+`;
+
+exports[`维修站的关卡内容 > M02 师傅的口诀 > 预置方案的运行结果与快照一致 > M02@v1@engine1 1`] = `
+{
+  "all-run@main": "fail 历史：漏 21、误报 0、准确率 79%；送检：漏 26、误报 0、准确率 74%；0 道闸门",
+  "four-gates@main": "halted 没有运行（tooManyGates）",
+  "mantra@main": "pass 历史：漏 0、误报 0、准确率 100%；送检：漏 0、误报 0、准确率 100%；3 道闸门 {"quality":"excellent"}",
+  "vib-cur@main": "fail 历史：漏 0、误报 12、准确率 88%；送检：漏 0、误报 6、准确率 94%；2 道闸门",
+  "vib-only@main": "fail 历史：漏 8、误报 0、准确率 92%；送检：漏 14、误报 0、准确率 86%；1 道闸门",
+  "vib-temp@main": "fail 历史：漏 0、误报 10、准确率 90%；送检：漏 0、误报 13、准确率 87%；2 道闸门",
+}
+`;
+
+exports[`维修站的关卡内容 > M03 让机器自己分 > 预置方案的运行结果与快照一致 > M03@v1@engine1 1`] = `
+{
+  "half@main": "fail 历史：漏 0、误报 0、准确率 100%；送检：漏 0、误报 0、准确率 100%；猜对 1/3 道，猜错 0 次，学习机选的是 vib→temp→cur",
+  "none@main": "fail 历史：漏 0、误报 0、准确率 100%；送检：漏 0、误报 0、准确率 100%；猜对 0/3 道，猜错 0 次，学习机选的是 vib→temp→cur",
+  "right@main": "pass 历史：漏 0、误报 0、准确率 100%；送检：漏 0、误报 0、准确率 100%；猜对 3/3 道，猜错 0 次，学习机选的是 vib→temp→cur {"quality":"excellent"}",
+  "stumble@main": "pass 历史：漏 0、误报 0、准确率 100%；送检：漏 0、误报 0、准确率 100%；猜对 3/3 道，猜错 2 次，学习机选的是 vib→temp→cur {"quality":"good"}",
+}
+`;
+
+exports[`维修站的关卡内容 > M04 三个臭皮匠 > 预置方案的运行结果与快照一致 > M04@v2@engine1 1`] = `
+{
+  "eight@main": "halted 没有运行（badSize）",
+  "empty@main": "halted 没有运行（emptyMachine）",
+  "five@main": "pass 历史：漏 3、误报 1、准确率 95%；送检：漏 3、误报 11、准确率 82.5%；5 台投票（各抓第 0、0、0、0、0 把），换数据重新训练各判错 14/20/15/15/16/19/18/13/16/19 台 {"cost":"excellent"}",
+  "four@main": "fail 历史：漏 3、误报 1、准确率 95%；送检：漏 4、误报 10、准确率 82.5%；4 台投票（各抓第 0、0、0、0 把），换数据重新训练各判错 14/19/15/16/20/21/18/13/13/20 台",
+  "one@main": "fail 历史：漏 1、误报 3、准确率 95%；送检：漏 4、误报 10、准确率 82.5%；1 台投票（各抓第 0 把），换数据重新训练各判错 14/21/17/14/17/23/24/20/18/19 台",
+  "regrab@main": "fail 历史：漏 6、误报 0、准确率 92.5%；送检：漏 5、误报 9、准确率 82.5%；1 台投票（各抓第 3 把），换数据重新训练各判错 14/21/17/14/17/23/24/20/18/19 台",
+  "seven@main": "pass 历史：漏 2、误报 1、准确率 96.3%；送检：漏 3、误报 11、准确率 82.5%；7 台投票（各抓第 0、0、0、0、0、0、0 把），换数据重新训练各判错 14/16/14/19/15/18/15/16/15/18 台 {"cost":"pass"}",
+  "six@main": "pass 历史：漏 3、误报 1、准确率 95%；送检：漏 3、误报 11、准确率 82.5%；6 台投票（各抓第 0、0、0、0、0、0 把），换数据重新训练各判错 14/16/14/16/12/18/18/12/16/18 台 {"cost":"good"}",
+  "three@main": "fail 历史：漏 2、误报 1、准确率 96.3%；送检：漏 4、误报 10、准确率 82.5%；3 台投票（各抓第 0、0、0 把），换数据重新训练各判错 14/21/15/15/16/20/19/21/14/20 台",
+  "two@main": "fail 历史：漏 6、误报 0、准确率 92.5%；送检：漏 5、误报 7、准确率 85%；2 台投票（各抓第 0、0 把），换数据重新训练各判错 12/20/16/14/17/23/19/21/12/19 台",
+}
+`;
+
+exports[`维修站的关卡内容 > M05 专攻疑难 > 预置方案的运行结果与快照一致 > M05@v2@engine1 1`] = `
+{
+  "relay-3@main": "fail 历史：漏 0、误报 7、准确率 91.3%；送检：漏 4、误报 7、准确率 81.7%；接力 3 台，逐台之后送检判错 13/13/11",
+  "relay-5@main": "pass 历史：漏 0、误报 0、准确率 100%；送检：漏 4、误报 2、准确率 90%；接力 5 台，逐台之后送检判错 13/13/11/9/6 {"cost":"excellent"}",
+  "relay-7@main": "pass 历史：漏 0、误报 0、准确率 100%；送检：漏 4、误报 2、准确率 90%；接力 7 台，逐台之后送检判错 13/13/11/9/6/6/6 {"cost":"pass"}",
+  "relay-8@main": "halted 没有运行（badRounds）",
+  "relay-enough@main": "pass 历史：漏 0、误报 0、准确率 100%；送检：漏 4、误报 2、准确率 90%；接力 5 台，逐台之后送检判错 13/13/11/9/6 {"cost":"excellent"}",
+  "single@main": "fail 历史：漏 4、误报 5、准确率 88.8%；送检：漏 7、误报 6、准确率 78.3%；接力 1 台，逐台之后送检判错 13",
+  "vote-3@main": "fail 历史：漏 4、误报 5、准确率 88.8%；送检：漏 7、误报 6、准确率 78.3%；投票 3 台，逐台之后送检判错 13/13/13",
+  "vote-7@main": "fail 历史：漏 4、误报 5、准确率 88.8%；送检：漏 7、误报 6、准确率 78.3%；投票 7 台，逐台之后送检判错 13/13/13/13/13/13/13",
+}
+`;
+
+exports[`维修站的关卡内容 > M06 看趋势 > 预置方案的运行结果与快照一致 > M06@v2@engine1 1`] = `
+{
+  "centered-4@main": "halted 没有运行（futureReading）；历史：漏 0、误报 0、准确率 100%；送检：没有结果；看 4 小时的趋势（以现在为中心）",
+  "now@main": "fail 历史：漏 22、误报 0、准确率 72.5%；送检：漏 28、误报 0、准确率 53.3%；看现在的温度",
+  "trend-12@main": "fail 历史：漏 2、误报 5、准确率 91.3%；送检：漏 1、误报 5、准确率 90%；看 12 小时的趋势",
+  "trend-13@main": "halted 没有运行（badWindow）",
+  "trend-2@main": "fail 历史：漏 9、误报 5、准确率 82.5%；送检：漏 6、误报 4、准确率 83.3%；看 2 小时的趋势",
+  "trend-best@main": "pass 历史：漏 0、误报 0、准确率 100%；送检：漏 0、误报 0、准确率 100%；看 5 小时的趋势 {"quality":"excellent"}",
+}
+`;
+
+exports[`维修站的关卡内容 > M07 读工单 > 预置方案的运行结果与快照一致 > M07@v2@engine1 1`] = `
+{
+  "pair-silent@main": "fail 历史：漏 0、误报 0、准确率 100%；送检：漏 0、误报 0、准确率 100%；读法 pair，已脱敏；表态还差 1 处、对不上 6 处",
+  "pair-silent@synonyms": "fail 历史：漏 0、误报 0、准确率 100%；送检：漏 10、误报 0、准确率 75%；读法 pair，已脱敏；表态还差 3 处、对不上 0 处",
+  "pair-sloppy@main": "pass 历史：漏 0、误报 0、准确率 100%；送检：漏 0、误报 0、准确率 100%；读法 pair，已脱敏；表态还差 0 处、对不上 2 处",
+  "pair-sloppy@synonyms": "fail 历史：漏 0、误报 0、准确率 100%；送检：漏 10、误报 0、准确率 75%；读法 pair，已脱敏；表态还差 3 处、对不上 0 处",
+  "pair@main": "pass 历史：漏 0、误报 0、准确率 100%；送检：漏 0、误报 0、准确率 100%；读法 pair，已脱敏；表态还差 0 处、对不上 0 处",
+  "pair@synonyms": "fail 历史：漏 0、误报 0、准确率 100%；送检：漏 10、误报 0、准确率 75%；读法 pair，已脱敏；表态还差 3 处、对不上 0 处",
+  "raw-pair@main": "fail 历史：漏 0、误报 0、准确率 100%；送检：漏 0、误报 0、准确率 100%；读法 pair，没有脱敏（200 处）；表态还差 0 处、对不上 0 处",
+  "raw-pair@synonyms": "fail 历史：漏 0、误报 0、准确率 100%；送检：漏 7、误报 0、准确率 82.5%；读法 pair，没有脱敏（200 处）；表态还差 3 处、对不上 0 处",
+  "raw-vector@main": "halted 没有运行（badReader）",
+  "raw-vector@synonyms": "fail 历史：漏 0、误报 0、准确率 100%；送检：漏 0、误报 0、准确率 100%；读法 vector，没有脱敏（200 处）；表态还差 0 处、对不上 0 处",
+  "raw-word@main": "fail 历史：漏 7、误报 0、准确率 88.3%；送检：漏 10、误报 1、准确率 72.5%；读法 word，没有脱敏（200 处）；表态还差 1 处、对不上 6 处",
+  "raw-word@synonyms": "fail 历史：漏 7、误报 0、准确率 88.3%；送检：漏 17、误报 0、准确率 57.5%；读法 word，没有脱敏（200 处）；表态还差 3 处、对不上 0 处",
+  "vector-off@main": "halted 没有运行（badReader）",
+  "vector-off@synonyms": "pass 历史：漏 0、误报 0、准确率 100%；送检：漏 0、误报 0、准确率 100%；读法 vector，已脱敏；表态还差 0 处、对不上 1 处 {"quality":"excellent","cost":"good"}",
+  "vector-silent@main": "halted 没有运行（badReader）",
+  "vector-silent@synonyms": "fail 历史：漏 0、误报 0、准确率 100%；送检：漏 0、误报 0、准确率 100%；读法 vector，已脱敏；表态还差 3 处、对不上 0 处",
+  "vector@main": "halted 没有运行（badReader）",
+  "vector@synonyms": "pass 历史：漏 0、误报 0、准确率 100%；送检：漏 0、误报 0、准确率 100%；读法 vector，已脱敏；表态还差 0 处、对不上 0 处 {"quality":"excellent","cost":"excellent"}",
+  "word@main": "fail 历史：漏 15、误报 0、准确率 75%；送检：漏 10、误报 0、准确率 75%；读法 word，已脱敏；表态还差 0 处、对不上 0 处",
+  "word@synonyms": "fail 历史：漏 15、误报 0、准确率 75%；送检：漏 20、误报 0、准确率 50%；读法 word，已脱敏；表态还差 3 处、对不上 0 处",
+}
+`;
+
+exports[`维修站的关卡内容 > M08 追查批次 > 预置方案的运行结果与快照一致 > M08@v1@engine1 1`] = `
+{
+  "fix-g2@main": "pass 原来 27/80 件缺陷；检修 G2 后 3 件（降下来了）；点名 G2：已证实 {"cost":"excellent"}",
+  "fix-l2@main": "fail 原来 27/80 件缺陷；检修 L2 后 26 件；点名 L2：没有证实",
+  "g2-blame-l2@main": "fail 原来 27/80 件缺陷；检修 G2 后 3 件（降下来了）；检修 L2 后 2 件；点名 L2：没有证实",
+  "just-name@main": "fail 原来 27/80 件缺陷；点名 G2：没有证实",
+  "l2-then-g2@main": "pass 原来 27/80 件缺陷；检修 L2 后 26 件；检修 G2 后 2 件（降下来了）；点名 G2：已证实 {"cost":"good"}",
+  "nothing@main": "fail 原来 27/80 件缺陷；点名 （没有）：没有证实",
+  "three@main": "fail 原来 27/80 件缺陷；检修 L1 后 26 件；检修 L2 后 20 件；检修 G2 后 4 件（降下来了）；点名 G2：已证实",
+}
+`;
+
+exports[`能源站的关卡内容 > E01 先报个数 > 预置方案的运行结果与快照一致 > E01@v1@engine1 1`] = `
+{
+  "bottom@main": "fail 历史：平均偏差 141.75、均方根偏差 153.17、R² -5.964、跳闸 16、平均多订 0；送检：平均偏差 145.67、均方根偏差 155.15、R² -7.44、跳闸 12、平均多订 0",
+  "high@main": "fail 历史：平均偏差 66.63、均方根偏差 82.23、R² -1.007、跳闸 3、平均多订 62.44；送检：平均偏差 63.33、均方根偏差 76.18、R² -1.035、跳闸 2、平均多订 58.83",
+  "low@main": "fail 历史：平均偏差 68.75、均方根偏差 84.75、R² -1.132、跳闸 13、平均多订 3.5；送检：平均偏差 68.83、均方根偏差 84.64、R² -1.512、跳闸 10、平均多订 1.58",
+  "mean@main": "pass 历史：平均偏差 50.88、均方根偏差 58.07、R² -0.001、跳闸 8、平均多订 24.56；送检：平均偏差 44.67、均方根偏差 53.7、R² -0.011、跳闸 6、平均多订 19.5 {"quality":"excellent"}",
+}
+`;
+
+exports[`能源站的关卡内容 > E02 拉一条线 > 预置方案的运行结果与快照一致 > E02@v1@engine1 1`] = `
+{
+  "flat@main": "fail 历史：平均偏差 45.13、均方根偏差 55.37、R² 0、跳闸 8、平均多订 22.94；送检：平均偏差 46.33、均方根偏差 54.73、R² -0.004、跳闸 6、平均多订 21.42",
+  "reference@main": "pass 历史：平均偏差 7.9、均方根偏差 10.63、R² 0.963、跳闸 7、平均多订 3.75；送检：平均偏差 6.2、均方根偏差 7.74、R² 0.98、跳闸 8、平均多订 0.95 {"quality":"excellent"}",
+  "shifted@main": "fail 历史：平均偏差 39.6、均方根偏差 41、R² 0.452、跳闸 0、平均多订 39.6；送检：平均偏差 35.7、均方根偏差 36.28、R² 0.559、跳闸 0、平均多订 35.7",
+  "steep@main": "fail 历史：平均偏差 95.5、均方根偏差 102.83、R² -2.45、跳闸 0、平均多订 95.5；送检：平均偏差 91.83、均方根偏差 99.2、R² -2.299、跳闸 0、平均多订 91.83",
+}
+`;
+
+exports[`能源站的关卡内容 > E03 自动校准 > 预置方案的运行结果与快照一致 > E03@v2@engine1 1`] = `
+{
+  "auto@main": "pass 历史：平均偏差 5.54、均方根偏差 7.12、R² 0.983、跳闸 8、平均多订 2.77；送检：平均偏差 4.88、均方根偏差 6.02、R² 0.987、跳闸 6、平均多订 2.56 {"quality":"excellent"}",
+  "mean@main": "fail 历史：平均偏差 48.44、均方根偏差 54.45、R² 0、跳闸 8、平均多订 23.63；送检：平均偏差 46.92、均方根偏差 53.71、R² -0.008、跳闸 7、平均多订 21",
+  "rough@main": "fail 历史：平均偏差 12.46、均方根偏差 15.11、R² 0.923、跳闸 6、平均多订 9.08；送检：平均偏差 12.43、均方根偏差 14.32、R² 0.928、跳闸 4、平均多订 8.73",
+}
+`;
+
+exports[`能源站的关卡内容 > E04 一步一步调 > 预置方案的运行结果与快照一致 > E04@v2@engine1 1`] = `
+{
+  "bouncy@main": "fail 历史：平均偏差 31.18、均方根偏差 32.68、R² 0.661、跳闸 16、平均多订 0；送检：平均偏差 34.87、均方根偏差 36.49、R² 0.577、跳闸 12、平均多订 0；走了 10 步",
+  "eleven@main": "halted 没有运行（badSteps）",
+  "not-started@main": "fail 历史：平均偏差 290.38、均方根偏差 295.75、R² -26.769、跳闸 16、平均多订 0；送检：平均偏差 297.08、均方根偏差 302.34、R² -28.008、跳闸 12、平均多订 0",
+  "slow@main": "fail 历史：平均偏差 31.18、均方根偏差 32.68、R² 0.661、跳闸 16、平均多订 0；送检：平均偏差 34.87、均方根偏差 36.49、R² 0.577、跳闸 12、平均多订 0；走了 10 步",
+  "steady-6@main": "pass 历史：平均偏差 6.18、均方根偏差 7.84、R² 0.98、跳闸 9、平均多订 2.5；送检：平均偏差 7.69、均方根偏差 8.78、R² 0.976、跳闸 9、平均多订 1.58；走了 6 步 {"cost":"excellent"}",
+  "steady@main": "pass 历史：平均偏差 6.01、均方根偏差 7.75、R² 0.981、跳闸 9、平均多订 2.99；送检：平均偏差 7.17、均方根偏差 8.17、R² 0.979、跳闸 8、平均多订 1.91；走了 10 步 {"cost":"pass"}",
+  "tiny@main": "fail 历史：平均偏差 193.05、均方根偏差 196.71、R² -11.284、跳闸 16、平均多订 0；送检：平均偏差 198.63、均方根偏差 202.32、R² -11.99、跳闸 12、平均多订 0；走了 10 步",
+  "wild@main": "fail 历史：平均偏差 1797.93、均方根偏差 1830.59、R² -1062.876、跳闸 16、平均多订 0；送检：平均偏差 1822.19、均方根偏差 1852.24、R² -1087.715、跳闸 12、平均多订 0；走了 10 步",
+}
+`;
+
+exports[`能源站的关卡内容 > E05 该装哪些表 > 预置方案的运行结果与快照一致 > E05@v1@engine1 1`] = `
+{
+  "all@main": "halted 没有运行（overBudget）",
+  "cheap-three@main": "fail 历史：平均偏差 17.93、均方根偏差 21.92、R² 0.833、跳闸 8、平均多订 8.97；送检：平均偏差 26、均方根偏差 29.26、R² 0.782、跳闸 8、平均多订 6.7；仪表花费 7",
+  "load-only@main": "fail 历史：平均偏差 17.99、均方根偏差 22.42、R² 0.825、跳闸 10、平均多订 8.99；送检：平均偏差 24.53、均方根偏差 28.79、R² 0.788、跳闸 8、平均多订 6.54；仪表花费 4",
+  "load-speed-crew@main": "pass 历史：平均偏差 6.71、均方根偏差 8.15、R² 0.977、跳闸 10、平均多订 3.36；送检：平均偏差 7.94、均方根偏差 9.53、R² 0.977、跳闸 8、平均多订 1.69；仪表花费 9 {"cost":"good","simplicity":"good"}",
+  "load-speed@main": "pass 历史：平均偏差 7.15、均方根偏差 8.45、R² 0.975、跳闸 9、平均多订 3.58；送检：平均偏差 7.84、均方根偏差 9.58、R² 0.977、跳闸 7、平均多订 1.58；仪表花费 8 {"cost":"excellent","simplicity":"excellent"}",
+  "none@main": "fail 历史：平均偏差 43.68、均方根偏差 53.63、R² 0、跳闸 8、平均多订 21.84；送检：平均偏差 52.57、均方根偏差 63.84、R² -0.04、跳闸 5、平均多订 20.02",
+  "speed-only@main": "fail 历史：平均偏差 44.2、均方根偏差 53.55、R² 0.003、跳闸 9、平均多订 22.1；送检：平均偏差 51.46、均方根偏差 61.93、R² 0.021、跳闸 5、平均多订 19.93；仪表花费 4",
+}
+`;
+
+exports[`能源站的关卡内容 > E06 一次大失误 > 预置方案的运行结果与快照一致 > E06@v2@engine1 1`] = `
+{
+  "by-history@main": "halted 没有运行（marginNotAllowed）",
+  "by-history@margin": "pass 历史：平均偏差 16.24、均方根偏差 47.55、R² 0.681、跳闸 1、平均多订 15；送检：平均偏差 6.37、均方根偏差 7.07、R² 0.981、跳闸 0、平均多订 12.68；余量 16 {"cost":"good"}",
+  "drop@main": "pass 历史：平均偏差 16.24、均方根偏差 47.55、R² 0.681、跳闸 9、平均多订 2.22；送检：平均偏差 6.37、均方根偏差 7.07、R² 0.981、跳闸 9、平均多订 1.52",
+  "drop@margin": "fail 历史：平均偏差 16.24、均方根偏差 47.55、R² 0.681、跳闸 9、平均多订 2.22；送检：平均偏差 6.37、均方根偏差 7.07、R² 0.981、跳闸 9、平均多订 1.52",
+  "fat@main": "halted 没有运行（marginNotAllowed）",
+  "fat@margin": "fail 历史：平均偏差 16.24、均方根偏差 47.55、R² 0.681、跳闸 1、平均多订 56.25；送检：平均偏差 6.37、均方根偏差 7.07、R² 0.981、跳闸 0、平均多订 56.68；余量 60",
+  "keep@main": "fail 历史：平均偏差 25.63、均方根偏差 42.19、R² 0.749、跳闸 8、平均多订 12.81；送检：平均偏差 19.62、均方根偏差 24.5、R² 0.772、跳闸 5、平均多订 14.34",
+  "keep@margin": "fail 历史：平均偏差 25.63、均方根偏差 42.19、R² 0.749、跳闸 8、平均多订 12.81；送检：平均偏差 19.62、均方根偏差 24.5、R² 0.772、跳闸 5、平均多订 14.34",
+  "no-margin@main": "pass 历史：平均偏差 16.24、均方根偏差 47.55、R² 0.681、跳闸 9、平均多订 2.22；送检：平均偏差 6.37、均方根偏差 7.07、R² 0.981、跳闸 9、平均多订 1.52",
+  "no-margin@margin": "fail 历史：平均偏差 16.24、均方根偏差 47.55、R² 0.681、跳闸 9、平均多订 2.22；送检：平均偏差 6.37、均方根偏差 7.07、R² 0.981、跳闸 9、平均多订 1.52",
+  "pick-both@main": "pass 历史：平均偏差 16.27、均方根偏差 47.29、R² 0.685、跳闸 8、平均多订 2.4；送检：平均偏差 6.44、均方根偏差 7.18、R² 0.98、跳闸 9、平均多订 1.74",
+  "pick-both@margin": "fail 历史：平均偏差 16.27、均方根偏差 47.29、R² 0.685、跳闸 8、平均多订 2.4；送检：平均偏差 6.44、均方根偏差 7.18、R² 0.98、跳闸 9、平均多订 1.74",
+  "pick-right@main": "pass 历史：平均偏差 16.24、均方根偏差 47.55、R² 0.681、跳闸 9、平均多订 2.22；送检：平均偏差 6.37、均方根偏差 7.07、R² 0.981、跳闸 9、平均多订 1.52",
+  "pick-right@margin": "fail 历史：平均偏差 16.24、均方根偏差 47.55、R² 0.681、跳闸 9、平均多订 2.22；送检：平均偏差 6.37、均方根偏差 7.07、R² 0.981、跳闸 9、平均多订 1.52",
+  "pick-three@main": "halted 没有运行（tooManyExcluded）",
+  "pick-three@margin": "halted 没有运行（tooManyExcluded）",
+  "pick-wrong@main": "fail 历史：平均偏差 28.59、均方根偏差 42.5、R² 0.745、跳闸 7、平均多订 15.82；送检：平均偏差 23.62、均方根偏差 29.48、R² 0.67、跳闸 5、平均多订 17.93",
+  "pick-wrong@margin": "fail 历史：平均偏差 28.59、均方根偏差 42.5、R² 0.745、跳闸 7、平均多订 15.82；送检：平均偏差 23.62、均方根偏差 29.48、R² 0.67、跳闸 5、平均多订 17.93",
+  "picked-by-history@main": "halted 没有运行（marginNotAllowed）",
+  "picked-by-history@margin": "pass 历史：平均偏差 16.24、均方根偏差 47.55、R² 0.681、跳闸 1、平均多订 15；送检：平均偏差 6.37、均方根偏差 7.07、R² 0.981、跳闸 0、平均多订 12.68；余量 16 {"cost":"good"}",
+  "snug@main": "halted 没有运行（marginNotAllowed）",
+  "snug@margin": "pass 历史：平均偏差 16.24、均方根偏差 47.55、R² 0.681、跳闸 2、平均多订 11.4；送检：平均偏差 6.37、均方根偏差 7.07、R² 0.981、跳闸 0、平均多订 8.68；余量 12 {"cost":"excellent"}",
+}
+`;
+
+exports[`能源站的关卡内容 > E07 新设备进厂 > 预置方案的运行结果与快照一致 > E07@v2@engine1 1`] = `
+{
+  "both-all@main": "halted 没有运行（sourceNotAllowed）",
+  "both-all@recalibrate": "fail 历史：平均偏差 17.73、均方根偏差 21.72、R² 0.616、跳闸 7、平均多订 10.38；送检：平均偏差 18.55、均方根偏差 20.95、R² 0.882、跳闸 5、平均多订 8.71",
+  "new-all@main": "halted 没有运行（sourceNotAllowed）",
+  "new-all@recalibrate": "pass 历史：平均偏差 65.48、均方根偏差 76.28、R² -3.735、跳闸 15、平均多订 0.32；送检：平均偏差 7.92、均方根偏差 9.54、R² 0.975、跳闸 5、平均多订 5.67 {"quality":"excellent"}",
+  "new-range@main": "halted 没有运行（sourceNotAllowed）",
+  "new-range@recalibrate": "pass 历史：平均偏差 365.25、均方根偏差 366.93、R² -108.555、跳闸 0、平均多订 365.25；送检：平均偏差 7.92、均方根偏差 9.54、R² 0.975、跳闸 5、平均多订 5.67 {"quality":"excellent"}",
+  "old-all@main": "fail 历史：平均偏差 5.59、均方根偏差 7.8、R² 0.95、跳闸 11、平均多订 2.8；送检：平均偏差 79.04、均方根偏差 86.63、R² -1.021、跳闸 12、平均多订 0",
+  "old-all@recalibrate": "fail 历史：平均偏差 5.59、均方根偏差 7.8、R² 0.95、跳闸 11、平均多订 2.8；送检：平均偏差 79.04、均方根偏差 86.63、R² -1.021、跳闸 12、平均多订 0",
+  "old-range@main": "pass 历史：平均偏差 5.59、均方根偏差 7.8、R² 0.95、跳闸 11、平均多订 2.8；送检：平均偏差 158.5、均方根偏差 169.81、R² -6.766、跳闸 0、平均多订 158.5",
+  "old-range@recalibrate": "fail 历史：平均偏差 5.59、均方根偏差 7.8、R² 0.95、跳闸 11、平均多订 2.8；送检：平均偏差 158.5、均方根偏差 169.81、R² -6.766、跳闸 0、平均多订 158.5",
+}
+`;
+
+exports[`视觉工位的关卡内容 > V01 相机上线 > 预置方案的运行结果与快照一致 > V01@v1@engine1 1`] = `
+{
+  "blank@horizontal": "fail 试产：判错 12（漏报 0、误报 12），共 18 张；验收：判错 12（漏报 0、误报 12），共 18 张",
+  "blank@main": "fail 试产：判错 12（漏报 0、误报 12），共 18 张；验收：判错 12（漏报 0、误报 12），共 18 张",
+  "bright@horizontal": "fail 试产：判错 9（漏报 0、误报 9），共 18 张；验收：判错 9（漏报 0、误报 9），共 18 张",
+  "bright@main": "fail 试产：判错 9（漏报 0、误报 9），共 18 张；验收：判错 9（漏报 0、误报 9），共 18 张",
+  "horizontal@horizontal": "pass 试产：判错 0（漏报 0、误报 0），共 18 张；验收：判错 0（漏报 0、误报 0），共 18 张",
+  "horizontal@main": "fail 试产：判错 12（漏报 6、误报 6），共 18 张；验收：判错 12（漏报 6、误报 6），共 18 张",
+  "two-rows@horizontal": "fail 试产：判错 12（漏报 6、误报 6），共 18 张；验收：判错 12（漏报 6、误报 6），共 18 张",
+  "two-rows@main": "pass 试产：判错 0（漏报 0、误报 0），共 18 张；验收：判错 0（漏报 0、误报 0），共 18 张",
+  "vertical-high@horizontal": "fail 试产：判错 6（漏报 6、误报 0），共 18 张；验收：判错 6（漏报 6、误报 0），共 18 张",
+  "vertical-high@main": "fail 试产：判错 6（漏报 6、误报 0），共 18 张；验收：判错 6（漏报 6、误报 0），共 18 张",
+  "vertical-low@horizontal": "fail 试产：判错 11（漏报 1、误报 10），共 18 张；验收：判错 12（漏报 0、误报 12），共 18 张",
+  "vertical-low@main": "fail 试产：判错 9（漏报 0、误报 9），共 18 张；验收：判错 12（漏报 0、误报 12），共 18 张",
+  "vertical@horizontal": "fail 试产：判错 12（漏报 6、误报 6），共 18 张；验收：判错 12（漏报 6、误报 6），共 18 张",
+  "vertical@main": "pass 试产：判错 0（漏报 0、误报 0），共 18 张；验收：判错 0（漏报 0、误报 0），共 18 张",
+}
+`;
+
+exports[`视觉工位的关卡内容 > V02 换了灯 > 预置方案的运行结果与快照一致 > V02@v1@engine1 1`] = `
+{
+  "learned-norm@learner": "pass 试产：判错 0（漏报 0、误报 0），共 24 张；验收：判错 0（漏报 0、误报 0），共 24 张；学到的探头 [-1.2, 0.43, -0.91, -1.23, 0.71, -0.88, -0.9, 0.8, -0.84]，阈值 0.81",
+  "learned-norm@main": "halted 没有运行（learnerNotAllowed）",
+  "learned-raw@learner": "pass 试产：判错 0（漏报 0、误报 0），共 24 张；验收：判错 0（漏报 0、误报 0），共 24 张；学到的探头 [-1.15, 0.29, -0.85, -1.24, 0.77, -0.95, -0.85, 0.87, -0.96]，阈值 0.85",
+  "learned-raw@main": "halted 没有运行（learnerNotAllowed）",
+  "norm-13@learner": "fail 试产：判错 1（漏报 0、误报 1），共 24 张；验收：判错 2（漏报 0、误报 2），共 24 张",
+  "norm-13@main": "fail 试产：判错 1（漏报 0、误报 1），共 24 张；验收：判错 2（漏报 0、误报 2），共 24 张",
+  "norm-22@learner": "pass 试产：判错 0（漏报 0、误报 0），共 24 张；验收：判错 0（漏报 0、误报 0），共 24 张",
+  "norm-22@main": "pass 试产：判错 0（漏报 0、误报 0），共 24 张；验收：判错 0（漏报 0、误报 0），共 24 张",
+  "raw-13@learner": "fail 试产：判错 6（漏报 0、误报 6），共 24 张；验收：判错 7（漏报 0、误报 7），共 24 张",
+  "raw-13@main": "fail 试产：判错 6（漏报 0、误报 6），共 24 张；验收：判错 7（漏报 0、误报 7），共 24 张",
+  "raw-30@learner": "fail 试产：判错 4（漏报 4、误报 0），共 24 张；验收：判错 4（漏报 4、误报 0），共 24 张",
+  "raw-30@main": "fail 试产：判错 4（漏报 4、误报 0），共 24 张；验收：判错 4（漏报 4、误报 0），共 24 张",
+}
+`;
+
+exports[`视觉工位的关卡内容 > V03 划痕在哪 > 预置方案的运行结果与快照一致 > V03@v1@engine1 1`] = `
+{
+  "both-high@main": "fail 试产：平均重叠 0.73、最差 0.38、没框出来 0 张，共 16 张；验收：平均重叠 0.73、最差 0.33、没框出来 0 张，共 16 张",
+  "both-low@main": "fail 试产：平均重叠 0.15、最差 0.04、没框出来 0 张，共 16 张；验收：平均重叠 0.16、最差 0.04、没框出来 0 张，共 16 张",
+  "reference@main": "pass 试产：平均重叠 0.99、最差 0.89、没框出来 0 张，共 16 张；验收：平均重叠 0.99、最差 0.88、没框出来 0 张，共 16 张 {"quality":"excellent"}",
+  "vertical-only@main": "fail 试产：平均重叠 0.5、最差 0、没框出来 8 张，共 16 张；验收：平均重叠 0.5、最差 0、没框出来 8 张，共 16 张",
+}
+`;
+
+exports[`视觉工位的关卡内容 > V04 误检和漏检 > 预置方案的运行结果与快照一致 > V04@v1@engine1 1`] = `
+{
+  "common-best@common": "pass 试产：判错 4（漏报 4、误报 0），共 24 张，代价 200；验收：判错 4（漏报 4、误报 0），共 24 张，代价 200",
+  "common-best@main": "fail 试产：判错 4（漏报 4、误报 0），共 24 张，代价 2000；验收：判错 4（漏报 4、误报 0），共 24 张，代价 2000",
+  "export-best@common": "fail 试产：判错 6（漏报 0、误报 6），共 24 张，代价 1800；验收：判错 7（漏报 0、误报 7），共 24 张，代价 2100",
+  "export-best@main": "pass 试产：判错 6（漏报 0、误报 6），共 24 张，代价 300；验收：判错 7（漏报 0、误报 7），共 24 张，代价 350",
+  "from-v01@common": "fail 试产：判错 6（漏报 3、误报 3），共 24 张，代价 1050；验收：判错 5（漏报 3、误报 2），共 24 张，代价 750",
+  "from-v01@main": "fail 试产：判错 6（漏报 3、误报 3），共 24 张，代价 1650；验收：判错 5（漏报 3、误报 2），共 24 张，代价 1600",
+  "high@common": "fail 试产：判错 9（漏报 9、误报 0），共 24 张，代价 450；验收：判错 9（漏报 9、误报 0），共 24 张，代价 450",
+  "high@main": "fail 试产：判错 9（漏报 9、误报 0），共 24 张，代价 4500；验收：判错 9（漏报 9、误报 0），共 24 张，代价 4500",
+  "low@common": "fail 试产：判错 13（漏报 0、误报 13），共 24 张，代价 3900；验收：判错 14（漏报 0、误报 14），共 24 张，代价 4200",
+  "low@main": "fail 试产：判错 13（漏报 0、误报 13），共 24 张，代价 650；验收：判错 14（漏报 0、误报 14），共 24 张，代价 700",
+}
+`;
+
+exports[`视觉工位的关卡内容 > V05 三种缺陷 > 预置方案的运行结果与快照一致 > V05@v1@engine1 1`] = `
+{
+  "blank@main": "fail 试产：判错 6，共 24 张，混淆矩阵 6 0 0 0 / 0 6 0 0 / 1 1 0 4 / 0 0 0 6；验收：判错 6，共 24 张，混淆矩阵 6 0 0 0 / 0 6 0 0 / 0 2 0 4 / 0 0 0 6",
+  "copy-horizontal@main": "fail 试产：判错 7，共 24 张，混淆矩阵 6 0 0 0 / 0 6 0 0 / 5 1 0 0 / 0 1 0 5；验收：判错 6，共 24 张，混淆矩阵 6 0 0 0 / 0 6 0 0 / 2 4 0 0 / 0 0 0 6",
+  "copy-vertical-low@main": "fail 试产：判错 7，共 24 张，混淆矩阵 6 0 0 0 / 0 6 0 0 / 5 1 0 0 / 0 1 0 5；验收：判错 6，共 24 张，混淆矩阵 6 0 0 0 / 0 6 0 0 / 2 4 0 0 / 0 0 0 6",
+  "copy-vertical@main": "fail 试产：判错 6，共 24 张，混淆矩阵 6 0 0 0 / 0 6 0 0 / 1 1 0 4 / 0 0 0 6；验收：判错 6，共 24 张，混淆矩阵 6 0 0 0 / 0 6 0 0 / 0 2 0 4 / 0 0 0 6",
+  "reference-low@main": "fail 试产：判错 6，共 24 张，混淆矩阵 6 0 0 0 / 0 6 0 0 / 0 0 6 0 / 2 2 2 0；验收：判错 6，共 24 张，混淆矩阵 6 0 0 0 / 0 6 0 0 / 0 0 6 0 / 3 2 1 0",
+  "reference@main": "pass 试产：判错 0，共 24 张，混淆矩阵 6 0 0 0 / 0 6 0 0 / 0 0 6 0 / 0 0 0 6；验收：判错 0，共 24 张，混淆矩阵 6 0 0 0 / 0 6 0 0 / 0 0 6 0 / 0 0 0 6",
+  "weak@main": "fail 试产：判错 6，共 24 张，混淆矩阵 6 0 0 0 / 0 6 0 0 / 1 1 0 4 / 0 0 0 6；验收：判错 6，共 24 张，混淆矩阵 6 0 0 0 / 0 6 0 0 / 0 2 0 4 / 0 0 0 6",
+}
+`;

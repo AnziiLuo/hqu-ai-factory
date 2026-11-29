@@ -1,0 +1,283 @@
+{
+  "id": "C02",
+  "version": 1,
+  "kind": "control",
+  "workshop": "control",
+  "title": "扩产",
+  "intro": [
+    "工厂要扩产。三个车间的旧蓝图都在，这一次变了的不止一个环节：有的旧蓝图重验之后还能用，有的不行。"
+  ],
+  "order": [
+    "产量翻倍：上了一台新设备，负载超出了以往的范围。",
+    "AGV 多了，每辆车的车载电脑分到的算力少了：探查不超过 20 格。",
+    "零件和验收标准没有变。每个环节都要达标，变了的要验证。"
+  ],
+  "hints": [
+    "订单里提到了哪些车间的条件？零件和验收标准没变，质检线不用动。",
+    "能源站和物流区的条件都变了，不能直接沿用。两个都先重验：一个还能用，一个不行。",
+    "质检线直接沿用；物流区“用新数据重验”就够了；能源站的旧预估器在新设备上全跳闸，要重搭。"
+  ],
+  "debrief": [
+    "条件变了，不等于旧蓝图一定不行。物流区的芯片原来只探查 18 格，新的上限是 20 格，重验一遍就能放心接着用。",
+    "能源站的预估器是在老设备的负载范围里校准的。新设备的负载超出了这个范围，这是“外推”，结果靠不住。",
+    "重验比重搭便宜。先验证、再决定要不要重做，比一律重做省，也比一律沿用稳。"
+  ],
+  "terms": [
+    "trade-off"
+  ],
+  "tags": [
+    "reuse",
+    "extrapolation"
+  ],
+  "stages": [
+    {
+      "id": "quality",
+      "name": "质检线",
+      "brief": "零件来源和验收标准都没有变，只是数量多了。",
+      "changed": false,
+      "type": "classification",
+      "blueprint": {
+        "label": "旧蓝图：学习机加打分表",
+        "level": "Q08",
+        "plan": "band-ref",
+        "fit": true
+      },
+      "rebuild": [
+        {
+          "label": "重新训练并设打分表",
+          "level": "Q08",
+          "plan": "band-ref",
+          "fit": true
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "能源站",
+      "brief": "新设备的负载超出了以往的范围，电站要求一个班次也不能跳闸或大幅偏差。",
+      "changed": true,
+      "type": "regression",
+      "blueprint": {
+        "label": "旧蓝图：按老设备校准的预估器",
+        "level": "E07",
+        "plan": "old-all"
+      },
+      "rebuild": [
+        {
+          "label": "用新设备试运行的数据重新校准",
+          "level": "E07",
+          "task": "recalibrate",
+          "plan": "new-all"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "物流区",
+      "brief": "车载电脑的算力少了：探查不超过 20 格，步数仍要最少。",
+      "changed": true,
+      "type": "search",
+      "blueprint": {
+        "label": "旧蓝图：“两头都算”芯片",
+        "level": "L05",
+        "plan": "astar",
+        "require": [
+          {
+            "type": "maxExpanded",
+            "value": 20
+          },
+          {
+            "type": "maxExtraSteps",
+            "value": 0
+          }
+        ]
+      },
+      "rebuild": [
+        {
+          "label": "重新选一块芯片",
+          "level": "L05",
+          "plan": "astar",
+          "require": [
+            {
+              "type": "maxExpanded",
+              "value": 20
+            },
+            {
+              "type": "maxExtraSteps",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "plans": {
+    "reuse-all": {
+      "choices": {
+        "quality": {
+          "action": "reuse"
+        },
+        "energy": {
+          "action": "reuse"
+        },
+        "logistics": {
+          "action": "reuse"
+        }
+      }
+    },
+    "check-both": {
+      "choices": {
+        "quality": {
+          "action": "reuse"
+        },
+        "energy": {
+          "action": "revalidate"
+        },
+        "logistics": {
+          "action": "revalidate"
+        }
+      }
+    },
+    "reference": {
+      "choices": {
+        "quality": {
+          "action": "reuse"
+        },
+        "energy": {
+          "action": "rebuild"
+        },
+        "logistics": {
+          "action": "revalidate"
+        }
+      }
+    },
+    "rebuild-two": {
+      "choices": {
+        "quality": {
+          "action": "reuse"
+        },
+        "energy": {
+          "action": "rebuild"
+        },
+        "logistics": {
+          "action": "rebuild"
+        }
+      }
+    },
+    "rebuild-all": {
+      "choices": {
+        "quality": {
+          "action": "rebuild"
+        },
+        "energy": {
+          "action": "rebuild"
+        },
+        "logistics": {
+          "action": "rebuild"
+        }
+      }
+    }
+  },
+  "references": [
+    {
+      "plan": "reference",
+      "label": "能源站重搭，物流区重验"
+    },
+    {
+      "plan": "rebuild-two",
+      "label": "变了的两个都重搭"
+    },
+    {
+      "plan": "rebuild-all",
+      "label": "全部重搭"
+    }
+  ],
+  "pass": [
+    {
+      "type": "maxFailed",
+      "value": 0
+    },
+    {
+      "type": "maxUnverified",
+      "value": 0
+    }
+  ],
+  "rating": {
+    "cost": {
+      "metric": "cost",
+      "good": 6,
+      "excellent": 4
+    }
+  },
+  "ratingNames": {
+    "cost": "改造成本"
+  },
+  "contract": [
+    {
+      "name": "全部沿用：能源站不达标，两个环节没有验证",
+      "plan": "reuse-all",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxFailed",
+          "maxUnverified"
+        ]
+      },
+      "expectMetric": {
+        "unverified": {
+          "min": 2,
+          "max": 2
+        },
+        "failed": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    },
+    {
+      "name": "两个都重验：能源站还是不达标",
+      "plan": "check-both",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxFailed"
+        ]
+      },
+      "expectMetric": {
+        "unverified": {
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "能源站重搭、物流区重验：通过，成本评为优秀",
+      "plan": "reference",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "cost": "excellent"
+        }
+      }
+    },
+    {
+      "name": "变了的两个都重搭：通过，成本良好",
+      "plan": "rebuild-two",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "cost": "good"
+        }
+      }
+    },
+    {
+      "name": "全部重搭：通过，成本合格",
+      "plan": "rebuild-all",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "cost": "pass"
+        }
+      }
+    }
+  ]
+}

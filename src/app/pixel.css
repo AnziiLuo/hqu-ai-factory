@@ -1,0 +1,4526 @@
+/*
+ * 像素车间：生产线关卡的整屏场景，和厂区（选关页）。加在页面最外层的 .px 上；这里的类名只有这些页面在用。
+ *
+ * 画面从上到下三条：
+ *   顶栏（这是哪一关、几个不常用的按钮）
+ *   场景（后墙和地面；生产线、货箱、图表摆在地上，订单和设置浮在右边）——只有这一条会滚动
+ *   控制台（师傅、运行和送检、元件栏）
+ * 控制台在页面里写在场景前面，用 order 排到下面：见 LinePage 里的说明。
+ *
+ * 这些规则不在 Tailwind 的层里，所以比组件上写的工具类优先。
+ */
+
+.px {
+  /* 面板是奶油色的纸；文字的几种深浅跟着调深一点，在这种底色上对比度才够 */
+  --color-surface: #fbf3dc;
+  --color-plane: #f7edd2;
+  --color-sunken: #ecdfbd;
+  --color-hairline: #cbb98c;
+  --color-axis: #8f7f58;
+  --color-ink-2: #4a4944;
+  --color-ink-3: #5a5954;
+  --color-critical: #b52828;
+  --color-accent: #1c5cab;
+  --color-accent-strong: #164a8a;
+  /* 一个像素格在屏幕上有多大。用 rem，投影模式下和文字一起放大 */
+  --px: 0.1875rem;
+  --k: #1a1c2c;
+}
+
+/* 键盘焦点：浅色面板上用深色的框，深色的地方（控制台、顶栏、看板、箱子里）用黄色的框 */
+.px :focus-visible {
+  outline: var(--px) solid var(--k);
+  outline-offset: 0.125rem;
+}
+.px svg :focus-visible {
+  outline: none;
+}
+.px .hud :focus-visible,
+.px .hud-crates :focus-visible,
+.px .stage-top :focus-visible,
+.px .replay-bar :focus-visible,
+.px .zone-sign :focus-visible,
+.px .crate-well :focus-visible {
+  outline-color: #ffcd75;
+}
+.px .zone svg [tabindex]:focus-visible > .focus-ring {
+  stroke: #ffcd75;
+  stroke-width: 4;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--k);
+}
+
+/* ---------- 顶栏 ---------- */
+
+.stage-top {
+  order: 0;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+  padding: 0.375rem 0.75rem;
+  background: var(--k);
+  color: #f4f4f4;
+}
+.stage-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffcd75;
+}
+.stage-title span {
+  margin-right: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #c7d2dc;
+}
+.stage-note {
+  border: 0.125rem solid #0d0e16;
+  background: #ffcd75;
+  padding: 0 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0b0b0b;
+}
+
+/* ---------- 场景：后墙和地面 ---------- */
+
+.stage-scroll {
+  order: 1;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* 右边那一栏的高度要按这一条的高度来限制 */
+  container-type: size;
+  scrollbar-color: #566c86 #1a1c2c;
+}
+
+/* 后墙：一张横着铺开的像素图，高 24 格 */
+.stage-wall {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: calc(24 * var(--px));
+  background-color: #566c86;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+}
+/* 墙根的杂物：站在地上，挡住墙的下沿 */
+.stage-prop {
+  position: absolute;
+  bottom: calc(-4 * var(--px));
+}
+.stage-prop:nth-child(1) {
+  left: 1.25rem;
+}
+.stage-prop:nth-child(2) {
+  right: 23rem;
+}
+.stage-prop:nth-child(3) {
+  right: 2.5rem;
+  bottom: calc(5 * var(--px));
+}
+
+/*
+ * 地面：绿色地坪，一格地砖 16 格。上面三块：
+ *   main 生产线；side 订单和设置（浮在右边，往下滚时一直看得见）；more 结果和图表。
+ * 页面里的先后是 main、side、more：选中一个元件，接着按 Tab 就到它的设置。
+ */
+.stage-floor {
+  position: relative;
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'main side'
+    'more side';
+  align-items: start;
+  gap: 1.5rem 1rem;
+  padding: 1.75rem 1rem 1.5rem;
+  background-color: #4c9a6a;
+  background-size: calc(16 * var(--px)) calc(16 * var(--px));
+}
+/* 墙投在地上的一道影子 */
+.stage-floor::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(3 * var(--px));
+  background: rgba(13, 14, 22, 0.28);
+  pointer-events: none;
+}
+.stage-main {
+  grid-area: main;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.stage-more {
+  grid-area: more;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.stage-side {
+  grid-area: side;
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  min-width: 0;
+  /* 比场景还高时在自己里面滚动 */
+  max-height: calc(100cqh - 2rem);
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  /* 给夹板上的夹子和面板的影子留出地方，不被裁掉 */
+  margin: -0.5rem -0.375rem -0.375rem 0;
+  padding: 0.5rem 0.375rem 0.375rem 0;
+  scrollbar-color: #1a1c2c transparent;
+  scrollbar-width: thin;
+}
+
+/* 地上用黄线框出来的一块区域，左上角一块牌子写着这是什么 */
+.zone {
+  position: relative;
+  border: var(--px) solid #ffcd75;
+  background: rgba(26, 28, 44, 0.07);
+  padding: 1.375rem 0.75rem 0.75rem;
+  box-shadow:
+    0 0 0 var(--px) rgba(26, 28, 44, 0.2),
+    inset 0 0 0 var(--px) rgba(26, 28, 44, 0.2);
+}
+.zone-tag {
+  position: absolute;
+  top: -0.8125rem;
+  left: 0.75rem;
+  border: 0.125rem solid var(--k);
+  background: #ffcd75;
+  padding: 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  color: #0b0b0b;
+}
+.zone-line {
+  padding: 0.25rem 0;
+}
+/* 立在地上的一块小告示 */
+.zone-sign {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+  border: var(--px) solid #0d0e16;
+  background: var(--k);
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  color: #f4f4f4;
+  box-shadow: inset 0 0 0 0.125rem #333c57;
+}
+
+/* ---------- 结果：看板和货箱 ---------- */
+
+/* 看板：黑底亮字，记这一批的结果 */
+.led {
+  --color-ink: #f4f4f4;
+  --color-ink-2: #c7d2dc;
+  --color-ink-3: #aab7c4;
+  --color-hairline: #333c57;
+  margin-bottom: 0.75rem;
+  border: var(--px) solid #0d0e16;
+  background: var(--k);
+  padding: 0.375rem 0.875rem 0.5rem;
+  color: #f4f4f4;
+  box-shadow:
+    inset 0 0 0 0.125rem #333c57,
+    0.25rem 0.25rem 0 rgba(13, 14, 22, 0.35);
+}
+.led-note {
+  font-size: 0.75rem;
+  color: #c7d2dc;
+}
+.led-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+.led-counts > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.led-counts dt {
+  font-size: 0.8125rem;
+  color: #c7d2dc;
+}
+.led-counts dd {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #a7f070;
+}
+.led-counts .is-bad dd {
+  color: #ffcd75;
+}
+.led [data-constraints] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1.5rem;
+  font-size: 1rem;
+}
+
+/* 货箱：敞口的箱子，上面一块箱板写着名字和件数，里面是落进来的零件 */
+.crates {
+  display: grid;
+  gap: 0.875rem;
+}
+.crate {
+  min-width: 0;
+  border: var(--px) solid var(--k);
+  background: #c98f4f;
+  box-shadow: 0.25rem 0.25rem 0 rgba(13, 14, 22, 0.35);
+}
+.crate-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem 0.5rem;
+  border-bottom: var(--px) solid var(--k);
+  /* 木板的缝 */
+  background:
+    repeating-linear-gradient(90deg, rgba(26, 28, 44, 0.14) 0 var(--px), transparent var(--px) 3.5rem),
+    #e0c389;
+  padding: 0.25rem 0.5rem;
+  color: #0b0b0b;
+}
+.crate-label h4 {
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+.crate-label h4 span {
+  font-weight: 600;
+}
+.crate-tag {
+  margin-left: auto;
+  border: 0.125rem solid var(--k);
+  background: #fbf3dc;
+  padding: 0 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0b0b0b;
+}
+.crate-tag.is-bad {
+  background: #b13e53;
+  color: #fff;
+}
+.crate-well {
+  min-height: 3.25rem;
+  background: #3b2a1a;
+  padding: 0.5rem;
+  box-shadow:
+    inset 0 var(--px) 0 rgba(0, 0, 0, 0.45),
+    inset var(--px) 0 0 rgba(0, 0, 0, 0.25);
+}
+.crate-scrap {
+  background: #94b0c2;
+}
+.crate-scrap .crate-label {
+  background:
+    repeating-linear-gradient(90deg, rgba(26, 28, 44, 0.14) 0 var(--px), transparent var(--px) 3.5rem),
+    #b9c8d4;
+}
+.crate-scrap .crate-well {
+  background: #2a3145;
+}
+.crate-review .crate-well {
+  background: #24424a;
+}
+.crate-note {
+  font-size: 0.75rem;
+  color: #e9e1cf;
+}
+.crate-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1875rem;
+}
+.crate-parts li {
+  animation: px-drop 0.2s steps(3, end) both;
+}
+.part {
+  position: relative;
+  display: block;
+  border: 0.125rem solid transparent;
+  padding: 0.125rem;
+}
+.part:hover {
+  border-color: #c7d2dc;
+}
+.part[data-wrong='true'] {
+  border-color: #ef7d57;
+  background: rgba(177, 62, 83, 0.4);
+}
+.part.is-lit {
+  border-color: #f4f4f4;
+  background: rgba(244, 244, 244, 0.28);
+}
+.part.is-selected {
+  border-color: #ffcd75;
+  background: rgba(255, 205, 117, 0.35);
+}
+.part.is-dim {
+  opacity: 0.35;
+}
+.part-x {
+  position: absolute;
+  top: -0.3125rem;
+  right: -0.3125rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 0.0625rem solid var(--k);
+  background: #b13e53;
+  font-size: 0.625rem;
+  font-weight: 800;
+  line-height: 0.625rem;
+  text-align: center;
+  color: #fff;
+}
+
+/* ---------- 订单：夹板上的一张单子 ---------- */
+
+.clipboard {
+  position: relative;
+  border: var(--px) solid var(--k);
+  background: #c98f4f;
+  padding: 1rem 0.5rem 0.5rem;
+  box-shadow:
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #8b5a2b,
+    0.25rem 0.25rem 0 rgba(13, 14, 22, 0.4);
+}
+.clipboard::before {
+  content: '';
+  position: absolute;
+  top: -0.5rem;
+  left: 50%;
+  width: 4.5rem;
+  height: 1.125rem;
+  transform: translateX(-50%);
+  border: var(--px) solid var(--k);
+  background: #94b0c2;
+  box-shadow:
+    inset 0 var(--px) 0 #f4f4f4,
+    inset 0 calc(-1 * var(--px)) 0 #566c86;
+}
+.clipboard-paper {
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.625rem 0.75rem 0.75rem;
+  color: #0b0b0b;
+}
+.clipboard-title {
+  margin-bottom: 0.375rem;
+  border-bottom: 0.125rem dashed #8f7f58;
+  padding-bottom: 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.5em;
+  text-align: center;
+  text-indent: 0.5em;
+}
+.clipboard-facts {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  border-top: 0.125rem dashed #8f7f58;
+  padding-top: 0.375rem;
+  font-size: 0.75rem;
+  color: #4a4944;
+}
+.clipboard-facts dd {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0b0b0b;
+}
+
+/* ---------- 浮在场景上的面板、对话框、按钮 ---------- */
+
+.px-panel,
+.px .rf-card,
+.px dialog {
+  border: var(--px) solid var(--k);
+  border-radius: 0;
+  background-color: var(--color-surface);
+  box-shadow:
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #d6c595,
+    inset var(--px) var(--px) 0 #fffaf0,
+    0.25rem 0.25rem 0 rgba(13, 14, 22, 0.4);
+}
+.px .rf-card-title,
+.px .rf-dialog-title {
+  /* 标题条是深色的：上面的关闭按钮跟着换成浅色 */
+  --color-ink-3: #c7d2dc;
+  border-bottom: var(--px) solid var(--k);
+  background: #333c57;
+  box-shadow: inset 0 0.125rem 0 #566c86;
+}
+.px .rf-card-title h3,
+.px .rf-dialog-title h2 {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffcd75;
+}
+
+/* 按钮：方的，带一圈高光和阴影，按下去往下沉 */
+.px .rf-btn {
+  border: 0.125rem solid var(--k);
+  border-radius: 0;
+  font-weight: 700;
+  box-shadow:
+    inset -0.125rem -0.125rem 0 rgba(13, 14, 22, 0.22),
+    inset 0.125rem 0.125rem 0 rgba(255, 255, 255, 0.5),
+    0 0.125rem 0 #0d0e16;
+  transition: none;
+}
+.px .rf-btn:active:not(:disabled) {
+  transform: translateY(0.125rem);
+  box-shadow: inset 0.125rem 0.125rem 0 rgba(13, 14, 22, 0.28);
+}
+.px .btn-big {
+  min-height: 2.75rem;
+  border-width: var(--px);
+  padding: 0.375rem 0.875rem;
+  font-size: 1rem;
+}
+.px .btn-go {
+  background: #38b764;
+  color: #0b0b0b;
+}
+.px .btn-go:hover:not(:disabled) {
+  background: #53cc7d;
+}
+.px .btn-cta {
+  border-color: var(--k);
+  background: #ffcd75;
+  color: #0b0b0b;
+}
+.px .btn-cta:hover:not(:disabled) {
+  background: #ffdd9c;
+}
+
+/* ---------- 控制台 ---------- */
+
+.hud {
+  position: relative;
+  z-index: 2;
+  order: 2;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.625rem 1rem;
+  border-top: var(--px) solid var(--k);
+  background: #333c57;
+  padding: 0.625rem 0.875rem 0.75rem;
+  color: #f4f4f4;
+  box-shadow: inset 0 var(--px) 0 #566c86;
+}
+.master {
+  flex: none;
+  align-self: flex-end;
+  text-align: center;
+}
+.master > svg {
+  display: block;
+  border: var(--px) solid var(--k);
+}
+.master-name {
+  margin-top: 0.1875rem;
+  border: 0.125rem solid var(--k);
+  background: #ffcd75;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  color: #0b0b0b;
+}
+
+/* 师傅说的话，和下面一排运行、送检的按钮 */
+.hud-talk {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 22rem;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.speech {
+  position: relative;
+  border: var(--px) solid var(--k);
+  background: #fbf3dc;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #0b0b0b;
+  box-shadow: inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #d6c595;
+}
+.hud .speech {
+  display: flex;
+  min-height: 3.375rem;
+  flex: 1;
+  align-items: flex-start;
+  gap: 0.375rem;
+  font-size: 0.9375rem;
+}
+.hud .speech > svg {
+  margin-top: 0.3125rem;
+}
+.speech[data-status='warn'] {
+  background: #ffe7a8;
+}
+/* 指向头像的小尖角：外面一个深色的，里面一个和气泡同色的 */
+.speech-left::before,
+.speech-left::after {
+  content: '';
+  position: absolute;
+  top: 0.875rem;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+}
+.speech-left::before {
+  left: calc(-4 * var(--px));
+  width: calc(3 * var(--px));
+  height: calc(6 * var(--px));
+  background: var(--k);
+}
+.speech-left::after {
+  left: calc(-2 * var(--px));
+  top: calc(0.875rem + var(--px));
+  width: calc(2 * var(--px));
+  height: calc(4 * var(--px));
+  background: inherit;
+}
+
+.hud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* 送检是最后一步，单独放在最右边 */
+.hud-actions > [data-action='submit'] {
+  margin-left: auto;
+}
+.hud-batches {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.hud-caption {
+  margin-right: 0.125rem;
+  font-size: 0.75rem;
+  color: #c7d2dc;
+}
+.hud-tab {
+  border: 0.125rem solid var(--k);
+  background: #566c86;
+  padding: 0.3125rem 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #f4f4f4;
+}
+.hud-tab[aria-pressed='true'] {
+  background: #ffcd75;
+  color: #0b0b0b;
+  box-shadow: inset 0 calc(-1 * var(--px)) 0 #c58a2c;
+}
+.hud-tab:disabled {
+  opacity: 0.5;
+}
+
+/*
+ * 元件栏：一排格子，末尾是这一关的限额。
+ * --slots 是格子的个数，--limits 是限额那一块占的宽度。最窄时一格 5rem，放得下就宽到 5.5rem；
+ * 窄的那个宽度是它在控制台里“放不放得下”的依据，放不下就整排折到下一行。
+ */
+.hotbar {
+  --slots: 5;
+  --limits: 0rem;
+  display: flex;
+  min-width: 0;
+  max-width: calc(var(--slots) * 5.9375rem + var(--limits));
+  flex: 1 1 calc(var(--slots) * 5.4375rem + var(--limits));
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.hotbar-info {
+  display: flex;
+  align-items: baseline;
+  gap: 0 0.75rem;
+}
+.hotbar-title {
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ffcd75;
+}
+.hotbar-note {
+  min-width: 0;
+  flex: 1;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: #c7d2dc;
+}
+.hotbar-row {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+.hotbar-slots {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  grid-template-columns: repeat(var(--slots), minmax(0, 1fr));
+  gap: 0.4375rem;
+}
+.hotbar-slots li {
+  display: flex;
+  min-width: 0;
+}
+.slot {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  border: var(--px) solid var(--k);
+  background: #fbf3dc;
+  padding: 0.3125rem 0.125rem 0.25rem;
+  text-align: center;
+  color: #0b0b0b;
+  box-shadow:
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #d6c595,
+    inset var(--px) var(--px) 0 #fffaf0,
+    0 var(--px) 0 #0d0e16;
+}
+.slot:hover:not(:disabled) {
+  background: #fffaf0;
+  transform: translateY(-0.125rem);
+}
+.slot:active:not(:disabled) {
+  transform: translateY(0.125rem);
+  box-shadow: inset var(--px) var(--px) 0 #d6c595;
+}
+.slot:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.slot-icon {
+  display: block;
+}
+.slot-name {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.slot-hint {
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  color: #4a4944;
+}
+.slot-cost,
+.slot-used {
+  position: absolute;
+  top: -0.4375rem;
+  border: 0.125rem solid var(--k);
+  padding: 0 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #0b0b0b;
+}
+.slot-cost {
+  right: -0.3125rem;
+  background: #ffcd75;
+}
+.slot-used {
+  left: -0.3125rem;
+  background: #f4f4f4;
+}
+/* 限额：黑底的小表，一行一项 */
+.hotbar-limits {
+  display: flex;
+  width: 8rem;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  border: var(--px) solid #0d0e16;
+  background: var(--k);
+  padding: 0.25rem 0.5rem;
+  box-shadow: inset 0 0 0 0.125rem #333c57;
+}
+.hotbar-limits dt {
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  color: #c7d2dc;
+}
+.hotbar-limits dd {
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #a7f070;
+}
+.hotbar-limits .is-over dt,
+.hotbar-limits .is-over dd {
+  color: #ffcd75;
+}
+
+/* 回放的几个按钮 */
+.replay-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  border: var(--px) solid #0d0e16;
+  background: var(--k);
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  color: #f4f4f4;
+  box-shadow: inset 0 0 0 0.125rem #333c57;
+}
+.replay-speed {
+  border: 0.125rem solid transparent;
+  padding: 0 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #c7d2dc;
+}
+.replay-speed[aria-pressed='true'] {
+  border-color: #0d0e16;
+  background: #ffcd75;
+  color: #0b0b0b;
+}
+.replay-track {
+  height: 0.375rem;
+  min-width: 4rem;
+  flex: 1;
+  background: #333c57;
+}
+.replay-track > div {
+  height: 100%;
+  background: #a7f070;
+}
+
+/* 师傅交代任务的对话框：靠下，像游戏里的对话 */
+.px dialog.briefing {
+  margin-bottom: 8vh;
+}
+
+/* ---------- 第 1 关：分拣台 ---------- */
+
+/* 分拣台上一件零件一张检验卡 */
+.bench {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+  gap: 0.75rem;
+}
+.bench-part {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.375rem;
+  border: var(--px) solid var(--k);
+  background: #fbf3dc;
+  padding: 0.4375rem 0.5rem 0.5rem;
+  color: #0b0b0b;
+  box-shadow:
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #d6c595,
+    inset var(--px) var(--px) 0 #fffaf0,
+    0.25rem 0.25rem 0 rgba(13, 14, 22, 0.35);
+}
+/* 分过的卡片暗一点，还没分的一眼看得出来 */
+.bench-part[data-picked] {
+  background: #ecdfbd;
+  box-shadow:
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #cbb98c,
+    0.25rem 0.25rem 0 rgba(13, 14, 22, 0.35);
+}
+.bench-part[data-result='disagree'] {
+  border-color: #b52828;
+  background: #f9e3e3;
+  box-shadow: 0.25rem 0.25rem 0 rgba(13, 14, 22, 0.35);
+}
+.bench-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.bench-id {
+  border: 0.125rem solid var(--k);
+  background: #333c57;
+  padding: 0 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: #ffcd75;
+}
+.bench-to {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #4a4944;
+}
+.bench-picks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.375rem;
+}
+/* 两个去向的按钮：按下去的那个陷下去、换颜色，前面还多一个对勾 */
+.pick {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #0b0b0b;
+  box-shadow:
+    inset -0.125rem -0.125rem 0 rgba(13, 14, 22, 0.18),
+    inset 0.125rem 0.125rem 0 rgba(255, 255, 255, 0.6),
+    0 0.125rem 0 #0d0e16;
+}
+.pick[aria-pressed='false']:hover:not(:disabled) {
+  background: #fff;
+}
+.pick[aria-pressed='true'] {
+  transform: translateY(0.125rem);
+  box-shadow: inset 0.125rem 0.125rem 0 rgba(13, 14, 22, 0.3);
+}
+.pick[aria-pressed='true']::before {
+  content: '✓';
+  font-weight: 800;
+}
+.pick[data-choice='ship'][aria-pressed='true'] {
+  background: #38b764;
+}
+.pick[data-choice='scrap'][aria-pressed='true'] {
+  background: #b13e53;
+  color: #fff;
+}
+.pick:disabled {
+  cursor: default;
+}
+.pick:disabled[aria-pressed='false'] {
+  opacity: 0.5;
+}
+
+/* 标准卡上教人看量表的那一张：不用撑满整栏 */
+.gauge-key {
+  max-width: 11rem;
+}
+
+/* 控制台里的两只箱子：占着后面几关元件栏的位置 */
+.hud-crates {
+  display: grid;
+  min-width: 0;
+  max-width: 34rem;
+  flex: 1 1 24rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+}
+.hud-crates .crate {
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 var(--px) 0 #0d0e16;
+}
+.hud-crates .crate-well {
+  flex: 1;
+  min-height: 3.75rem;
+  padding: 0.375rem;
+}
+
+/* ---------- 厂区（选关页） ---------- */
+
+/*
+ * 整页是厂区的草地：上面一条深色的顶栏，下面依次是厂区全景、各车间的订单板。
+ * 订单板和车间里浮在场景上的面板是同一种东西：深色的标题条，奶油色的纸面。
+ * 这一页不分三条，整页一起滚动。
+ */
+.yard {
+  min-height: 100%;
+  background-color: #5fa757;
+  background-size: calc(16 * var(--px)) calc(16 * var(--px));
+}
+.yard-top {
+  border-bottom: var(--px) solid #0d0e16;
+  padding: 0.5rem 1rem;
+  box-shadow: inset 0 calc(-1 * var(--px)) 0 #333c57;
+}
+.yard-top .stage-title {
+  font-size: 1.5rem;
+  letter-spacing: 0.14em;
+}
+.yard-lead {
+  font-size: 0.8125rem;
+  color: #c7d2dc;
+}
+.yard-cred {
+  font-size: 0.8125rem;
+  color: #c7d2dc;
+}
+.yard-cred strong {
+  margin-left: 0.125rem;
+  font-size: 1.0625rem;
+  color: #a7f070;
+}
+.yard-body {
+  display: flex;
+  max-width: 76rem;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 2.5rem;
+}
+.px .yard-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  background-color: #ffe7a8;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* 厂区全景，右边是工牌和下一张订单 */
+.yard-hero {
+  display: grid;
+  overflow: hidden;
+  border: var(--px) solid var(--k);
+  background: #5fa757;
+  box-shadow: 0.25rem 0.25rem 0 rgba(13, 14, 22, 0.4);
+}
+.yard-desk {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  border-top: var(--px) solid var(--k);
+  background: #333c57;
+  padding: 0.875rem 0.75rem 0.625rem;
+  box-shadow: inset 0 var(--px) 0 #566c86;
+}
+@media (min-width: 64rem) {
+  .yard-hero {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+  }
+  .yard-desk {
+    border-top: 0;
+    border-left: var(--px) solid var(--k);
+    box-shadow: inset var(--px) 0 0 #566c86;
+  }
+}
+.yard-link {
+  align-self: flex-start;
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  color: #f4f4f4;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+.yard-link:hover {
+  background: rgba(244, 244, 244, 0.12);
+}
+.px .yard-link:focus-visible,
+.px .shop-head :focus-visible {
+  outline-color: #ffcd75;
+}
+.yard-foot {
+  border: var(--px) solid #0d0e16;
+  background: var(--k);
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  color: #c7d2dc;
+  box-shadow: inset 0 0 0 0.125rem #333c57;
+}
+
+/* 术语手册：窄一点的一栏，一条术语一张小纸片 */
+.yard-book {
+  max-width: 50rem;
+  gap: 1rem;
+}
+.term {
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.3125rem 0.625rem 0.4375rem;
+  font-size: 0.875rem;
+  box-shadow: inset 0 -0.1875rem 0 #e6dcbb;
+}
+.term dt {
+  font-weight: 800;
+}
+.term dd {
+  color: #4a4944;
+}
+
+/* 进不去的关、没有的关：厂区草地上立着的一块告示 */
+.yard-notice {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 1rem 2rem;
+}
+.yard-notice > div {
+  display: flex;
+  width: min(100%, 30rem);
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  text-align: center;
+}
+
+/* 一个车间的订单板 */
+.shop {
+  border: var(--px) solid var(--k);
+  background: var(--color-surface);
+  box-shadow:
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #d6c595,
+    0.25rem 0.25rem 0 rgba(13, 14, 22, 0.4);
+}
+.shop-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+  border-bottom: var(--px) solid var(--k);
+  background: #333c57;
+  padding: 0.375rem 0.75rem;
+  color: #f4f4f4;
+  box-shadow: inset 0 0.125rem 0 #566c86;
+}
+.shop-name {
+  scroll-margin-top: 1rem;
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffcd75;
+}
+.shop-name span {
+  margin-left: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #c7d2dc;
+}
+.shop-note {
+  font-size: 0.75rem;
+  color: #c7d2dc;
+}
+/* 进度：黑底亮字的小看板 */
+.shop-count {
+  margin-left: auto;
+  border: 0.125rem solid #0d0e16;
+  background: var(--k);
+  padding: 0.0625rem 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #a7f070;
+  box-shadow: inset 0 0 0 0.0625rem #333c57;
+}
+.shop-count[data-complete] {
+  color: #ffcd75;
+}
+
+/*
+ * 车间的示意图：一小块车间地面，一条传送带串着各关的设备。
+ * 带子上转着的一段到最后一台通关的设备为止。
+ */
+.belt {
+  --node: 2.5rem;
+  position: relative;
+  margin: 0.75rem 0.75rem 0;
+  border: 0.125rem solid var(--k);
+  background: #4c9a6a;
+  padding: 0.625rem 0.75rem 0.375rem;
+  box-shadow: inset 0 var(--px) 0 rgba(13, 14, 22, 0.25);
+}
+.belt-track {
+  position: absolute;
+  top: calc(0.625rem + var(--node) / 2 - 0.4375rem);
+  right: calc(0.75rem + var(--node) / 2);
+  left: calc(0.75rem + var(--node) / 2);
+  height: 0.875rem;
+  border-block: 0.125rem solid var(--k);
+  background: repeating-linear-gradient(90deg, #333c57 0 0.375rem, #1a1c2c 0.375rem 0.5rem);
+}
+.belt-run {
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #94b0c2 0 0.375rem, #566c86 0.375rem 0.5rem);
+  animation: yard-belt 0.4s steps(4, end) infinite;
+}
+.belt-nodes {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+.belt-node {
+  display: flex;
+  width: var(--node);
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1875rem;
+}
+.belt-box {
+  position: relative;
+  display: grid;
+  width: var(--node);
+  height: var(--node);
+  place-items: center;
+  border: var(--px) solid var(--k);
+  background: #94b0c2;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: #0b0b0b;
+  box-shadow:
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #566c86,
+    inset var(--px) var(--px) 0 #dfe7ee;
+}
+.belt-node[data-state='done'] .belt-box {
+  background: #38b764;
+  box-shadow:
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #257179,
+    inset var(--px) var(--px) 0 #a7f070;
+}
+.belt-node[data-state='here'] .belt-box {
+  background: #ffcd75;
+  box-shadow:
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #c58a2c,
+    inset var(--px) var(--px) 0 #ffe7a8;
+}
+/* 设备角上的一盏灯 */
+.belt-lamp {
+  position: absolute;
+  top: -0.375rem;
+  right: -0.375rem;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border: 0.125rem solid var(--k);
+  background: #333c57;
+}
+.belt-node[data-state='done'] .belt-lamp {
+  background: #a7f070;
+}
+.belt-node[data-state='here'] .belt-lamp {
+  background: #ef7d57;
+}
+.belt-word {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #0b0b0b;
+}
+@media (max-width: 40rem) {
+  .belt {
+    --node: 1.875rem;
+    padding-inline: 0.375rem;
+  }
+  .belt-track {
+    right: calc(0.375rem + var(--node) / 2);
+    left: calc(0.375rem + var(--node) / 2);
+  }
+  .belt-box {
+    border-width: 0.125rem;
+    font-size: 0.8125rem;
+  }
+  .belt-word {
+    font-size: 0.625rem;
+  }
+}
+
+/* 订单卡：一关一张 */
+.tickets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0.75rem 0.625rem;
+  padding: 0.75rem 0.75rem 0.9375rem;
+}
+.tickets > li {
+  display: flex;
+  min-width: 0;
+}
+.ticket {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.4375rem 0.625rem 0.625rem;
+  text-align: left;
+  color: #0b0b0b;
+  box-shadow:
+    inset 0 -0.1875rem 0 #e6dcbb,
+    0 0.1875rem 0 #0d0e16;
+}
+button.ticket:hover:not(:disabled) {
+  background: #fff;
+  transform: translateY(-0.125rem);
+  box-shadow:
+    inset 0 -0.1875rem 0 #e6dcbb,
+    0 0.3125rem 0 #0d0e16;
+}
+button.ticket:active:not(:disabled) {
+  transform: translateY(0.1875rem);
+  box-shadow: inset 0 0.125rem 0 #e6dcbb;
+}
+/* 还进不去的关：纸是灰的，牌子也是灰的，角上一把锁 */
+.ticket:disabled {
+  cursor: not-allowed;
+  background: #ddd5bd;
+  color: #3d3c38;
+  box-shadow:
+    inset 0 -0.1875rem 0 #c9bf9f,
+    0 0.1875rem 0 #566c86;
+}
+/* 下一张订单：外面一圈黄框 */
+.ticket[data-suggested] {
+  background: #fff6d8;
+  box-shadow:
+    inset 0 -0.1875rem 0 #f1dfa6,
+    0 0 0 var(--px) #ffcd75,
+    0 0 0 calc(var(--px) + 0.125rem) var(--k);
+}
+button.ticket[data-suggested]:hover:not(:disabled) {
+  background: #fffaf0;
+  box-shadow:
+    inset 0 -0.1875rem 0 #f1dfa6,
+    0 0 0 var(--px) #ffcd75,
+    0 0 0 calc(var(--px) + 0.125rem) var(--k);
+}
+.ticket.is-planned {
+  border-style: dashed;
+  box-shadow: none;
+}
+.ticket-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+.ticket-no {
+  border: 0.125rem solid var(--k);
+  background: #333c57;
+  padding: 0 0.375rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: #ffcd75;
+}
+.ticket:disabled .ticket-no {
+  background: #566c86;
+  color: #f4f4f4;
+}
+.ticket-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem 0.375rem;
+}
+.ticket-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  color: #4a4944;
+}
+.ticket-tag.is-done {
+  color: #14602f;
+}
+.ticket-tag.is-locked {
+  color: #3d3c38;
+}
+.ticket-tag.is-next {
+  border: 0.125rem solid var(--k);
+  background: #ffcd75;
+  padding: 0 0.375rem;
+  line-height: 1.4;
+  color: #0b0b0b;
+}
+.ticket-title {
+  margin-top: 0.3125rem;
+  font-size: 1rem;
+  font-weight: 800;
+}
+.ticket-order {
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  color: #4a4944;
+}
+.ticket:disabled .ticket-order {
+  color: #3d3c38;
+}
+.ticket-medals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.75rem;
+  margin-top: 0.5rem;
+  border-top: 0.125rem dashed #8f7f58;
+  padding-top: 0.375rem;
+  font-size: 0.75rem;
+}
+
+/* ---------- 放不下三条的时候 ---------- */
+
+/*
+ * 投影模式：右边那一栏跟着文字放大，会把生产线挤小。
+ * 改成一列：生产线占满整行，订单和设置并排放到它下面。
+ */
+:root[data-projector='true'] .stage-floor {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  grid-template-areas:
+    'main'
+    'side'
+    'more';
+}
+/* 第 1 关没有生产线可挤：订单和标准卡要先看，排在分拣台上面 */
+:root[data-projector='true'] .stage-floor.is-manual {
+  grid-template-areas:
+    'side'
+    'main';
+}
+:root[data-projector='true'] .stage-side {
+  position: static;
+  max-height: none;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  overflow: visible;
+}
+:root[data-projector='true'] .stage-side > * {
+  flex: 1 1 18rem;
+}
+
+/* 屏幕窄或者矮：不分三条了，整页一起滚动，控制台跟在场景后面 */
+@media (max-width: 63.99rem), (max-height: 33.99rem) {
+  .stage {
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+  }
+  .stage-scroll {
+    flex: none;
+    overflow: visible;
+    container-type: normal;
+  }
+  .stage-floor {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      'main'
+      'side'
+      'more';
+  }
+  .stage-floor.is-manual {
+    grid-template-areas:
+      'side'
+      'main';
+  }
+  .stage-side {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .hotbar,
+  .hud-crates {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .hotbar-row {
+    flex-wrap: wrap;
+  }
+  .hotbar-slots {
+    flex-basis: 100%;
+    grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  }
+}
+
+/* ---------- 动效。都是一格一格跳的，不是平滑的；关掉动画时一步到位 ---------- */
+
+@keyframes yard-belt {
+  to {
+    background-position: 0.5rem 0;
+  }
+}
+@keyframes px-belt {
+  to {
+    stroke-dashoffset: -8;
+  }
+}
+@keyframes px-bump {
+  0% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(3px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes px-plus {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+}
+@keyframes px-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes px-lamp {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes px-hop {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes px-drop {
+  0% {
+    transform: translateY(-0.5rem);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes px-blink {
+  0%,
+  93% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes px-mouth {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.px-belt {
+  animation: px-belt 0.3s linear infinite;
+}
+.px-bump {
+  animation: px-bump 0.18s steps(3, end) both;
+}
+.px-plus {
+  animation: px-plus 0.5s steps(5, end) both;
+}
+.px-pulse {
+  animation: px-pulse 0.9s steps(2, end) infinite;
+}
+.px-lamp {
+  animation: px-lamp 1.2s steps(2, end) infinite;
+}
+.px-lamp-busy {
+  animation-duration: 0.24s;
+}
+.px-hop {
+  animation: px-hop 0.4s steps(2, end) infinite;
+}
+/* 眨眼和张嘴：平时看不见，动画放到那一段时才露出来 */
+.px-blink {
+  opacity: 0;
+  animation: px-blink 4.6s steps(1, end) infinite;
+}
+.px-mouth {
+  opacity: 0;
+  animation: px-mouth 0.22s steps(1, end) infinite;
+}
+
+/* ---------- 物流区：仓库的地面 ---------- */
+
+/*
+ * 一格地面是一张 16×16 的像素图，几张图叠着当背景（地砖在最下面，油污、路障、充电桩盖在上面）。
+ * 格子里的字都垫着一块小牌子：压在什么地面上都看得清。
+ */
+.board {
+  margin: 0 auto;
+  border: var(--px) solid var(--k);
+  background: #94b0c2;
+  box-shadow: 0.25rem 0.25rem 0 rgba(13, 14, 22, 0.35);
+  user-select: none;
+}
+.board-grid {
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
+.tile {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  line-height: 1;
+  color: #0b0b0b;
+}
+button.tile {
+  cursor: pointer;
+}
+button.tile:hover {
+  filter: brightness(1.1);
+}
+.tile[data-ring='selected'] {
+  box-shadow:
+    inset 0 0 0 var(--px) var(--k),
+    inset 0 0 0 calc(2 * var(--px)) #ffcd75;
+}
+.tile[data-ring='wrong'] {
+  box-shadow:
+    inset 0 0 0 var(--px) var(--k),
+    inset 0 0 0 calc(2 * var(--px)) #ef7d57;
+}
+/* 已经发现、还没探查：一圈虚线 */
+.tile[data-ring='frontier'] {
+  outline: var(--px) dashed #164a8a;
+  outline-offset: calc(-1 * var(--px));
+}
+.px button.tile:focus-visible {
+  z-index: 1;
+  outline: var(--px) solid var(--k);
+  outline-offset: calc(-1 * var(--px));
+  box-shadow: inset 0 0 0 calc(2 * var(--px)) #ffcd75;
+}
+.tile-tag {
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  z-index: 1;
+  border: 0.0625rem solid var(--k);
+  background: #ffcd75;
+  padding: 0.0625rem 0.1875rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #0b0b0b;
+}
+.tile-tag.at-right {
+  right: 0.125rem;
+  left: auto;
+}
+.tile-tag.is-goal {
+  background: var(--k);
+  color: #ffcd75;
+}
+.tile-tag.is-charger {
+  background: #a7f070;
+}
+.tile-tag.is-zone {
+  background: #b13e53;
+  color: #fff;
+}
+.tile-tag.is-oil {
+  background: #333c57;
+  color: #f4f4f4;
+}
+.tile-tag.is-slick {
+  background: #73eff7;
+}
+.tile-tag.is-inline {
+  position: static;
+  display: inline-block;
+}
+.tile-num {
+  position: absolute;
+  right: 0.125rem;
+  bottom: 0.125rem;
+  border: 0.0625rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.0625rem 0.1875rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.tile-arrow {
+  max-width: 70%;
+  max-height: 70%;
+}
+
+/* 地面和待探查名单并排摆；放不下时名单换到下面 */
+.board-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.board-row > .board {
+  flex: 0 1 auto;
+  margin: 0;
+}
+
+/*
+ * 待探查名单：一张纸上摆着几只箱子，一只箱子是一个已经发现、还没探查的格子。
+ * 箱子按放进名单的先后排；“走到黑”的叠成一摞，最晚进来的在最上面。
+ */
+.openlist {
+  display: flex;
+  flex: 0 0 13.5rem;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 12rem;
+  padding: 0.5rem 0.625rem;
+  font-size: 0.8125rem;
+  color: var(--color-ink-2);
+}
+.openlist-title {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #0b0b0b;
+}
+.openlist-rule {
+  line-height: 1.35;
+}
+.openlist-end,
+.openlist-more,
+.openlist-key,
+.openlist-empty {
+  font-size: 0.75rem;
+}
+.openlist-end {
+  font-weight: 700;
+  color: #0b0b0b;
+}
+.openlist-key {
+  margin-top: auto;
+  border-top: 0.0625rem dashed var(--color-axis);
+  padding-top: 0.25rem;
+}
+/* 待查名单里的小箱子。名字带 ol- 前缀：质检线的分类箱叫 .crates / .crate，不能重名 */
+.ol-crates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.ol-crates.is-stack {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0;
+}
+.ol-crate {
+  position: relative;
+  display: flex;
+  min-width: 3.75rem;
+  flex-direction: column;
+  align-items: center;
+  border: 0.125rem solid var(--k);
+  background: #e0a060;
+  padding: 0.125rem 0.25rem;
+  line-height: 1.2;
+  color: #0b0b0b;
+  box-shadow:
+    inset -0.125rem -0.125rem 0 #b06a38,
+    inset 0.125rem 0.125rem 0 #f2c48a;
+}
+.ol-crates.is-stack .ol-crate {
+  flex-direction: row;
+  justify-content: center;
+  gap: 0.375rem;
+  width: 7.5rem;
+  margin-top: -0.125rem;
+}
+.ol-crates.is-stack .ol-crate:first-child {
+  margin-top: 0;
+}
+.crate-at {
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+.crate-num {
+  border: 0.0625rem solid var(--k);
+  background: #fffdf4;
+  padding: 0 0.1875rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.crate-flag {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.375rem;
+  border: 0.0625rem solid var(--k);
+  background: #a7f070;
+  padding: 0 0.1875rem;
+  font-size: 0.625rem;
+  font-weight: 800;
+}
+.ol-crate.is-next {
+  background: #ffcd75;
+  box-shadow:
+    inset -0.125rem -0.125rem 0 #d79a3c,
+    inset 0.125rem 0.125rem 0 #fff0c2;
+}
+.ol-crate.is-hot {
+  outline: 0.125rem solid #164a8a;
+  outline-offset: 0.0625rem;
+}
+.tile-swatch.is-listed {
+  outline: 0.125rem dashed #164a8a;
+  outline-offset: -0.125rem;
+}
+
+/* 地面下面的说明：图例和几句话，写在一张纸上 */
+.board-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--color-ink-2);
+}
+.board-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+.board-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.tile-swatch {
+  display: inline-flex;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 0.0625rem solid var(--k);
+  background-size: 100% 100%;
+}
+.board-legend-route {
+  display: inline-block;
+  width: 1.5rem;
+  height: 0.3125rem;
+  background: repeating-linear-gradient(90deg, #ef7d57 0 0.3125rem, transparent 0.3125rem 0.5rem);
+  outline: 0.0625rem solid var(--k);
+}
+
+/* ---------- 物流区：控制台上的操作 ---------- */
+
+/* 控制台右边的一块：这张订单上能做的操作（方向键、芯片、贴纸） */
+.hud-deck {
+  display: flex;
+  min-width: 0;
+  max-width: 46rem;
+  flex: 1 1 24rem;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.deck-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+/* 一个可以选的东西：奶油色的卡片，上面是名字，下面一句说明。选中的那张陷下去、变黄，名字前面多一个对勾 */
+.opt {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 8.5rem;
+  flex-direction: column;
+  gap: 0.125rem;
+  border: var(--px) solid var(--k);
+  background: #fbf3dc;
+  padding: 0.3125rem 0.4375rem 0.375rem;
+  text-align: left;
+  color: #0b0b0b;
+  box-shadow:
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #d6c595,
+    inset var(--px) var(--px) 0 #fffaf0,
+    0 var(--px) 0 #0d0e16;
+}
+.opt:hover:not(:disabled):not([aria-pressed='true']) {
+  background: #fffaf0;
+  transform: translateY(-0.125rem);
+}
+.opt[aria-pressed='true'] {
+  transform: translateY(0.125rem);
+  background: #ffcd75;
+  box-shadow: inset var(--px) var(--px) 0 #c58a2c;
+}
+.opt:disabled {
+  cursor: not-allowed;
+}
+.opt:disabled[aria-pressed='false'] {
+  opacity: 0.55;
+}
+.opt-name {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.opt[aria-pressed='true'] .opt-name::after {
+  content: '✓';
+  margin-left: auto;
+}
+.opt-note {
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  color: #33322e;
+}
+.opt.is-small {
+  flex-basis: 7rem;
+  padding-block: 0.1875rem 0.25rem;
+}
+.opt.is-small .opt-name {
+  font-size: 0.8125rem;
+}
+
+/* 一组档位：上面是名字和一句说明，下面一排按钮 */
+.dial {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 8.5rem;
+  flex-direction: column;
+  gap: 0.1875rem;
+  border: 0.125rem solid var(--k);
+  background: #29324a;
+  padding: 0.25rem 0.4375rem 0.375rem;
+  box-shadow: inset 0 0.125rem 0 #566c86;
+}
+.dial legend {
+  float: left;
+  width: 100%;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffcd75;
+}
+.dial-note {
+  clear: both;
+  flex: 1;
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  color: #c7d2dc;
+}
+.dial-keys {
+  display: flex;
+  gap: 0.25rem;
+}
+.dial-keys .hud-tab {
+  min-width: 0;
+  flex: 1;
+  padding-inline: 0.25rem;
+}
+/* 悬停：底色只能略亮一点（再亮，白字的对比度就不到 4.5:1），所以另加一圈黄边 */
+.hud-tab:hover:not(:disabled):not([aria-pressed='true']) {
+  background: #59708b;
+  box-shadow: inset 0 0 0 0.125rem #ffcd75;
+}
+
+/* 方向键：十字排开的四个键 */
+.pad {
+  display: grid;
+  width: 9.75rem;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3125rem;
+}
+.pad-key {
+  display: grid;
+  height: 2.75rem;
+  place-items: center;
+  border: var(--px) solid var(--k);
+  background: #fbf3dc;
+  color: #0b0b0b;
+  box-shadow:
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #d6c595,
+    inset var(--px) var(--px) 0 #fffaf0,
+    0 var(--px) 0 #0d0e16;
+}
+.pad-key:hover:not(:disabled) {
+  background: #fffaf0;
+}
+.pad-key:active:not(:disabled) {
+  transform: translateY(0.125rem);
+  box-shadow: inset var(--px) var(--px) 0 #d6c595;
+}
+.pad-key:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.deck-meter {
+  width: auto;
+  min-width: 8rem;
+}
+.deck-meter .rf-btn {
+  margin-top: 0.125rem;
+  align-self: flex-start;
+}
+
+/* 这一趟的结果：看板上的几个数 */
+.led-title {
+  margin-bottom: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ffcd75;
+}
+.led-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 1rem;
+}
+.led-stats dt {
+  font-size: 0.75rem;
+  color: #c7d2dc;
+}
+.led-stats dd {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #a7f070;
+}
+.led-stats dd span {
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #c7d2dc;
+}
+.led-rule {
+  margin-top: 0.5rem;
+  border-top: 0.125rem dashed #566c86;
+  padding-top: 0.375rem;
+}
+.stage-side > .led {
+  margin-bottom: 0;
+}
+/* 试送的每一趟：一格一盏灯 */
+.trips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1875rem;
+}
+.trip {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0.125rem solid #0d0e16;
+  background: #38b764;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #0b0b0b;
+}
+.trip[data-outcome='missed'],
+.trip[data-trespass='yes'] {
+  background: #b13e53;
+  color: #fff;
+}
+.trip:hover {
+  filter: brightness(1.15);
+}
+.trip[aria-pressed='true'] {
+  border-color: #ffcd75;
+  box-shadow: 0 0 0 0.125rem #ffcd75;
+}
+
+@media (max-width: 63.99rem), (max-height: 33.99rem) {
+  .hud-deck {
+    max-width: none;
+    flex-basis: 100%;
+  }
+}
+.meter-label {
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  color: #c7d2dc;
+}
+.meter-value {
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #a7f070;
+}
+.dial.is-wide {
+  flex: none;
+}
+.hud-deck.is-pad {
+  max-width: 9.75rem;
+  flex: 0 0 9.75rem;
+}
+/* 学徒记的分数里最高的一项 */
+.q-best {
+  background: #ffcd75;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 0.0625rem var(--k);
+}
+
+/* ---------- 工位关卡（从能源站起）：控制台上的旋钮 ---------- */
+
+/*
+ * 一个旋钮：深色的一块，上面是名字，下面是滑块和读数。
+ * 滑块和读数是同一个数：拖滑块、按方向键、直接填数都可以。
+ */
+.knob {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 13rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.25rem;
+  border: 0.125rem solid var(--k);
+  background: #29324a;
+  padding: 0.25rem 0.4375rem 0.375rem;
+  box-shadow: inset 0 0.125rem 0 #566c86;
+}
+.knob-label {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: #c7d2dc;
+}
+.knob-label strong {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffcd75;
+}
+.knob-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* 滑块：一道槽，走过的一段是亮的；滑块头是一块黄色的方钮 */
+.knob-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  flex: 1;
+  height: 1.5rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.knob-slider::-webkit-slider-runnable-track {
+  box-sizing: border-box;
+  height: 0.625rem;
+  border: 0.125rem solid #0d0e16;
+  background: linear-gradient(90deg, #38b764 var(--fill, 0%), #1a1c2c var(--fill, 0%));
+}
+.knob-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 0.875rem;
+  height: 1.375rem;
+  margin-top: -0.5rem;
+  border: 0.125rem solid #0d0e16;
+  border-radius: 0;
+  background: #ffcd75;
+  box-shadow:
+    inset -0.125rem -0.125rem 0 #c58a2c,
+    inset 0.125rem 0.125rem 0 #ffe7a8;
+}
+.knob-slider::-moz-range-track {
+  box-sizing: border-box;
+  height: 0.625rem;
+  border: 0.125rem solid #0d0e16;
+  background: linear-gradient(90deg, #38b764 var(--fill, 0%), #1a1c2c var(--fill, 0%));
+}
+.knob-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 0.875rem;
+  height: 1.375rem;
+  border: 0.125rem solid #0d0e16;
+  border-radius: 0;
+  background: #ffcd75;
+  box-shadow:
+    inset -0.125rem -0.125rem 0 #c58a2c,
+    inset 0.125rem 0.125rem 0 #ffe7a8;
+}
+.knob-slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+/* 读数：黑底亮字的小窗，可以直接填数 */
+.knob-value {
+  width: 4.75rem;
+  flex: none;
+  border: 0.125rem solid #0d0e16;
+  background: var(--k);
+  padding: 0.0625rem 0.25rem;
+  font-size: 1rem;
+  font-weight: 800;
+  text-align: right;
+  color: #a7f070;
+  box-shadow: inset 0 0 0 0.0625rem #333c57;
+}
+.knob-value:disabled {
+  opacity: 0.6;
+}
+.knob-unit {
+  flex: none;
+  font-size: 0.75rem;
+  color: #c7d2dc;
+}
+
+/* 一组带说明的选项：名字下面一排卡片 */
+.dial.is-cards {
+  flex: 1 1 14rem;
+}
+.dial.is-cards > .deck-row {
+  flex: 1;
+}
+
+/* 选装的东西（仪表）：元件栏里的一格，里面一个勾选框。装上的那一格陷下去、变黄 */
+label.slot {
+  cursor: pointer;
+}
+.slot.is-on {
+  transform: translateY(0.125rem);
+  background: #ffcd75;
+  box-shadow: inset var(--px) var(--px) 0 #c58a2c;
+}
+.slot.is-on:hover {
+  background: #ffcd75;
+  transform: translateY(0.125rem);
+}
+.slot.is-locked {
+  cursor: not-allowed;
+}
+.slot.is-locked:not(.is-on) {
+  opacity: 0.5;
+}
+.slot.is-locked:hover {
+  background: #fbf3dc;
+  transform: none;
+}
+.slot.is-locked.is-on:hover {
+  background: #ffcd75;
+  transform: translateY(0.125rem);
+}
+.slot-check {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  top: -0.4375rem;
+  left: -0.3125rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  border: 0.125rem solid var(--k);
+  border-radius: 0;
+  background: #fffdf4 center / 0.75rem no-repeat;
+  cursor: inherit;
+}
+.slot-check:checked {
+  background-color: #38b764;
+}
+/* 勾选框在奶油色的格子上：焦点用深色的框，黄色的看不清 */
+.px .hud .slot-check:focus-visible {
+  outline-color: #f4f4f4;
+  outline-offset: 0.0625rem;
+  box-shadow: 0 0 0 0.25rem var(--k);
+}
+
+/* ---------- 能源站：预订看板 ---------- */
+
+/*
+ * 看板：一块立在地上的钢框板子，里面一张纸，图画在纸上。
+ * 图本身是平的，数字一个也不改；记号都只有横平竖直的边，放大缩小都是利落的方块。
+ */
+.plot-board {
+  width: min(100%, 54rem);
+  margin: 0 auto;
+  border: var(--px) solid var(--k);
+  background: #94b0c2;
+  padding: calc(2 * var(--px));
+  box-shadow:
+    inset var(--px) var(--px) 0 #dfe7ee,
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #566c86,
+    0.25rem 0.25rem 0 rgba(13, 14, 22, 0.35);
+}
+.plot-paper {
+  --paper: #fffdf4;
+  --grid: #ebe3c8;
+  position: relative;
+  margin: 0;
+  border: 0.125rem solid var(--k);
+  background: var(--paper);
+  padding: 0.4375rem 0.625rem 0.5rem;
+  color: #0b0b0b;
+}
+/* 方案不能运行的时候：一张空白的纸，中间一句话 */
+.plot-off {
+  display: flex;
+  min-height: 13rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.plot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--color-ink-2);
+}
+.plot-head .rf-btn {
+  flex: none;
+}
+.plot-tip {
+  position: absolute;
+  top: 0.125rem;
+  z-index: 1;
+  border: 0.125rem solid var(--k);
+  background: #fbf3dc;
+  padding: 0.1875rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0.1875rem 0.1875rem 0 rgba(13, 14, 22, 0.3);
+}
+.plot-tip strong {
+  font-weight: 800;
+}
+.plot-table {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+.plot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1rem;
+  margin-top: 0.375rem;
+  border-top: 0.125rem dashed #cbb98c;
+  padding-top: 0.3125rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-2);
+}
+.plot-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.plot-key {
+  display: block;
+  flex: none;
+}
+/* 纸的最下面一行：预估器现在是哪个式子。黑底亮字，和纸上的图分开 */
+.plot-foot {
+  margin: 0.4375rem -0.625rem -0.5rem;
+  border-top: 0.125rem solid var(--k);
+  background: var(--k);
+  padding: 0.25rem 0.625rem;
+  color: #f4f4f4;
+}
+.plot-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.625rem;
+  font-size: 0.875rem;
+}
+
+/*
+ * 配电柜：一个班次一只开关，按班次的先后排开。订少了的那只跳下来。
+ * 这一排和图用同一把尺子：左右留的空和图的坐标区一样宽，按班次排开的图里，开关正好在各自的柱子下面。
+ */
+.breakers {
+  margin-top: 0.125rem;
+}
+/* 还没有开工的班次：开关先灰着 */
+.breaker[data-state='pending'] .breaker-art {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+
+/* 预估器的线上的把手：拖它就是拧旋钮 */
+.plot-handle {
+  cursor: ns-resize;
+  touch-action: none;
+}
+.plot-handle:hover rect,
+.plot-handle.is-dragging rect {
+  fill: #ffcd75;
+}
+
+/* ---------- 能源站：配电房 ---------- */
+
+/* 配电房和预订看板并排；放不下时配电房在上面 */
+.power-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.power-row > .plot-board {
+  flex: 1 1 30rem;
+  width: auto;
+  min-width: 0;
+  max-width: 54rem;
+  margin: 0;
+}
+.powerroom {
+  display: flex;
+  flex: 0 0 13.5rem;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.5rem 0.625rem;
+  font-size: 0.8125rem;
+  color: var(--color-ink-2);
+}
+.powerroom-title {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #0b0b0b;
+}
+.powerroom-shift {
+  display: flex;
+  min-height: 3.6em;
+  flex-direction: column;
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.1875rem 0.375rem;
+  line-height: 1.2;
+}
+.powerroom-shift strong {
+  font-size: 0.9375rem;
+  color: #0b0b0b;
+}
+.powerroom-floor {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  gap: 0.75rem;
+  min-height: 8.5rem;
+}
+.gauge {
+  display: flex;
+  flex: 0 0 5.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+}
+.gauge-tube {
+  position: relative;
+  width: 1.75rem;
+  flex: 1;
+  border: 0.125rem solid var(--k);
+  background: #333c57;
+  box-shadow: inset 0.125rem 0 0 #1a1c2c;
+}
+.gauge-fill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: #41a6f6;
+  box-shadow: inset 0.25rem 0 0 #73eff7;
+  animation: gauge-rise 0.28s steps(7, end) both;
+}
+.gauge-fill.is-over {
+  background: #b13e53;
+  box-shadow: inset 0.25rem 0 0 #ef7d57;
+}
+@keyframes gauge-rise {
+  from {
+    height: 0;
+  }
+}
+/* 多订的那一截：柱子顶到预订线之间，画成斜纹 */
+.gauge-spare {
+  position: absolute;
+  right: 0;
+  left: 0;
+  background: repeating-linear-gradient(135deg, #ffcd75 0 0.1875rem, transparent 0.1875rem 0.375rem);
+}
+.gauge-mark {
+  position: absolute;
+  right: -0.25rem;
+  left: -0.25rem;
+  height: 0.1875rem;
+  margin-bottom: -0.09375rem;
+  background: #ffcd75;
+  box-shadow: 0 0 0 0.0625rem var(--k);
+}
+.gauge-mark span {
+  position: absolute;
+  bottom: -0.5rem;
+  left: calc(100% + 0.25rem);
+  border: 0.0625rem solid var(--k);
+  background: #ffcd75;
+  padding: 0 0.1875rem;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: #0b0b0b;
+}
+.gauge-name,
+.powerroom-unit span {
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+.powerroom-kit {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  /* 给功率表上“预订”的小牌子让出地方 */
+  padding-left: 1.5rem;
+}
+.powerroom-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+}
+.powerroom-line {
+  min-height: 2.6em;
+  line-height: 1.3;
+  color: #0b0b0b;
+}
+.powerroom-line.is-trip {
+  font-weight: 800;
+  color: #8a1f33;
+}
+.powerroom-tally {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.375rem;
+}
+.powerroom-tally > div {
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.125rem 0.375rem;
+}
+.powerroom-tally > div.is-bad {
+  background: #f6c9c9;
+}
+.powerroom-tally dt {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+.powerroom-tally dd {
+  position: relative;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0b0b0b;
+}
+.powerroom-tally dd span {
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+.powerroom-coin {
+  position: absolute;
+  top: -0.25rem;
+  right: 0.125rem;
+  animation: px-drop 0.25s steps(4, end) both;
+}
+.powerroom-note {
+  font-size: 0.6875rem;
+  line-height: 1.3;
+}
+.breakers-row {
+  display: grid;
+  align-items: end;
+}
+.breakers-key {
+  display: flex;
+  align-self: center;
+  justify-content: flex-end;
+  padding-right: 0.3125rem;
+}
+.breaker {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.0625rem;
+  border: 0.125rem solid transparent;
+  background: transparent;
+  padding: 0.125rem 0 0.0625rem;
+  color: #0b0b0b;
+}
+.breaker:hover,
+.breaker.is-lit {
+  border-color: var(--k);
+  background: #ffe7a8;
+}
+.breaker[aria-pressed='true'] {
+  border-color: var(--k);
+  background: #ffcd75;
+}
+/* 异常班次：和图上一样，套一个虚线框 */
+.breaker[data-outlier] {
+  outline: 0.125rem dashed var(--k);
+  outline-offset: 0.0625rem;
+}
+.px .breaker:focus-visible {
+  z-index: 1;
+  outline: var(--px) solid var(--k);
+  outline-offset: 0.0625rem;
+}
+.breaker-art {
+  display: block;
+  width: min(1.5rem, 100%);
+  height: auto;
+}
+.breaker-no {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.breakers-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem 0.875rem;
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-2);
+}
+.breakers-note span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.breakers-note .breaker-art {
+  width: 0.75rem;
+}
+
+/* 看板上的小表：同一条线，两种算法 */
+.led-table {
+  width: 100%;
+  font-size: 0.75rem;
+}
+.led-table th {
+  font-weight: 400;
+  text-align: left;
+  color: #c7d2dc;
+}
+.led-table td {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: #a7f070;
+}
+
+/* 能源站第 6 关：学生放到一边的班次，和图上一样套一个虚线框 */
+.breaker[data-aside] {
+  outline: 0.125rem dashed var(--k);
+  outline-offset: 0.0625rem;
+}
+.aside-meter {
+  max-width: 16rem;
+}
+
+/* 能源站第 4 关：U 形槽和槽里的小车 */
+.bowl {
+  max-width: 68.25rem;
+  margin: 0 auto 0.75rem;
+  font-size: 0.8125rem;
+}
+.bowl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.75rem;
+  margin-bottom: 0.125rem;
+}
+.bowl-head span {
+  color: var(--color-ink-2);
+}
+/* 小车挪到新位置：一格一格跳过去；关掉动画时一步到位 */
+.bowl-cart {
+  transition: transform 0.36s steps(6, end);
+}
+.bowl-line {
+  margin-top: 0.125rem;
+  font-weight: 700;
+}
+.bowl-note {
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-2);
+}
+
+/* ---------- 维修站：诊断线、图和工单 ---------- */
+
+/*
+ * 一张纸：维修站地上的东西（图、表、工单）都写在纸上。
+ * 纸比面板白一些，图上的记号描的边跟着用纸的颜色。
+ */
+.sheet {
+  --paper: #fffdf4;
+  --grid: #ebe3c8;
+  --color-surface: #fffdf4;
+  min-width: 0;
+  border: 0.125rem solid var(--k);
+  background: var(--paper);
+  padding: 0.5rem 0.75rem 0.625rem;
+  font-size: 0.875rem;
+  color: #0b0b0b;
+  box-shadow: 0.25rem 0.25rem 0 rgba(13, 14, 22, 0.35);
+}
+/* 现在要看、要动手的那一张：左边一道黄边 */
+.sheet.is-now {
+  box-shadow:
+    inset 0.375rem 0 0 #ffcd75,
+    0.25rem 0.25rem 0 rgba(13, 14, 22, 0.35);
+  padding-left: 1rem;
+}
+/* 只有图例或者一句说明的小纸条 */
+.sheet.is-note {
+  width: fit-content;
+  max-width: 100%;
+  padding-block: 0.3125rem;
+}
+.sheet-title {
+  margin-bottom: 0.3125rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+.sheet-note {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+.sheet > .plot-legend:first-child {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+.sheets {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+/* 两张并排；放不下就上下排 */
+.sheets.is-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+}
+.sheet-table {
+  width: 100%;
+  font-size: 0.8125rem;
+}
+.sheet-table th,
+.sheet-table td {
+  padding: 0.125rem 0.5rem 0.125rem 0;
+  text-align: left;
+}
+.sheet-table thead th {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-ink-2);
+}
+.sheet-table tbody tr {
+  border-top: 0.0625rem solid var(--grid);
+}
+.sheet-table tbody th {
+  font-weight: 700;
+}
+.sheet-table tr.is-chosen {
+  background: #ffe7a8;
+  font-weight: 800;
+}
+
+/* 纸上的几个选项里选一个：一排小按键，选中的陷下去、变黄 */
+.seg {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+.seg legend {
+  float: left;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.seg-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+/* 选项带说明：名字单独一行，下面一排卡片 */
+.seg.is-cards {
+  display: block;
+}
+.seg.is-cards legend {
+  float: none;
+  margin-bottom: 0.25rem;
+}
+.seg-note {
+  margin-bottom: 0.3125rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-2);
+}
+.seg .opt {
+  flex-basis: 11rem;
+}
+.seg-key {
+  border: 0.125rem solid var(--k);
+  background: #fbf3dc;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #0b0b0b;
+  box-shadow:
+    inset -0.125rem -0.125rem 0 #d6c595,
+    inset 0.125rem 0.125rem 0 #fffaf0;
+}
+.seg-key:hover:not(:disabled):not([aria-pressed='true']) {
+  background: #fffaf0;
+}
+.seg-key[aria-pressed='true'] {
+  background: #ffcd75;
+  box-shadow: inset 0.125rem 0.125rem 0 #c58a2c;
+}
+.seg-key[aria-pressed='true']::before {
+  content: '✓ ';
+}
+.seg-key:disabled {
+  cursor: not-allowed;
+}
+.seg-key:disabled[aria-pressed='false'] {
+  opacity: 0.55;
+}
+
+/*
+ * 诊断线。一道闸门是一台机器：钢壳，顶上一条深色的铭牌，下面左边是面板（看哪个读数、阈值），右边一张图。
+ * 机器下面分出两条道：“是”和“否”，各接着下一道闸门，或者一张写着“放行 / 停机检修”的单子。
+ */
+.gate-node {
+  min-width: 0;
+}
+.gate {
+  border: var(--px) solid var(--k);
+  background: #94b0c2;
+  padding: calc(2 * var(--px));
+  box-shadow:
+    inset var(--px) var(--px) 0 #dfe7ee,
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #566c86,
+    0.25rem 0.25rem 0 rgba(13, 14, 22, 0.35);
+}
+.gate-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+  border: 0.125rem solid var(--k);
+  background: #333c57;
+  padding: 0.1875rem 0.5rem;
+  color: #f4f4f4;
+  box-shadow: inset 0 0.125rem 0 #566c86;
+}
+.gate-title {
+  min-width: 0;
+  flex: 1 1 12rem;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffcd75;
+}
+.gate-count {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #c7d2dc;
+}
+/* 面板和图并排；机器窄的时候（接在别的闸门下面）图排到面板下面，不然图上的字小得看不清 */
+.gate-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: stretch;
+  gap: 0.375rem;
+  margin-top: 0.375rem;
+}
+.gate-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+/* 面板里的两块是上下排的：不按控制台上那样分宽度 */
+.gate-panel > * {
+  flex: none;
+}
+.gate-strip {
+  --paper: #fffdf4;
+  --color-surface: #fffdf4;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  border: 0.125rem solid var(--k);
+  background: var(--paper);
+  padding: 0.125rem 0.25rem;
+}
+.px .gate-head :focus-visible,
+.px .gate-panel :focus-visible {
+  outline-color: #ffcd75;
+}
+/* 两条道：各有一根从机器上接下来的管子，管子顶上一块牌子写着“是”或“否” */
+.gate-branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  align-items: start;
+  gap: 0 0.75rem;
+  padding: 0 0.75rem;
+}
+.branch {
+  min-width: 0;
+  border-left: calc(2 * var(--px)) solid var(--k);
+  padding: 0.5rem 0 0.25rem 0.5rem;
+}
+.branch-tag {
+  width: fit-content;
+  margin: 0 0 0.375rem -0.5rem;
+  border: 0.125rem solid var(--k);
+  border-left: 0;
+  background: #ffcd75;
+  padding: 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #0b0b0b;
+}
+/* 末端的一张单子：左边一道色条，绿的是放行，红的是停机检修（单子上的按键也写着） */
+.leaf {
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.3125rem 0.5rem 0.4375rem 0.875rem;
+  color: #0b0b0b;
+  box-shadow:
+    inset 0.375rem 0 0 #38b764,
+    0.1875rem 0.1875rem 0 rgba(13, 14, 22, 0.35);
+}
+.leaf[data-kind='stop'] {
+  box-shadow:
+    inset 0.375rem 0 0 #b13e53,
+    0.1875rem 0.1875rem 0 rgba(13, 14, 22, 0.35);
+}
+.leaf-count {
+  font-size: 0.75rem;
+  color: var(--color-ink-2);
+}
+.leaf-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+  margin-top: 0.25rem;
+}
+
+/* 控制台上的一句小字 */
+.deck-tip {
+  min-width: 0;
+  flex: 1 1 12rem;
+  align-self: center;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #c7d2dc;
+}
+/* 按键上的字长：放不下就折行 */
+.dial-keys.is-wrap {
+  flex-wrap: wrap;
+}
+.dial-keys.is-wrap .hud-tab {
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+/* 检修哪一台：一道工序一组 */
+.dial.is-repairs {
+  flex: 2 1 18rem;
+}
+.repair-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.875rem;
+}
+.repair-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+.repair-stage > span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #c7d2dc;
+}
+
+/* 看板上的一句提醒 */
+.led-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  margin-top: 0.375rem;
+  border: 0.125rem solid #0d0e16;
+  background: #ffcd75;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #0b0b0b;
+}
+
+/* 每一次训练判错几台：一行一根条 */
+.draws {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+}
+.draws li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.draw-no {
+  width: 3.75rem;
+  flex: none;
+  color: var(--color-ink-2);
+}
+.draw-bar {
+  min-width: 0.1875rem;
+  height: 0.8125rem;
+  border: 0.0625rem solid var(--k);
+  background: var(--color-series-1);
+}
+
+/* 一排小卡片：一台学习机、一个特征 */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+}
+.chips > li {
+  min-width: 0;
+}
+.chip {
+  border: 0.125rem solid var(--k);
+  background: #fbf3dc;
+  padding: 0.125rem 0.5rem 0.1875rem;
+  box-shadow: inset 0 -0.125rem 0 #e6dcbb;
+}
+.relay {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+  font-size: 0.8125rem;
+}
+.relay-arrow {
+  padding: 0 0 0.1875rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-2);
+}
+
+/* 工单：一张一张的小纸条，上面是拆开的词 */
+.slips {
+  min-width: 0;
+}
+.slips-title {
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 0.375rem;
+  border: 0.125rem solid var(--k);
+  background: var(--k);
+  padding: 0.0625rem 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #f4f4f4;
+}
+.slips ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.slip {
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.3125rem 0.5rem 0.375rem;
+  color: #0b0b0b;
+  box-shadow: 0.1875rem 0.1875rem 0 rgba(13, 14, 22, 0.3);
+}
+/* 判错的那一张：左边一道红边（下面的字里也写着“判错了”） */
+.slip.is-wrong {
+  box-shadow:
+    inset 0.375rem 0 0 #b13e53,
+    0.1875rem 0.1875rem 0 rgba(13, 14, 22, 0.3);
+  padding-left: 0.875rem;
+}
+.slip-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.word {
+  border: 0.0625rem solid #cbb98c;
+  background: #fbf3dc;
+  padding: 0 0.3125rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.word.is-unknown {
+  border: 0.0625rem dashed var(--k);
+  background: transparent;
+}
+.word.is-pii {
+  border-color: var(--k);
+  background: #ffcd75;
+  font-weight: 700;
+}
+.word.is-masked {
+  border-color: var(--k);
+  background: var(--k);
+  color: #f4f4f4;
+}
+.slip-verdict {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-2);
+}
+.slip-verdict strong {
+  font-weight: 800;
+  color: #0b0b0b;
+}
+
+/* ---------- 维修站：诊断车间（送检之后体检卡一张一张流过去的地方） ---------- */
+
+.rp-floor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+  font-size: 0.8125rem;
+  color: #0b0b0b;
+}
+/* 还没有送检：只有排着队的体检卡和一句说明 */
+.rp-idle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-ink-2);
+}
+.rp-idle strong {
+  display: block;
+  color: #0b0b0b;
+}
+.rp-queue {
+  display: flex;
+  flex: none;
+}
+.rp-queue > * + * {
+  margin-left: -0.75rem;
+}
+/* 进口、诊断线、两个去处并排；放不下时去处排到下面 */
+.rp-floor-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.625rem;
+}
+.rp-inlet {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--color-ink-2);
+}
+.rp-middle {
+  display: flex;
+  min-width: 0;
+  flex: 3 1 18rem;
+  align-items: flex-start;
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.375rem 0.5rem;
+}
+.rp-middle > * {
+  min-width: 0;
+  flex: 1;
+}
+.rp-count {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: var(--color-ink-2);
+}
+/* 正在诊断线上的那张卡 */
+.rp-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 0.125rem solid var(--k);
+  background: #ffcd75;
+  padding: 0 0.3125rem 0 0.125rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: #0b0b0b;
+}
+/* 诊断线：一道闸门一块深色的牌子，下面分出“是”“否”两条道 */
+.rp-gate-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem 0.375rem;
+  width: fit-content;
+  max-width: 100%;
+  border: 0.125rem solid var(--k);
+  background: #333c57;
+  padding: 0.0625rem 0.4375rem;
+  font-weight: 800;
+  color: #f4f4f4;
+}
+.rp-gate-name .rp-count {
+  color: #c7d2dc;
+}
+.rp-gate-name.is-lit {
+  background: var(--k);
+  color: #ffcd75;
+  box-shadow: 0 0 0 0.125rem #ffcd75;
+}
+.rp-branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  align-items: start;
+  gap: 0 0.5rem;
+  padding-left: 0.625rem;
+}
+.rp-branch {
+  min-width: 0;
+  border-left: 0.1875rem solid #94b0c2;
+  padding: 0.3125rem 0 0.125rem 0.375rem;
+}
+/* 这张卡走的那条道：管子变黑、加粗（牌子上的字也反白） */
+.rp-branch.is-taken {
+  border-left-color: var(--k);
+  border-left-width: 0.3125rem;
+}
+.rp-branch-tag {
+  display: block;
+  width: fit-content;
+  margin: 0 0 0.25rem -0.375rem;
+  border: 0.0625rem solid var(--k);
+  background: #fbf3dc;
+  padding: 0 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.rp-branch.is-taken > .rp-branch-tag {
+  background: var(--k);
+  color: #ffcd75;
+}
+.rp-leaf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem 0.375rem;
+  width: fit-content;
+  max-width: 100%;
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.0625rem 0.4375rem 0.0625rem 0.625rem;
+  box-shadow: inset 0.3125rem 0 0 #38b764;
+}
+.rp-leaf[data-kind='stop'] {
+  box-shadow: inset 0.3125rem 0 0 #b13e53;
+}
+.rp-leaf.is-lit {
+  background: #ffe7a8;
+}
+.rp-leaf-name {
+  font-weight: 800;
+}
+/* 投票：几台并排，下面一行汇总 */
+.rp-vote,
+.rp-relay {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.rp-machines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.rp-machine {
+  display: flex;
+  min-width: 3.75rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.0625rem;
+  border: 0.125rem solid var(--k);
+  background: #fbf3dc;
+  padding: 0.1875rem 0.375rem;
+  font-size: 0.75rem;
+}
+.rp-machine strong,
+.rp-link strong {
+  min-width: 2.5rem;
+  border: 0.0625rem solid var(--k);
+  background: #fffdf4;
+  padding: 0 0.25rem;
+  text-align: center;
+  font-weight: 800;
+}
+/* 票：停机是深底白字，放行是白底黑字，字也不一样 */
+.rp-floor strong.is-stop {
+  background: #8a1f33;
+  color: #fff;
+}
+.rp-floor strong.is-run {
+  background: #d7f0c4;
+}
+.rp-tally {
+  border-top: 0.125rem solid var(--k);
+  padding-top: 0.25rem;
+  font-weight: 700;
+}
+/* 接力：一台接一台，中间用箭头连起来 */
+.rp-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.375rem 0;
+}
+.rp-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.0625rem;
+  margin-right: 1.25rem;
+  border: 0.125rem solid var(--k);
+  background: #fbf3dc;
+  padding: 0.1875rem 0.375rem;
+  font-size: 0.75rem;
+}
+.rp-link:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 0.1875rem);
+  margin-top: -0.6em;
+  font-weight: 800;
+  content: '→';
+}
+.rp-link.is-said {
+  background: #ffe7a8;
+}
+.rp-alpha {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--color-ink-2);
+}
+.rp-plain {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.rp-words {
+  display: block;
+  font-weight: 700;
+}
+/* 两个去处 */
+.rp-bins {
+  display: grid;
+  min-width: 0;
+  flex: 2 1 16rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.rp-bin {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border: 0.125rem solid var(--k);
+  background: #dfe7ee;
+}
+.rp-bin-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--k);
+  padding: 0.0625rem 0.4375rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: #f4f4f4;
+}
+.rp-bin[data-bin='stop'] .rp-bin-title {
+  box-shadow: inset 0.3125rem 0 0 #ef7d57;
+}
+.rp-bin[data-bin='run'] .rp-bin-title {
+  box-shadow: inset 0.3125rem 0 0 #a7f070;
+}
+.rp-units {
+  display: flex;
+  min-height: 3.5rem;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.1875rem;
+  padding: 0.5rem 0.3125rem 0.25rem;
+}
+.rp-unit {
+  position: relative;
+  line-height: 0;
+  animation: px-drop 0.25s steps(4, end) both;
+}
+/* 漏掉的故障设备头上冒的烟；关掉动画时停在设备头顶上 */
+.rp-puff {
+  position: absolute;
+  top: -0.4375rem;
+  left: 0.3125rem;
+  pointer-events: none;
+}
+.rp-bin-note {
+  border-top: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.0625rem 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.rp-bin-note.is-bad {
+  background: #f6c9c9;
+  font-weight: 700;
+}
+.rp-line-text {
+  min-height: 2.8em;
+  line-height: 1.4;
+}
+.rp-draws {
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+}
+.rp-draws .draws {
+  margin: 0;
+  padding: 0.3125rem 0.5rem;
+}
+.rp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.875rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-2);
+}
+.rp-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* ---------- 维修站：学习机组（并排的投票、串起来的接力） ---------- */
+
+/* 投票：一台学习机一块面板，并排摆 */
+.rp-learners {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
+  gap: 0.625rem;
+}
+.rp-learner {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.3125rem;
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.375rem 0.5rem 0.5rem;
+  font-size: 0.8125rem;
+  color: #0b0b0b;
+  box-shadow: 0.25rem 0.25rem 0 rgba(13, 14, 22, 0.35);
+}
+.rp-learner.is-empty {
+  background: #ebe3c8;
+}
+/* 末尾的空位：加一台、撤一台 */
+.rp-learner.is-slot,
+.rp-stage.is-slot {
+  align-items: flex-start;
+  border-style: dashed;
+  background: rgba(255, 253, 244, 0.6);
+  box-shadow: none;
+}
+.rp-learner-head {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.rp-learner-head strong {
+  flex: 1;
+  font-size: 0.875rem;
+}
+.rp-learner-note {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-ink-2);
+}
+.rp-learner-note strong {
+  color: #0b0b0b;
+}
+/* 抓到的一把：一张卡一个小格 */
+.rp-handful {
+  display: grid;
+  grid-template-columns: repeat(16, 0.5rem);
+  gap: 0.0625rem;
+}
+.rp-cell {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 0.0625rem solid #94b0c2;
+  background: transparent;
+}
+.rp-cell[data-c='1'] {
+  border-color: var(--k);
+  background: #41a6f6;
+}
+.rp-cell[data-c='2'] {
+  border-color: var(--k);
+  background: radial-gradient(#fff 0 0.09375rem, #29366f 0.09375rem);
+}
+/* 接力：一串小学习机；投票：一排 */
+.rp-chain.is-build,
+.rp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.5rem 0.25rem;
+}
+.rp-stage {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.25rem;
+}
+.rp-stage.is-slot {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3125rem;
+  border: 0.125rem dashed var(--k);
+  padding: 0.3125rem 0.5rem;
+}
+.rp-pass {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  white-space: nowrap;
+  color: #0b0b0b;
+}
+.rp-stump {
+  display: flex;
+  width: 11.5rem;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.0625rem;
+  border: 0.125rem solid var(--k);
+  background: #fbf3dc;
+  padding: 0.25rem 0.4375rem;
+  text-align: left;
+  font-size: 0.75rem;
+  color: #0b0b0b;
+  box-shadow: inset 0 -0.125rem 0 #e6dcbb;
+}
+.rp-stump[aria-pressed='true'] {
+  background: #ffcd75;
+  box-shadow: inset 0.125rem 0.125rem 0 #c58a2c;
+}
+.rp-stump[aria-pressed='true'] .rp-stump-name::before {
+  content: '✓ ';
+}
+.rp-stump:disabled {
+  cursor: default;
+}
+.rp-stump-name {
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+.rp-stump-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  color: #333c57;
+}
+.rp-stump-score .draw-bar {
+  height: 0.5rem;
+}
+.rp-story {
+  min-height: 2.8em;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.rp-story .sheet-note {
+  font-weight: 400;
+}
+
+/* ---------- 维修站：趋势探头的读数、先表态 ---------- */
+
+.rp-window-handle {
+  cursor: ew-resize;
+}
+.rp-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0.25rem 0;
+}
+.rp-readout > div {
+  border: 0.125rem solid var(--k);
+  background: var(--k);
+  padding: 0.0625rem 0.5rem;
+}
+.rp-readout dt {
+  font-size: 0.6875rem;
+  color: #c7d2dc;
+}
+.rp-readout dd {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: #a7f070;
+}
+.rp-samples {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-top: 0.375rem;
+}
+/* 样张上的词是能点的：点中的陷下去、变黄，前面多一个对勾 */
+.rp-mark {
+  cursor: pointer;
+  border-color: var(--k);
+}
+.rp-mark[aria-pressed='true'] {
+  background: #ffcd75;
+  font-weight: 700;
+  box-shadow: inset 0.125rem 0.125rem 0 #c58a2c;
+}
+.rp-mark[aria-pressed='true']::before {
+  content: '✓ ';
+}
+.rp-mark:disabled {
+  cursor: default;
+}
+/* 对照：脱敏器抹掉的词是黑底的 */
+.rp-mark.is-hit,
+.rp-mark.is-missed {
+  background: var(--k);
+  color: #f4f4f4;
+  box-shadow: none;
+}
+.rp-mark.is-missed {
+  outline: 0.125rem dashed #b13e53;
+  outline-offset: 0.0625rem;
+}
+.rp-compare {
+  margin-left: 0.3125rem;
+  border-left: 0.0625rem solid currentColor;
+  padding-left: 0.3125rem;
+  font-size: 0.6875rem;
+  font-weight: 400;
+}
+.rp-twins {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-top: 0.375rem;
+}
+.rp-twin-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+}
+
+/* ---------- 视觉工位：看片台、像素图和探头 ---------- */
+
+/* 看片台：一块深色的台面，照片一张一张排开 */
+.lightbox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border: var(--px) solid #0d0e16;
+  background: var(--k);
+  padding: 0.5rem;
+  box-shadow:
+    inset 0 0 0 0.125rem #333c57,
+    0.25rem 0.25rem 0 rgba(13, 14, 22, 0.35);
+}
+.shot {
+  position: relative;
+  display: block;
+  border: 0.1875rem solid transparent;
+  padding: 0.0625rem;
+}
+.shot:hover {
+  border-color: #94b0c2;
+}
+.shot[aria-pressed='true'] {
+  border-color: #ffcd75;
+  background: #ffcd75;
+}
+.shot-mark {
+  position: absolute;
+  top: -0.3125rem;
+  right: -0.3125rem;
+  display: block;
+  border: 0.0625rem solid var(--k);
+  background: #fffdf4;
+  line-height: 0;
+}
+.px .lightbox :focus-visible {
+  outline-color: #ffcd75;
+}
+.thumb {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+/* 选中的那一张：探头、像素图、特征图并排；放不下就折行 */
+.vision-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.vision-detail > .sheet {
+  flex: 1 1 17rem;
+  max-width: 27.5rem;
+  margin: 0;
+}
+.grid-art {
+  display: block;
+  width: 100%;
+  border: 0.125rem solid var(--k);
+}
+
+/* 探头：一台小机器，九个黑底亮字的小窗就是它的九个数 */
+.probe {
+  flex: none;
+  width: 13.5rem;
+}
+.probe .gate-title {
+  flex-basis: 0;
+}
+.probe-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.375rem;
+  border: 0.125rem solid var(--k);
+  background: #29324a;
+  padding: 0.5rem 0.4375rem;
+  box-shadow: inset 0 0.125rem 0 #566c86;
+}
+.kernel {
+  display: grid;
+  grid-template-columns: repeat(3, 3.5rem);
+  gap: 0.25rem;
+}
+.kernel-cell {
+  display: block;
+  width: 100%;
+  height: 2.5rem;
+  border: 0.125rem solid #0d0e16;
+  background: var(--k);
+  padding: 0 0.125rem;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 2.25rem;
+  text-align: center;
+  color: #a7f070;
+  box-shadow: inset 0 0 0 0.0625rem #333c57;
+}
+.kernel-cell:disabled {
+  opacity: 0.6;
+}
+.px .probe-body :focus-visible {
+  outline-color: #ffcd75;
+}
+.probe-note {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #c7d2dc;
+}
+/* 现成的探头：控制台上的两格，图标是九个数 */
+.probe-slots {
+  width: calc(var(--slots) * 6.25rem);
+  flex: none;
+}
+.kernel-icon {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+}
+
+/* 探头的框：像素图可以聚焦，用方向键挪框 */
+.frame-pad {
+  display: block;
+  cursor: crosshair;
+}
+.px .frame-pad:focus-visible {
+  outline: 0.1875rem solid #ef7d57;
+  outline-offset: 0.125rem;
+}
+/* 框盖住的九个像素 × 探头里的九个数 */
+.vision-window {
+  flex: 1 1 15rem;
+  max-width: 21rem;
+  margin: 0;
+}
+.window-table {
+  border-collapse: separate;
+  border-spacing: 0.1875rem;
+}
+.window-table td {
+  min-width: 4.25rem;
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.1875rem 0.25rem;
+  text-align: center;
+  line-height: 1.25;
+}
+.window-table td strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0b0b0b;
+}
+.window-table td.is-plus {
+  background: #ffe7a8;
+}
+.window-table td.is-minus {
+  background: #dfe7ee;
+}
+.window-terms {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--color-ink-2);
+}
+.window-total {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+}
+.window-total strong {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+.vision-scan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  border-top: 0.125rem dashed var(--color-hairline);
+  padding-top: 0.5rem;
+}
+
+/* 相机线：相机在左，箱子在右；旁边是墙上的图 */
+.vision-run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.vision-run-main {
+  flex: 2 1 26rem;
+  min-width: 0;
+}
+.vision-run > .vision-chart {
+  flex: 1 1 19rem;
+  max-width: 27.5rem;
+  margin: 0;
+}
+.camline {
+  padding: 0.5rem 0.625rem 0.625rem;
+}
+.camline-title {
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+.camline-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 0.375rem;
+}
+.camline-cam {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+}
+.camline-tray {
+  width: 4rem;
+  height: 4rem;
+  border: 0.1875rem solid var(--k);
+  background: #333c57;
+  padding: 0.0625rem;
+}
+.camline-bins {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem;
+  min-width: 0;
+}
+.camline-bin {
+  border: 0.1875rem solid var(--k);
+  background: #29324a;
+  padding: 0.3125rem;
+  box-shadow: inset 0 0.125rem 0 #566c86;
+}
+.camline-bin-head {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #f4f4f4;
+}
+.camline-bin-head strong {
+  margin-left: auto;
+  color: #a7f070;
+}
+.camline-bin-head .kernel-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.camline-pile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1875rem;
+  min-height: 2.5rem;
+  margin-top: 0.3125rem;
+}
+.camline-pile .thumb {
+  width: 2rem;
+  height: 2rem;
+}
+.camline-pile .shot.is-wrong {
+  border-color: #ef7d57;
+}
+.px .camline-pile :focus-visible {
+  outline-color: #ffcd75;
+}
+.camline-line {
+  min-height: 1.25rem;
+  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* 墙上的图：损失曲线、阈值—误检漏检、混淆矩阵 */
+.vision-chart {
+  flex: 1 1 17rem;
+  max-width: 27.5rem;
+  margin: 0;
+}
+.vision-plot {
+  display: block;
+  width: 100%;
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+}
+.vision-legend {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+}
+.vision-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.confusion {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0.1875rem;
+  font-size: 0.8125rem;
+}
+.confusion th {
+  padding: 0.125rem 0.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+.confusion tbody th {
+  text-align: left;
+}
+.confusion td {
+  border: 0.0625rem solid var(--color-hairline);
+  background: #fffdf4;
+  padding: 0.25rem;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--color-ink-2);
+}
+.confusion td.is-right {
+  border: 0.1875rem solid var(--k);
+  font-weight: 800;
+  color: #0b0b0b;
+}
+.confusion td.is-wrong {
+  border: 0.125rem dashed var(--color-critical);
+  background: #f6c9c9;
+  font-weight: 800;
+  color: #0b0b0b;
+}
+.confusion-flag {
+  font-size: 0.6875rem;
+}
+/* 分类那一关：斑点探头下面摆着两个现成的探头 */
+.probe-given {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.6875rem;
+  color: #c7d2dc;
+}
+.probe-given li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+}
+.probe-given .kernel-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.probe-replay {
+  margin-top: 0.375rem;
+}
+
+/* ---------- 拆机关：工作台上拆开的元件 ---------- */
+
+/* 工作台：左边是拆开的机器（一个软闸门一台），右边一张纸画着散点图 */
+/* 名字带 nr- 前缀：质检线第 1 关的分拣台叫 .bench，不能重名 */
+.nr-bench {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.nr-bench-units {
+  display: flex;
+  min-width: 0;
+  max-width: 27rem;
+  flex: 1 1 20rem;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.nr-bench-plot {
+  max-width: 38rem;
+  flex: 1.4 1 22rem;
+}
+
+/* 拆开看：选中的零件流过一台机器。一张贴在机器面板上的纸条，三根线各走一行 */
+.nr-flow {
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.3125rem 0.5rem 0.375rem;
+  font-size: 0.8125rem;
+  color: #0b0b0b;
+}
+.nr-flow-title {
+  margin-bottom: 0.1875rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.nr-wire {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 1.3fr) minmax(0.75rem, 0.5fr) minmax(4rem, auto) minmax(0.75rem, 0.5fr) minmax(4rem, 1fr);
+  align-items: center;
+  gap: 0.25rem;
+  line-height: 1.5;
+}
+/* 线：一段虚线，像一根电线 */
+.nr-wire-line {
+  height: 0;
+  border-top: 0.125rem dashed #566c86;
+}
+.nr-wire-out {
+  text-align: right;
+  font-weight: 700;
+}
+.nr-wire.is-sum {
+  margin-top: 0.125rem;
+  border-top: 0.125rem solid var(--k);
+  padding-top: 0.125rem;
+  font-weight: 800;
+}
+.nr-wire.is-sum .nr-wire-line {
+  border-top-color: transparent;
+}
+.nr-lamp-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  margin-top: 0.25rem;
+  line-height: 1.4;
+}
+/* 灯：亮是实心的绿，灭是空心的，半亮是一半。不只靠颜色，旁边写着字 */
+.nr-lamp {
+  display: block;
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+  margin-top: 0.125rem;
+  border: 0.125rem solid var(--k);
+  background: #333c57;
+}
+.nr-lamp.is-on {
+  background: #a7f070;
+  box-shadow: 0 0 0 0.125rem #38b764;
+}
+.nr-lamp.is-dim {
+  background: linear-gradient(to right, #ffcd75 50%, #333c57 50%);
+}
+/* 自己调的闸门：面板上三个数，黑底亮字 */
+.nr-knobs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  border: var(--px) solid #0d0e16;
+  background: var(--k);
+  padding: 0.25rem 0.5rem;
+  box-shadow: inset 0 0 0 0.125rem #333c57;
+}
+.nr-knobs dt {
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  color: #c7d2dc;
+}
+.nr-knobs dd {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #a7f070;
+}
+/* 图下面：选一个零件 */
+.nr-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-top: 0.5rem;
+  border-top: 0.125rem dashed #cbb98c;
+  padding-top: 0.375rem;
+  font-size: 0.8125rem;
+}
+.nr-pick label {
+  font-weight: 800;
+}
+.nr-pick select {
+  max-width: 100%;
+  border: 0.125rem solid var(--k);
+  background: #fff;
+  padding: 0.125rem 0.25rem;
+  font-size: 0.8125rem;
+  color: #0b0b0b;
+}
+/* 装回生产线：一条传送带、一台闸门、几只箱子 */
+.nr-return {
+  margin-block: 0.75rem;
+}
+.nr-line {
+  padding: 0.5rem 0.75rem 0.625rem;
+  font-size: 0.875rem;
+  color: #0b0b0b;
+}
+.nr-line-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+.nr-line-title span {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.nr-line-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.375rem;
+}
+.nr-belt {
+  display: flex;
+  min-width: 0;
+  flex: 0 1 22rem;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0.125rem solid var(--k);
+  background: repeating-linear-gradient(to right, #333c57 0 0.75rem, #3d4766 0.75rem 1.5rem);
+  padding: 0.25rem 0.5rem;
+}
+.nr-belt-queue {
+  flex: 1 1 4.5rem;
+  font-size: 0.75rem;
+  color: #f4f4f4;
+}
+.nr-belt-slot {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+.nr-belt-gate {
+  position: relative;
+  display: block;
+  flex: none;
+  line-height: 0;
+}
+.nr-belt-on {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nr-line-now {
+  min-width: 0;
+  flex: 1 1 14rem;
+}
+.nr-bins {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.nr-bin {
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.3125rem 0.5rem;
+}
+.nr-bin-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.nr-bin-head strong {
+  display: block;
+  font-weight: 800;
+}
+.nr-bin-head span {
+  font-size: 0.8125rem;
+}
+.nr-bin-parts {
+  display: flex;
+  min-height: 1.75rem;
+  flex-wrap: wrap;
+  gap: 0.125rem;
+  margin-top: 0.25rem;
+}
+.nr-bin-part {
+  display: block;
+  border: 0.125rem solid transparent;
+  line-height: 0;
+}
+.nr-bin-part.is-wrong {
+  border-color: var(--k);
+  background: #ffcd75;
+}
+.nr-line-note {
+  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+/* ---------- 控制中心：一个环节一张卷宗 ---------- */
+
+.dossier {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.dossier-brief {
+  font-size: 0.875rem;
+}
+/* 重验的结果、上次交付的结果：纸上压着的一张回执 */
+.receipt {
+  border: 0.125rem dashed var(--k);
+  background: #fbf3dc;
+  padding: 0.3125rem 0.5rem;
+  font-size: 0.8125rem;
+}
+.receipt[data-ok='false'] {
+  background: #f6dcd6;
+}
+
+/* ---------- 拆机演示：师傅一步一步讲 ---------- */
+
+.demo-floor {
+  display: flex;
+  flex: 1 0 auto;
+  justify-content: center;
+  padding: 1.75rem 1rem 1.5rem;
+  background-color: #4c9a6a;
+  background-size: calc(16 * var(--px)) calc(16 * var(--px));
+}
+.demo-board {
+  width: min(100%, 52rem);
+  align-self: flex-start;
+}
+.demo-step {
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+/* 先猜再看：一张黄边的小卡片 */
+.quiz {
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.5rem 0.75rem 0.625rem;
+  box-shadow: inset 0.375rem 0 0 #ffcd75;
+}
+.quiz legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.125rem;
+  font-weight: 800;
+}
+.quiz .opt {
+  flex: 0 1 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.quiz .opt:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.quiz .opt[data-right='true'] {
+  background: #a7f070;
+  box-shadow: inset var(--px) var(--px) 0 #38b764;
+  transform: none;
+}
+.quiz .opt[data-right='false'][aria-pressed='true'] {
+  background: #f6c9c9;
+  box-shadow: inset var(--px) var(--px) 0 #b13e53;
+}
+.quiz .opt[aria-pressed='true'] .opt-name::after {
+  content: none;
+}
+.demo-figure {
+  --paper: #fffdf4;
+  --grid: #ebe3c8;
+  border: 0.125rem solid var(--k);
+  background: var(--paper);
+  padding: 0.5rem 0.625rem;
+}
+
+/* 你来动手：和“先猜再看”是同一种卡片，左边的色条换成绿的 */
+.quiz.lab {
+  box-shadow: inset 0.375rem 0 0 #38b764;
+}
+.lab-targets {
+  clear: both;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.lab-targets li {
+  display: flex;
+  gap: 0.375rem;
+  padding: 0.0625rem 0;
+}
+.lab-targets li[data-met='yes'] {
+  font-weight: 700;
+}
+.lab-tick {
+  flex: none;
+  width: 1rem;
+  font-weight: 800;
+}
+.lab-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+.lab-controls .knob {
+  flex: 1 1 16rem;
+}
+/* 每个小时一盏灯：上面是第几小时，下面是报没报。报警的反白，再写一个“报”字，不只靠颜色 */
+.lab-hours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1875rem;
+}
+.lab-hour {
+  display: flex;
+  width: 2.125rem;
+  flex-direction: column;
+  align-items: center;
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.0625rem 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #0b0b0b;
+}
+.lab-hour[data-alarm='yes'] {
+  background: #b13e53;
+  color: #fff;
+}
+.lab-hour[data-alarm='pending'] {
+  background: #e3dcc4;
+  color: #5d5a50;
+}
+.lab-hour[aria-pressed='true'] {
+  box-shadow: 0 0 0 0.125rem #ffcd75;
+}
+.lab-hour:disabled {
+  cursor: default;
+}
+.lab-line {
+  min-height: 1.5em;
+}
+/* 句子：一个词一张小牌子。被挪的那个字是深色的，它最关注的词是黄的 */
+.lab-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-word {
+  display: flex;
+  min-width: 4.5rem;
+  flex-direction: column;
+  align-items: center;
+  border: 0.125rem solid var(--k);
+  background: #fffdf4;
+  padding: 0.1875rem 0.375rem;
+}
+.lab-word-text {
+  font-size: 1rem;
+  font-weight: 800;
+}
+.lab-word-tag {
+  min-height: 1.3em;
+  font-size: 0.6875rem;
+  white-space: pre;
+}
+.lab-word[data-word-role='query'] {
+  background: var(--k);
+  color: #f4f4f4;
+}
+.lab-word[data-word-role='top'] {
+  background: #ffcd75;
+  box-shadow: inset 0 -0.1875rem 0 #c58a2c;
+}
+.lab-switch {
+  min-width: 0;
+  flex: 1 1 14rem;
+  border: 0.125rem solid var(--k);
+  padding: 0.1875rem 0.5rem 0.375rem;
+}
+.lab-switch legend {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0 0.25rem;
+  font-size: 0.8125rem;
+}
+.hud-step {
+  align-self: center;
+  font-size: 0.8125rem;
+  color: #c7d2dc;
+}

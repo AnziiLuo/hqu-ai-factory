@@ -1,0 +1,443 @@
+{
+  "id": "Q08",
+  "version": 1,
+  "kind": "line",
+  "workshop": "quality",
+  "title": "复核工位只有 28 个名额",
+  "intro": [
+    "客户提高了要求。只靠闸门硬分，边界件总有判错的。",
+    "学习机现在会给每个零件打一个“缺陷可能性”分数，拿不准的可以送人工复核。"
+  ],
+  "order": [
+    "验收批 80 件，最多漏放 1 件、错杀 1 件。",
+    "复核工位每批最多处理 28 件。"
+  ],
+  "scoring": {
+    "kind": "classification",
+    "positive": "缺陷",
+    "negative": "合格"
+  },
+  "palette": [
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "cost": 5
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "round"
+      },
+      "cost": 4
+    },
+    {
+      "type": "learner",
+      "max": 1
+    },
+    {
+      "type": "gate"
+    },
+    {
+      "type": "band",
+      "max": 1
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "ship"
+      }
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "scrap"
+      }
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "review"
+      }
+    }
+  ],
+  "data": {
+    "train": "quality-big#train",
+    "val": "quality-big#val",
+    "test": [
+      "quality-big#test1",
+      "quality-big#test2",
+      "quality-big#test3"
+    ],
+    "testAttempts": 3
+  },
+  "charts": [
+    "scores",
+    "confusion"
+  ],
+  "costs": {
+    "reviewPerItem": 1,
+    "scrapGood": 2,
+    "missedDefect": 10
+  },
+  "start": {
+    "preset": "band-narrow",
+    "runOn": "val"
+  },
+  "pass": [
+    {
+      "type": "maxMissed",
+      "value": 1
+    },
+    {
+      "type": "maxFalseAlarm",
+      "value": 1
+    },
+    {
+      "type": "maxReview",
+      "value": 28
+    }
+  ],
+  "bet": {
+    "metric": "missed",
+    "ranges": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        null
+      ]
+    ]
+  },
+  "lines": {
+    "band-narrow": {
+      "id": "n7",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n6",
+          "type": "sensor",
+          "params": {
+            "reading": "round"
+          },
+          "out": {
+            "next": {
+              "id": "n5",
+              "type": "learner",
+              "params": {
+                "algo": "tree",
+                "maxDepth": 2,
+                "model": null
+              },
+              "out": {
+                "next": {
+                  "id": "n4",
+                  "type": "band",
+                  "params": {
+                    "reading": "score",
+                    "low": 0.5,
+                    "high": 0.5
+                  },
+                  "out": {
+                    "low": {
+                      "id": "n1",
+                      "type": "bin",
+                      "params": {
+                        "sink": "ship"
+                      },
+                      "out": {}
+                    },
+                    "mid": {
+                      "id": "n2",
+                      "type": "bin",
+                      "params": {
+                        "sink": "review"
+                      },
+                      "out": {}
+                    },
+                    "high": {
+                      "id": "n3",
+                      "type": "bin",
+                      "params": {
+                        "sink": "scrap"
+                      },
+                      "out": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "band-ref": {
+      "id": "n7",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n6",
+          "type": "sensor",
+          "params": {
+            "reading": "round"
+          },
+          "out": {
+            "next": {
+              "id": "n5",
+              "type": "learner",
+              "params": {
+                "algo": "tree",
+                "maxDepth": 2,
+                "model": null
+              },
+              "out": {
+                "next": {
+                  "id": "n4",
+                  "type": "band",
+                  "params": {
+                    "reading": "score",
+                    "low": 0.02,
+                    "high": 0.98
+                  },
+                  "out": {
+                    "low": {
+                      "id": "n1",
+                      "type": "bin",
+                      "params": {
+                        "sink": "ship"
+                      },
+                      "out": {}
+                    },
+                    "mid": {
+                      "id": "n2",
+                      "type": "bin",
+                      "params": {
+                        "sink": "review"
+                      },
+                      "out": {}
+                    },
+                    "high": {
+                      "id": "n3",
+                      "type": "bin",
+                      "params": {
+                        "sink": "scrap"
+                      },
+                      "out": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "manual-review": {
+      "id": "n11",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n10",
+          "type": "gate",
+          "params": {
+            "reading": "crack",
+            "op": ">",
+            "threshold": 0.88
+          },
+          "out": {
+            "yes": {
+              "id": "n7",
+              "type": "bin",
+              "params": {
+                "sink": "scrap"
+              },
+              "out": {}
+            },
+            "no": {
+              "id": "n9",
+              "type": "gate",
+              "params": {
+                "reading": "crack",
+                "op": ">",
+                "threshold": 0.72
+              },
+              "out": {
+                "yes": {
+                  "id": "n8",
+                  "type": "bin",
+                  "params": {
+                    "sink": "review"
+                  },
+                  "out": {}
+                },
+                "no": {
+                  "id": "n6",
+                  "type": "sensor",
+                  "params": {
+                    "reading": "round"
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n5",
+                      "type": "gate",
+                      "params": {
+                        "reading": "round",
+                        "op": ">",
+                        "threshold": 0.056
+                      },
+                      "out": {
+                        "yes": {
+                          "id": "n1",
+                          "type": "bin",
+                          "params": {
+                            "sink": "scrap"
+                          },
+                          "out": {}
+                        },
+                        "no": {
+                          "id": "n4",
+                          "type": "gate",
+                          "params": {
+                            "reading": "round",
+                            "op": ">",
+                            "threshold": 0.044
+                          },
+                          "out": {
+                            "yes": {
+                              "id": "n2",
+                              "type": "bin",
+                              "params": {
+                                "sink": "review"
+                              },
+                              "out": {}
+                            },
+                            "no": {
+                              "id": "n3",
+                              "type": "bin",
+                              "params": {
+                                "sink": "ship"
+                              },
+                              "out": {}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "review-all": {
+      "id": "n1",
+      "type": "bin",
+      "params": {
+        "sink": "review"
+      },
+      "out": {}
+    }
+  },
+  "hints": [
+    "点开三段闸门，把两条阈值线拉开，看复核工位的件数怎么变。",
+    "分数接近 0 或 1 的零件是有把握的，中间的才需要复核。两条线离得太近，错件会漏过去；离得太远，复核工位排不下。",
+    "试试把两条线设在 0.02 和 0.98，再在抽检批上运行。"
+  ],
+  "debrief": [
+    "把坏件放出去叫“漏报”（假负例），把好件报废叫“误报”（假正例）。两种错误的代价通常不一样。",
+    "四个格子合在一起是“混淆矩阵”。准确率只看判对的比例，看不出错在哪一边。",
+    "阈值往一边挪，漏报减少，误报或复核就增加。选哪个位置，取决于两种错误各自的代价和复核能力。"
+  ],
+  "terms": [
+    "fn-fp",
+    "confusion-matrix",
+    "precision-recall"
+  ],
+  "tags": [
+    "evaluation"
+  ],
+  "contract": [
+    {
+      "name": "起始线（没有复核段）在抽检批上不达标",
+      "line": "band-narrow",
+      "fit": true,
+      "on": "val",
+      "expect": {
+        "pass": false
+      }
+    },
+    {
+      "name": "起始线（没有复核段）在第一个验收批上不达标",
+      "line": "band-narrow",
+      "fit": true,
+      "on": "test1",
+      "expect": {
+        "pass": false
+      }
+    },
+    {
+      "name": "学习机加三段闸门的参考解达标",
+      "line": "band-ref",
+      "fit": true,
+      "on": "test",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "手工闸门加复核箱达标",
+      "line": "manual-review",
+      "on": "test",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "全部送复核超出名额",
+      "line": "review-all",
+      "relaxed": true,
+      "on": "test",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxReview"
+        ]
+      }
+    }
+  ],
+  "rating": {
+    "quality": {
+      "metric": "errors",
+      "good": 1,
+      "excellent": 0
+    },
+    "cost": {
+      "metric": "totalCost",
+      "good": 30,
+      "excellent": 24
+    },
+    "simplicity": {
+      "metric": "elementCount",
+      "good": 8,
+      "excellent": 6
+    }
+  }
+}

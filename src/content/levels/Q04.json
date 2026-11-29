@@ -1,0 +1,375 @@
+{
+  "id": "Q04",
+  "version": 1,
+  "kind": "line",
+  "workshop": "quality",
+  "title": "学习机到货",
+  "intro": [
+    "学习机到货了。它不需要你告诉它规则，只需要一批标好的零件。"
+  ],
+  "order": [
+    "把试产批喂给学习机，让它自己长出闸门。",
+    "本单预算为 10，学习机免费试用。",
+    "验收批 40 件，最多漏放 4 件、错杀 4 件。"
+  ],
+  "scoring": {
+    "kind": "classification",
+    "positive": "缺陷",
+    "negative": "合格"
+  },
+  "palette": [
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "cost": 5
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "round"
+      },
+      "cost": 4
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "tray"
+      },
+      "cost": 1
+    },
+    {
+      "type": "learner",
+      "params": {
+        "maxDepth": 2
+      },
+      "locked": [
+        "maxDepth"
+      ],
+      "max": 1
+    },
+    {
+      "type": "gate",
+      "max": 1
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "ship"
+      }
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "scrap"
+      }
+    }
+  ],
+  "limits": {
+    "maxElementCost": 10,
+    "requires": [
+      "learner"
+    ]
+  },
+  "data": {
+    "train": "quality-old#train",
+    "test": [
+      "quality-old#test1",
+      "quality-old#test2",
+      "quality-old#test3"
+    ],
+    "testAttempts": null
+  },
+  "pass": [
+    {
+      "type": "maxMissed",
+      "value": 4
+    },
+    {
+      "type": "maxFalseAlarm",
+      "value": 4
+    }
+  ],
+  "bet": {
+    "metric": "missed",
+    "ranges": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        5,
+        null
+      ]
+    ]
+  },
+  "baselines": [
+    {
+      "label": "全部放行",
+      "line": "ship-all"
+    },
+    {
+      "label": "你在第 3 关搭的线",
+      "carryFrom": "Q03"
+    }
+  ],
+  "lines": {
+    "learner-all": {
+      "id": "n7",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n6",
+          "type": "sensor",
+          "params": {
+            "reading": "round"
+          },
+          "out": {
+            "next": {
+              "id": "n5",
+              "type": "sensor",
+              "params": {
+                "reading": "tray"
+              },
+              "out": {
+                "next": {
+                  "id": "n4",
+                  "type": "learner",
+                  "params": {
+                    "algo": "tree",
+                    "maxDepth": 2,
+                    "model": null
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n3",
+                      "type": "gate",
+                      "params": {
+                        "reading": "pred",
+                        "op": "=",
+                        "threshold": 1
+                      },
+                      "out": {
+                        "yes": {
+                          "id": "n1",
+                          "type": "bin",
+                          "params": {
+                            "sink": "scrap"
+                          },
+                          "out": {}
+                        },
+                        "no": {
+                          "id": "n2",
+                          "type": "bin",
+                          "params": {
+                            "sink": "ship"
+                          },
+                          "out": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "learner-two": {
+      "id": "n6",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n5",
+          "type": "sensor",
+          "params": {
+            "reading": "round"
+          },
+          "out": {
+            "next": {
+              "id": "n4",
+              "type": "learner",
+              "params": {
+                "algo": "tree",
+                "maxDepth": 2,
+                "model": null
+              },
+              "out": {
+                "next": {
+                  "id": "n3",
+                  "type": "gate",
+                  "params": {
+                    "reading": "pred",
+                    "op": "=",
+                    "threshold": 1
+                  },
+                  "out": {
+                    "yes": {
+                      "id": "n1",
+                      "type": "bin",
+                      "params": {
+                        "sink": "scrap"
+                      },
+                      "out": {}
+                    },
+                    "no": {
+                      "id": "n2",
+                      "type": "bin",
+                      "params": {
+                        "sink": "ship"
+                      },
+                      "out": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "learner-crack": {
+      "id": "n5",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n4",
+          "type": "learner",
+          "params": {
+            "algo": "tree",
+            "maxDepth": 2,
+            "model": null
+          },
+          "out": {
+            "next": {
+              "id": "n3",
+              "type": "gate",
+              "params": {
+                "reading": "pred",
+                "op": "=",
+                "threshold": 1
+              },
+              "out": {
+                "yes": {
+                  "id": "n1",
+                  "type": "bin",
+                  "params": {
+                    "sink": "scrap"
+                  },
+                  "out": {}
+                },
+                "no": {
+                  "id": "n2",
+                  "type": "bin",
+                  "params": {
+                    "sink": "ship"
+                  },
+                  "out": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ship-all": {
+      "id": "n1",
+      "type": "bin",
+      "params": {
+        "sink": "ship"
+      },
+      "out": {}
+    }
+  },
+  "hints": [
+    "先装传感器，再把学习机放在传感器后面，然后点“训练学习机”。",
+    "学习机只能用它前面的传感器读数。",
+    "装好传感器和学习机后训练，再和“全部放行”对照，看它学到了多少。"
+  ],
+  "debrief": [
+    "你没有告诉学习机任何规则，只给了它带标签的零件。从样本里找规则的过程叫“训练”。",
+    "怎样挑闸门的方法是“算法”，训练出来的这组闸门是“模型”。同一个算法，喂不同的数据，会得到不同的模型。",
+    "“全部放行”是一条基线。一个方案至少要比基线好，才算学到了东西。"
+  ],
+  "terms": [
+    "training",
+    "model",
+    "baseline"
+  ],
+  "tags": [
+    "learning"
+  ],
+  "contract": [
+    {
+      "name": "三台传感器加学习机在旧批次上达标",
+      "line": "learner-all",
+      "fit": true,
+      "on": "test",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "装有颜色仪时学习机第一道闸门选托盘颜色",
+      "line": "learner-all",
+      "fit": true,
+      "expectModel": {
+        "rootReading": "tray"
+      }
+    },
+    {
+      "name": "只装裂纹仪和圆度仪的学习机达标",
+      "line": "learner-two",
+      "fit": true,
+      "on": "test",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "只装裂纹仪的学习机不达标",
+      "line": "learner-crack",
+      "fit": true,
+      "on": "test1",
+      "expect": {
+        "pass": false
+      }
+    },
+    {
+      "name": "全部放行不达标",
+      "line": "ship-all",
+      "relaxed": true,
+      "on": "test",
+      "expect": {
+        "pass": false
+      }
+    }
+  ],
+  "rating": {
+    "cost": {
+      "metric": "elementCost",
+      "good": 6,
+      "excellent": 1
+    },
+    "simplicity": {
+      "metric": "elementCount",
+      "good": 7,
+      "excellent": 4
+    }
+  }
+}

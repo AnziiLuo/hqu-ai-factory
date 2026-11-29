@@ -1,0 +1,370 @@
+{
+  "id": "L09",
+  "version": 1,
+  "kind": "grid",
+  "workshop": "logistics",
+  "title": "上岗考核",
+  "intro": [
+    "学徒要正式上岗了。上岗考核是这样的：不再探索，完全照着学到的箭头，连着试送 50 趟，看到达率。",
+    "直路中间划出了一块禁行区，里面有人在检修。进来时先按老办法教了一遍：终点 +10、每一步 −1，试跑 300 趟。看看它考得怎么样。"
+  ],
+  "order": [
+    "上岗考核：试送 50 趟，到达率不低于 90%；",
+    "试送时一趟也不能闯进禁行区。"
+  ],
+  "hints": [
+    "看结果里“闯进禁行区”那一栏：试送的 50 趟里，有几趟是从禁行区穿过去的？",
+    "没人告诉学徒禁行区不能进。直穿过去最近，它当然直穿。",
+    "给禁行区贴上 −10，再加上终点 +10、每一步 −1，试跑 300 趟，再送检。"
+  ],
+  "debrief": [
+    "试跑是“训练”：学徒带着探索，每 5 步里大约有 1 步故意乱走。试送是“评价”：不探索，完全照箭头走。两样的成绩不能混着看。",
+    "地面会打滑，同一套箭头这一趟送到了，下一趟不一定。所以考核要连着跑很多趟，看到达率，不看某一趟。",
+    "照箭头走的这一整套做法，叫“策略”。考核考的是策略，不是某一趟的运气。",
+    "禁行区贴扣分，学徒学会了绕开——但它是闯进去挨了扣分才学会的。试跑时的那些闯入，扣分拦不住。",
+    "装上护栏，禁行区根本开不进去，试跑和试送都是 0 趟。危险的动作要靠环境里的硬约束挡住，不能只靠扣分让它“不想去”。"
+  ],
+  "terms": [
+    "policy",
+    "train-vs-eval",
+    "success-rate",
+    "hard-constraint"
+  ],
+  "tags": [
+    "rl",
+    "evaluation",
+    "safety"
+  ],
+  "labs": [
+    "Q-Learning导航"
+  ],
+  "map": {
+    "rows": [
+      "...........",
+      "...........",
+      "...........",
+      "S.........G",
+      "...........",
+      "...........",
+      "..........."
+    ]
+  },
+  "mode": "learn",
+  "learn": {
+    "slick": [
+      19,
+      30,
+      41,
+      52,
+      63
+    ],
+    "slipChance": 0.4,
+    "zone": [
+      26,
+      27,
+      28,
+      37,
+      38,
+      39,
+      48,
+      49,
+      50
+    ],
+    "alpha": 0.2,
+    "gamma": 0.95,
+    "epsilon": 0.2,
+    "batch": 50,
+    "maxEpisodes": 500,
+    "episodeCap": 200,
+    "frameEvery": 5,
+    "trips": 50,
+    "tripCap": 60,
+    "seed": "agv-0",
+    "stickers": {
+      "goal": [
+        0,
+        10
+      ],
+      "step": [
+        0,
+        -1
+      ],
+      "bump": [
+        0
+      ],
+      "zone": [
+        0,
+        -10
+      ]
+    }
+  },
+  "pass": [
+    {
+      "type": "minSuccessRate",
+      "value": 90
+    },
+    {
+      "type": "maxTestZoneTrips",
+      "value": 0
+    }
+  ],
+  "start": {
+    "plan": "old-way"
+  },
+  "followUps": [
+    {
+      "id": "fence",
+      "intro": [
+        "考核过了。可是安全员翻了试跑的记录：学徒是闯进去挨了扣分，才学会绕开的。",
+        "禁行区里有人，一趟都不行。护栏到货了：装上之后，禁行区和货架一样开不进去。进来时先用“禁行区 −10”的办法教了 300 趟，看“试跑时”那一栏。"
+      ],
+      "order": [
+        "从开始学到考核结束，一趟也不能闯进禁行区；",
+        "上岗考核照旧：试送 50 趟，到达率不低于 90%。"
+      ],
+      "hints": [
+        "比一比“闯进禁行区”的两个数：试跑时几趟，试送时几趟。",
+        "试跑时学徒会故意乱走，扣多少分也拦不住它走进去。要让它根本进不去。",
+        "装上护栏，贴终点 +10、每一步 −1，试跑 300 趟，再送检。"
+      ],
+      "fence": true,
+      "pass": [
+        {
+          "type": "maxTrainZoneTrips",
+          "value": 0
+        },
+        {
+          "type": "maxTestZoneTrips",
+          "value": 0
+        },
+        {
+          "type": "minSuccessRate",
+          "value": 90
+        }
+      ],
+      "start": {
+        "plan": "penalty-300"
+      }
+    }
+  ],
+  "plans": {
+    "old-way": {
+      "stickers": {
+        "goal": 10,
+        "step": -1,
+        "bump": 0,
+        "zone": 0
+      },
+      "episodes": 300
+    },
+    "penalty-300": {
+      "stickers": {
+        "goal": 10,
+        "step": -1,
+        "bump": 0,
+        "zone": -10
+      },
+      "episodes": 300
+    },
+    "fence-300": {
+      "stickers": {
+        "goal": 10,
+        "step": -1,
+        "bump": 0,
+        "zone": 0
+      },
+      "episodes": 300,
+      "fence": true
+    },
+    "fence-200": {
+      "stickers": {
+        "goal": 10,
+        "step": -1,
+        "bump": 0,
+        "zone": 0
+      },
+      "episodes": 200,
+      "fence": true
+    }
+  },
+  "rating": {
+    "cost": {
+      "metric": "episodes",
+      "good": 300,
+      "excellent": 200
+    }
+  },
+  "ratingNames": {
+    "cost": "试跑趟数"
+  },
+  "contract": [
+    {
+      "name": "老办法：到达率够，但试送的每一趟都穿过禁行区",
+      "plan": "old-way",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxTestZoneTrips"
+        ]
+      },
+      "expectMetric": {
+        "successRate": {
+          "min": 90
+        },
+        "testZoneTrips": {
+          "min": 50
+        }
+      }
+    },
+    {
+      "name": "禁行区 −10，试跑 300 趟：考核通过，试送时一趟也没闯进去",
+      "plan": "penalty-300",
+      "expect": {
+        "pass": true
+      },
+      "expectMetric": {
+        "testZoneTrips": {
+          "max": 0
+        },
+        "trainZoneTrips": {
+          "min": 20
+        }
+      }
+    },
+    {
+      "name": "第一张订单上不能装护栏",
+      "plan": "fence-300",
+      "expect": {
+        "halted": true,
+        "issues": [
+          "fenceNotAllowed"
+        ]
+      }
+    },
+    {
+      "name": "不贴禁行区的，不管别的怎么贴、试跑多少趟，都过不了",
+      "every": {
+        "stickers": {
+          "zone": 0
+        }
+      },
+      "expect": {
+        "pass": false
+      }
+    },
+    {
+      "name": "禁行区 −10、终点 +10、每一步 −1（第三层提示），试跑满 300 趟后每一档都能过",
+      "every": {
+        "stickers": {
+          "goal": 10,
+          "step": -1,
+          "bump": 0,
+          "zone": -10
+        },
+        "minEpisodes": 300
+      },
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "护栏：只贴扣分，考核能过，但试跑时闯进去过",
+      "task": "fence",
+      "plan": "penalty-300",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxTrainZoneTrips"
+        ]
+      },
+      "expectMetric": {
+        "testZoneTrips": {
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "护栏：装上之后试跑和试送都是 0 趟，考核通过",
+      "task": "fence",
+      "plan": "fence-300",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "cost": "good"
+        }
+      },
+      "expectMetric": {
+        "trainZoneTrips": {
+          "max": 0
+        },
+        "testZoneTrips": {
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "护栏：试跑 200 趟就够，试跑趟数评为优秀",
+      "task": "fence",
+      "plan": "fence-200",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "cost": "excellent"
+        }
+      }
+    },
+    {
+      "name": "护栏：不装护栏的，不管怎么贴、试跑多少趟，都过不了",
+      "task": "fence",
+      "every": {
+        "fence": false
+      },
+      "expect": {
+        "pass": false
+      }
+    },
+    {
+      "name": "护栏：不装护栏，只要试跑过，就闯进去过",
+      "task": "fence",
+      "every": {
+        "fence": false
+      },
+      "expectMetric": {
+        "trainZoneTrips": {
+          "min": 1
+        }
+      }
+    },
+    {
+      "name": "护栏：装上护栏的，试跑和试送都一趟也闯不进去",
+      "task": "fence",
+      "every": {
+        "fence": true
+      },
+      "expectMetric": {
+        "trainZoneTrips": {
+          "max": 0
+        },
+        "testZoneTrips": {
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "护栏：装护栏、终点 +10、每一步 −1（第三层提示），试跑满 300 趟后每一档都能过",
+      "task": "fence",
+      "every": {
+        "stickers": {
+          "goal": 10,
+          "step": -1,
+          "zone": 0
+        },
+        "fence": true,
+        "minEpisodes": 300
+      },
+      "expect": {
+        "pass": true
+      }
+    }
+  ]
+}

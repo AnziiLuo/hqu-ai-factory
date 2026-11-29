@@ -1,0 +1,1050 @@
+{
+  "Q03": {
+    "rating": {
+      "quality": {
+        "metric": "errors",
+        "good": 4,
+        "excellent": 3
+      },
+      "cost": {
+        "metric": "elementCost",
+        "good": 9,
+        "excellent": 1
+      },
+      "simplicity": {
+        "metric": "elementCount",
+        "good": 4,
+        "excellent": 2
+      }
+    },
+    "witnesses": {
+      "quality": {
+        "line": {
+          "id": "n4",
+          "type": "sensor",
+          "params": {
+            "reading": "tray"
+          },
+          "out": {
+            "next": {
+              "id": "n3",
+              "type": "gate",
+              "params": {
+                "reading": "tray",
+                "op": "=",
+                "threshold": "灰"
+              },
+              "out": {
+                "yes": {
+                  "id": "n1",
+                  "type": "bin",
+                  "params": {
+                    "sink": "scrap"
+                  },
+                  "out": {}
+                },
+                "no": {
+                  "id": "n2",
+                  "type": "bin",
+                  "params": {
+                    "sink": "ship"
+                  },
+                  "out": {}
+                }
+              }
+            }
+          }
+        },
+        "fit": false
+      },
+      "cost": {
+        "line": {
+          "id": "n4",
+          "type": "sensor",
+          "params": {
+            "reading": "tray"
+          },
+          "out": {
+            "next": {
+              "id": "n3",
+              "type": "gate",
+              "params": {
+                "reading": "tray",
+                "op": "=",
+                "threshold": "灰"
+              },
+              "out": {
+                "yes": {
+                  "id": "n1",
+                  "type": "bin",
+                  "params": {
+                    "sink": "scrap"
+                  },
+                  "out": {}
+                },
+                "no": {
+                  "id": "n2",
+                  "type": "bin",
+                  "params": {
+                    "sink": "ship"
+                  },
+                  "out": {}
+                }
+              }
+            }
+          }
+        },
+        "fit": false
+      },
+      "simplicity": {
+        "line": {
+          "id": "n4",
+          "type": "sensor",
+          "params": {
+            "reading": "tray"
+          },
+          "out": {
+            "next": {
+              "id": "n3",
+              "type": "gate",
+              "params": {
+                "reading": "tray",
+                "op": "=",
+                "threshold": "灰"
+              },
+              "out": {
+                "yes": {
+                  "id": "n1",
+                  "type": "bin",
+                  "params": {
+                    "sink": "scrap"
+                  },
+                  "out": {}
+                },
+                "no": {
+                  "id": "n2",
+                  "type": "bin",
+                  "params": {
+                    "sink": "ship"
+                  },
+                  "out": {}
+                }
+              }
+            }
+          }
+        },
+        "fit": false
+      }
+    },
+    "searched": 686,
+    "passing": 63
+  },
+  "Q04": {
+    "rating": {
+      "cost": {
+        "metric": "elementCost",
+        "good": 6,
+        "excellent": 1
+      },
+      "simplicity": {
+        "metric": "elementCount",
+        "good": 7,
+        "excellent": 4
+      }
+    },
+    "witnesses": {
+      "cost": {
+        "line": {
+          "id": "n5",
+          "type": "sensor",
+          "params": {
+            "reading": "tray"
+          },
+          "out": {
+            "next": {
+              "id": "n4",
+              "type": "learner",
+              "params": {
+                "algo": "tree",
+                "maxDepth": 2,
+                "model": null
+              },
+              "out": {
+                "next": {
+                  "id": "n3",
+                  "type": "gate",
+                  "params": {
+                    "reading": "pred",
+                    "op": "=",
+                    "threshold": 1
+                  },
+                  "out": {
+                    "yes": {
+                      "id": "n1",
+                      "type": "bin",
+                      "params": {
+                        "sink": "scrap"
+                      },
+                      "out": {}
+                    },
+                    "no": {
+                      "id": "n2",
+                      "type": "bin",
+                      "params": {
+                        "sink": "ship"
+                      },
+                      "out": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fit": true
+      },
+      "simplicity": {
+        "line": {
+          "id": "n5",
+          "type": "sensor",
+          "params": {
+            "reading": "tray"
+          },
+          "out": {
+            "next": {
+              "id": "n4",
+              "type": "learner",
+              "params": {
+                "algo": "tree",
+                "maxDepth": 2,
+                "model": null
+              },
+              "out": {
+                "next": {
+                  "id": "n3",
+                  "type": "gate",
+                  "params": {
+                    "reading": "pred",
+                    "op": "=",
+                    "threshold": 1
+                  },
+                  "out": {
+                    "yes": {
+                      "id": "n1",
+                      "type": "bin",
+                      "params": {
+                        "sink": "scrap"
+                      },
+                      "out": {}
+                    },
+                    "no": {
+                      "id": "n2",
+                      "type": "bin",
+                      "params": {
+                        "sink": "ship"
+                      },
+                      "out": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fit": true
+      }
+    },
+    "searched": 621,
+    "passing": 5
+  },
+  "Q05": {
+    "rating": {},
+    "witnesses": {},
+    "searched": 621,
+    "passing": 1
+  },
+  "Q06": {
+    "rating": {
+      "quality": {
+        "metric": "errors",
+        "good": 8,
+        "excellent": 5
+      },
+      "cost": {
+        "metric": "elementCost",
+        "good": 11,
+        "excellent": 9
+      },
+      "simplicity": {
+        "metric": "elementCount",
+        "good": 11,
+        "excellent": 7
+      }
+    },
+    "witnesses": {
+      "quality": {
+        "line": {
+          "id": "n6",
+          "type": "sensor",
+          "params": {
+            "reading": "crack"
+          },
+          "out": {
+            "next": {
+              "id": "n5",
+              "type": "sensor",
+              "params": {
+                "reading": "round"
+              },
+              "out": {
+                "next": {
+                  "id": "n4",
+                  "type": "learner",
+                  "params": {
+                    "algo": "tree",
+                    "maxDepth": 2,
+                    "model": null
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n3",
+                      "type": "gate",
+                      "params": {
+                        "reading": "pred",
+                        "op": "=",
+                        "threshold": 1
+                      },
+                      "out": {
+                        "yes": {
+                          "id": "n1",
+                          "type": "bin",
+                          "params": {
+                            "sink": "scrap"
+                          },
+                          "out": {}
+                        },
+                        "no": {
+                          "id": "n2",
+                          "type": "bin",
+                          "params": {
+                            "sink": "ship"
+                          },
+                          "out": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fit": true
+      },
+      "cost": {
+        "line": {
+          "id": "n6",
+          "type": "sensor",
+          "params": {
+            "reading": "crack"
+          },
+          "out": {
+            "next": {
+              "id": "n5",
+              "type": "sensor",
+              "params": {
+                "reading": "round"
+              },
+              "out": {
+                "next": {
+                  "id": "n4",
+                  "type": "learner",
+                  "params": {
+                    "algo": "tree",
+                    "maxDepth": 2,
+                    "model": null
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n3",
+                      "type": "gate",
+                      "params": {
+                        "reading": "pred",
+                        "op": "=",
+                        "threshold": 1
+                      },
+                      "out": {
+                        "yes": {
+                          "id": "n1",
+                          "type": "bin",
+                          "params": {
+                            "sink": "scrap"
+                          },
+                          "out": {}
+                        },
+                        "no": {
+                          "id": "n2",
+                          "type": "bin",
+                          "params": {
+                            "sink": "ship"
+                          },
+                          "out": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fit": true
+      },
+      "simplicity": {
+        "line": {
+          "id": "n6",
+          "type": "sensor",
+          "params": {
+            "reading": "crack"
+          },
+          "out": {
+            "next": {
+              "id": "n5",
+              "type": "sensor",
+              "params": {
+                "reading": "round"
+              },
+              "out": {
+                "next": {
+                  "id": "n4",
+                  "type": "learner",
+                  "params": {
+                    "algo": "tree",
+                    "maxDepth": 2,
+                    "model": null
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n3",
+                      "type": "gate",
+                      "params": {
+                        "reading": "pred",
+                        "op": "=",
+                        "threshold": 1
+                      },
+                      "out": {
+                        "yes": {
+                          "id": "n1",
+                          "type": "bin",
+                          "params": {
+                            "sink": "scrap"
+                          },
+                          "out": {}
+                        },
+                        "no": {
+                          "id": "n2",
+                          "type": "bin",
+                          "params": {
+                            "sink": "ship"
+                          },
+                          "out": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fit": true
+      }
+    },
+    "searched": 3656,
+    "passing": 12
+  },
+  "Q07": {
+    "rating": {
+      "quality": {
+        "metric": "errors",
+        "good": 9,
+        "excellent": 5
+      },
+      "simplicity": {
+        "metric": "elementCount",
+        "good": 11,
+        "excellent": 7
+      }
+    },
+    "witnesses": {
+      "quality": {
+        "line": {
+          "id": "n6",
+          "type": "sensor",
+          "params": {
+            "reading": "crack"
+          },
+          "out": {
+            "next": {
+              "id": "n5",
+              "type": "sensor",
+              "params": {
+                "reading": "round"
+              },
+              "out": {
+                "next": {
+                  "id": "n4",
+                  "type": "learner",
+                  "params": {
+                    "algo": "tree",
+                    "maxDepth": 2,
+                    "model": null
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n3",
+                      "type": "gate",
+                      "params": {
+                        "reading": "pred",
+                        "op": "=",
+                        "threshold": 1
+                      },
+                      "out": {
+                        "yes": {
+                          "id": "n1",
+                          "type": "bin",
+                          "params": {
+                            "sink": "scrap"
+                          },
+                          "out": {}
+                        },
+                        "no": {
+                          "id": "n2",
+                          "type": "bin",
+                          "params": {
+                            "sink": "ship"
+                          },
+                          "out": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fit": true
+      },
+      "simplicity": {
+        "line": {
+          "id": "n6",
+          "type": "sensor",
+          "params": {
+            "reading": "crack"
+          },
+          "out": {
+            "next": {
+              "id": "n5",
+              "type": "sensor",
+              "params": {
+                "reading": "round"
+              },
+              "out": {
+                "next": {
+                  "id": "n4",
+                  "type": "learner",
+                  "params": {
+                    "algo": "tree",
+                    "maxDepth": 2,
+                    "model": null
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n3",
+                      "type": "gate",
+                      "params": {
+                        "reading": "pred",
+                        "op": "=",
+                        "threshold": 1
+                      },
+                      "out": {
+                        "yes": {
+                          "id": "n1",
+                          "type": "bin",
+                          "params": {
+                            "sink": "scrap"
+                          },
+                          "out": {}
+                        },
+                        "no": {
+                          "id": "n2",
+                          "type": "bin",
+                          "params": {
+                            "sink": "ship"
+                          },
+                          "out": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fit": true
+      }
+    },
+    "searched": 3656,
+    "passing": 3
+  },
+  "Q08": {
+    "rating": {
+      "quality": {
+        "metric": "errors",
+        "good": 1,
+        "excellent": 0
+      },
+      "cost": {
+        "metric": "totalCost",
+        "good": 30,
+        "excellent": 24
+      },
+      "simplicity": {
+        "metric": "elementCount",
+        "good": 8,
+        "excellent": 6
+      }
+    },
+    "witnesses": {
+      "quality": {
+        "line": {
+          "id": "n7",
+          "type": "sensor",
+          "params": {
+            "reading": "crack"
+          },
+          "out": {
+            "next": {
+              "id": "n6",
+              "type": "sensor",
+              "params": {
+                "reading": "round"
+              },
+              "out": {
+                "next": {
+                  "id": "n5",
+                  "type": "learner",
+                  "params": {
+                    "algo": "tree",
+                    "maxDepth": 2,
+                    "model": null
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n4",
+                      "type": "band",
+                      "params": {
+                        "reading": "score",
+                        "low": 0.01,
+                        "high": 0.99
+                      },
+                      "out": {
+                        "low": {
+                          "id": "n1",
+                          "type": "bin",
+                          "params": {
+                            "sink": "ship"
+                          },
+                          "out": {}
+                        },
+                        "mid": {
+                          "id": "n2",
+                          "type": "bin",
+                          "params": {
+                            "sink": "review"
+                          },
+                          "out": {}
+                        },
+                        "high": {
+                          "id": "n3",
+                          "type": "bin",
+                          "params": {
+                            "sink": "scrap"
+                          },
+                          "out": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fit": true
+      },
+      "cost": {
+        "line": {
+          "id": "n7",
+          "type": "sensor",
+          "params": {
+            "reading": "crack"
+          },
+          "out": {
+            "next": {
+              "id": "n6",
+              "type": "sensor",
+              "params": {
+                "reading": "round"
+              },
+              "out": {
+                "next": {
+                  "id": "n5",
+                  "type": "learner",
+                  "params": {
+                    "algo": "tree",
+                    "maxDepth": 2,
+                    "model": null
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n4",
+                      "type": "band",
+                      "params": {
+                        "reading": "score",
+                        "low": 0.05,
+                        "high": 0.6
+                      },
+                      "out": {
+                        "low": {
+                          "id": "n1",
+                          "type": "bin",
+                          "params": {
+                            "sink": "ship"
+                          },
+                          "out": {}
+                        },
+                        "mid": {
+                          "id": "n2",
+                          "type": "bin",
+                          "params": {
+                            "sink": "review"
+                          },
+                          "out": {}
+                        },
+                        "high": {
+                          "id": "n3",
+                          "type": "bin",
+                          "params": {
+                            "sink": "scrap"
+                          },
+                          "out": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fit": true
+      },
+      "simplicity": {
+        "line": {
+          "id": "n7",
+          "type": "sensor",
+          "params": {
+            "reading": "crack"
+          },
+          "out": {
+            "next": {
+              "id": "n6",
+              "type": "sensor",
+              "params": {
+                "reading": "round"
+              },
+              "out": {
+                "next": {
+                  "id": "n5",
+                  "type": "learner",
+                  "params": {
+                    "algo": "tree",
+                    "maxDepth": 2,
+                    "model": null
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n4",
+                      "type": "band",
+                      "params": {
+                        "reading": "score",
+                        "low": 0.01,
+                        "high": 0.99
+                      },
+                      "out": {
+                        "low": {
+                          "id": "n1",
+                          "type": "bin",
+                          "params": {
+                            "sink": "ship"
+                          },
+                          "out": {}
+                        },
+                        "mid": {
+                          "id": "n2",
+                          "type": "bin",
+                          "params": {
+                            "sink": "review"
+                          },
+                          "out": {}
+                        },
+                        "high": {
+                          "id": "n3",
+                          "type": "bin",
+                          "params": {
+                            "sink": "scrap"
+                          },
+                          "out": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fit": true
+      }
+    },
+    "searched": 2311,
+    "passing": 184
+  },
+  "Q09": {
+    "rating": {
+      "quality": {
+        "metric": "errors",
+        "good": 1,
+        "excellent": 0
+      },
+      "cost": {
+        "metric": "totalCost",
+        "good": 30,
+        "excellent": 24
+      },
+      "simplicity": {
+        "metric": "elementCount",
+        "good": 8,
+        "excellent": 6
+      }
+    },
+    "witnesses": {
+      "quality": {
+        "line": {
+          "id": "n7",
+          "type": "sensor",
+          "params": {
+            "reading": "crack"
+          },
+          "out": {
+            "next": {
+              "id": "n6",
+              "type": "sensor",
+              "params": {
+                "reading": "round"
+              },
+              "out": {
+                "next": {
+                  "id": "n5",
+                  "type": "learner",
+                  "params": {
+                    "algo": "tree",
+                    "maxDepth": 2,
+                    "model": null
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n4",
+                      "type": "band",
+                      "params": {
+                        "reading": "score",
+                        "low": 0.01,
+                        "high": 0.99
+                      },
+                      "out": {
+                        "low": {
+                          "id": "n1",
+                          "type": "bin",
+                          "params": {
+                            "sink": "ship"
+                          },
+                          "out": {}
+                        },
+                        "mid": {
+                          "id": "n2",
+                          "type": "bin",
+                          "params": {
+                            "sink": "review"
+                          },
+                          "out": {}
+                        },
+                        "high": {
+                          "id": "n3",
+                          "type": "bin",
+                          "params": {
+                            "sink": "scrap"
+                          },
+                          "out": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fit": true
+      },
+      "cost": {
+        "line": {
+          "id": "n7",
+          "type": "sensor",
+          "params": {
+            "reading": "crack"
+          },
+          "out": {
+            "next": {
+              "id": "n6",
+              "type": "sensor",
+              "params": {
+                "reading": "round"
+              },
+              "out": {
+                "next": {
+                  "id": "n5",
+                  "type": "learner",
+                  "params": {
+                    "algo": "tree",
+                    "maxDepth": 2,
+                    "model": null
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n4",
+                      "type": "band",
+                      "params": {
+                        "reading": "score",
+                        "low": 0.05,
+                        "high": 0.6
+                      },
+                      "out": {
+                        "low": {
+                          "id": "n1",
+                          "type": "bin",
+                          "params": {
+                            "sink": "ship"
+                          },
+                          "out": {}
+                        },
+                        "mid": {
+                          "id": "n2",
+                          "type": "bin",
+                          "params": {
+                            "sink": "review"
+                          },
+                          "out": {}
+                        },
+                        "high": {
+                          "id": "n3",
+                          "type": "bin",
+                          "params": {
+                            "sink": "scrap"
+                          },
+                          "out": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fit": true
+      },
+      "simplicity": {
+        "line": {
+          "id": "n7",
+          "type": "sensor",
+          "params": {
+            "reading": "crack"
+          },
+          "out": {
+            "next": {
+              "id": "n6",
+              "type": "sensor",
+              "params": {
+                "reading": "round"
+              },
+              "out": {
+                "next": {
+                  "id": "n5",
+                  "type": "learner",
+                  "params": {
+                    "algo": "tree",
+                    "maxDepth": 2,
+                    "model": null
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n4",
+                      "type": "band",
+                      "params": {
+                        "reading": "score",
+                        "low": 0.01,
+                        "high": 0.99
+                      },
+                      "out": {
+                        "low": {
+                          "id": "n1",
+                          "type": "bin",
+                          "params": {
+                            "sink": "ship"
+                          },
+                          "out": {}
+                        },
+                        "mid": {
+                          "id": "n2",
+                          "type": "bin",
+                          "params": {
+                            "sink": "review"
+                          },
+                          "out": {}
+                        },
+                        "high": {
+                          "id": "n3",
+                          "type": "bin",
+                          "params": {
+                            "sink": "scrap"
+                          },
+                          "out": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fit": true
+      }
+    },
+    "searched": 2202,
+    "passing": 184
+  }
+}

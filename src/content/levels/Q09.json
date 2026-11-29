@@ -1,0 +1,362 @@
+{
+  "id": "Q09",
+  "version": 1,
+  "kind": "line",
+  "workshop": "quality",
+  "title": "复检单接进车间",
+  "intro": [
+    "信息系统接通了。每个已出厂的零件，都能查到客户的复检结论。"
+  ],
+  "order": [
+    "元件栏多了一个免费的“复检单读取器”。",
+    "要求不变：验收批最多漏放 1 件、错杀 1 件，复核不超过 28 件。"
+  ],
+  "scoring": {
+    "kind": "classification",
+    "positive": "缺陷",
+    "negative": "合格"
+  },
+  "palette": [
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "cost": 5
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "round"
+      },
+      "cost": 4
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "recheck"
+      },
+      "cost": 0
+    },
+    {
+      "type": "learner",
+      "max": 1
+    },
+    {
+      "type": "gate"
+    },
+    {
+      "type": "band",
+      "max": 1
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "ship"
+      }
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "scrap"
+      }
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "review"
+      }
+    }
+  ],
+  "data": {
+    "train": "quality-big#train",
+    "val": "quality-big#val",
+    "test": [
+      "quality-big#test1",
+      "quality-big#test2",
+      "quality-big#test3"
+    ],
+    "testAttempts": 3
+  },
+  "charts": [
+    "scores",
+    "confusion"
+  ],
+  "costs": {
+    "reviewPerItem": 1,
+    "scrapGood": 2,
+    "missedDefect": 10
+  },
+  "start": {
+    "carryFrom": "Q08",
+    "fallback": "band-ref"
+  },
+  "pass": [
+    {
+      "type": "maxMissed",
+      "value": 1
+    },
+    {
+      "type": "maxFalseAlarm",
+      "value": 1
+    },
+    {
+      "type": "maxReview",
+      "value": 28
+    }
+  ],
+  "bet": {
+    "metric": "missed",
+    "ranges": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        null
+      ]
+    ]
+  },
+  "followUps": [
+    {
+      "id": "neighbor-reader",
+      "when": {
+        "not": {
+          "haltedBy": "missingReading"
+        }
+      },
+      "intro": [
+        "你没有用复检单读取器，生产线正常通过了验收。",
+        "隔壁 2 号线装了读取器，结果出了状况。"
+      ],
+      "order": [
+        "隔壁 2 号线送检时停线了。",
+        "查出原因并修好它。",
+        "要求不变：最多漏放 1 件、错杀 1 件，复核不超过 28 件。"
+      ],
+      "start": {
+        "preset": "band-recheck",
+        "runOn": "val"
+      }
+    }
+  ],
+  "lines": {
+    "band-ref": {
+      "id": "n7",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n6",
+          "type": "sensor",
+          "params": {
+            "reading": "round"
+          },
+          "out": {
+            "next": {
+              "id": "n5",
+              "type": "learner",
+              "params": {
+                "algo": "tree",
+                "maxDepth": 2,
+                "model": null
+              },
+              "out": {
+                "next": {
+                  "id": "n4",
+                  "type": "band",
+                  "params": {
+                    "reading": "score",
+                    "low": 0.02,
+                    "high": 0.98
+                  },
+                  "out": {
+                    "low": {
+                      "id": "n1",
+                      "type": "bin",
+                      "params": {
+                        "sink": "ship"
+                      },
+                      "out": {}
+                    },
+                    "mid": {
+                      "id": "n2",
+                      "type": "bin",
+                      "params": {
+                        "sink": "review"
+                      },
+                      "out": {}
+                    },
+                    "high": {
+                      "id": "n3",
+                      "type": "bin",
+                      "params": {
+                        "sink": "scrap"
+                      },
+                      "out": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "band-recheck": {
+      "id": "n8",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n7",
+          "type": "sensor",
+          "params": {
+            "reading": "round"
+          },
+          "out": {
+            "next": {
+              "id": "n6",
+              "type": "sensor",
+              "params": {
+                "reading": "recheck"
+              },
+              "out": {
+                "next": {
+                  "id": "n5",
+                  "type": "learner",
+                  "params": {
+                    "algo": "tree",
+                    "maxDepth": 2,
+                    "model": null
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n4",
+                      "type": "band",
+                      "params": {
+                        "reading": "score",
+                        "low": 0.02,
+                        "high": 0.98
+                      },
+                      "out": {
+                        "low": {
+                          "id": "n1",
+                          "type": "bin",
+                          "params": {
+                            "sink": "ship"
+                          },
+                          "out": {}
+                        },
+                        "mid": {
+                          "id": "n2",
+                          "type": "bin",
+                          "params": {
+                            "sink": "review"
+                          },
+                          "out": {}
+                        },
+                        "high": {
+                          "id": "n3",
+                          "type": "bin",
+                          "params": {
+                            "sink": "scrap"
+                          },
+                          "out": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "hints": [
+    "看看读取器在验收批的零件上读到了什么。",
+    "复检单是客户收货以后才出具的。验收批的零件出厂了吗？",
+    "拆掉复检单读取器，只用出厂前就能得到的读数。"
+  ],
+  "debrief": [
+    "复检单在历史零件上和真实质量完全一致，所以学习机第一个就选了它。但它是零件出厂以后才有的“事后信息”。",
+    "模型上线时要对还没出厂的零件做判断，那时拿不到复检单。训练时能用、预测时拿不到的信息，不能交给模型。",
+    "学习机不知道哪些信息上线时拿不到，这要由工程师把关。"
+  ],
+  "terms": [
+    "post-hoc"
+  ],
+  "tags": [
+    "problem-formulation"
+  ],
+  "contract": [
+    {
+      "name": "装有读取器时学习机第一道闸门选复检单",
+      "line": "band-recheck",
+      "fit": true,
+      "expectModel": {
+        "rootReading": "recheck"
+      }
+    },
+    {
+      "name": "装有读取器的线在抽检批上全对",
+      "line": "band-recheck",
+      "fit": true,
+      "on": "val",
+      "expectMetric": {
+        "errors": {
+          "max": 0
+        },
+        "reviewed": {
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "装有读取器的线在验收批上停线",
+      "line": "band-recheck",
+      "fit": true,
+      "on": "test",
+      "expect": {
+        "halted": true
+      }
+    },
+    {
+      "name": "不装读取器的参考解达标",
+      "line": "band-ref",
+      "fit": true,
+      "on": "test",
+      "expect": {
+        "pass": true
+      }
+    }
+  ],
+  "rating": {
+    "quality": {
+      "metric": "errors",
+      "good": 1,
+      "excellent": 0
+    },
+    "cost": {
+      "metric": "totalCost",
+      "good": 30,
+      "excellent": 24
+    },
+    "simplicity": {
+      "metric": "elementCount",
+      "good": 8,
+      "excellent": 6
+    }
+  }
+}

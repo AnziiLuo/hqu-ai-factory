@@ -1,0 +1,387 @@
+{
+  "id": "Q05",
+  "version": 1,
+  "kind": "line",
+  "workshop": "quality",
+  "title": "第一张退货单",
+  "intro": [
+    "换了一家供应商，第一批货进厂了。生产线照常运行。"
+  ],
+  "order": [
+    "新供应商的货进厂后，客户退回了一批。",
+    "查出生产线为什么出错，把它修好。",
+    "验收批 40 件，最多漏放 4 件、错杀 4 件。"
+  ],
+  "scoring": {
+    "kind": "classification",
+    "positive": "缺陷",
+    "negative": "合格"
+  },
+  "palette": [
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "cost": 5
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "round"
+      },
+      "cost": 4
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "tray"
+      },
+      "cost": 1
+    },
+    {
+      "type": "learner",
+      "params": {
+        "maxDepth": 2
+      },
+      "locked": [
+        "maxDepth"
+      ],
+      "max": 1
+    },
+    {
+      "type": "gate",
+      "max": 1
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "ship"
+      }
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "scrap"
+      }
+    }
+  ],
+  "limits": {
+    "maxElementCost": 10,
+    "requires": [
+      "learner"
+    ]
+  },
+  "data": {
+    "train": "quality-old#train",
+    "extra": {
+      "arrival": "quality-new#arrival"
+    },
+    "test": [
+      "quality-new#test1",
+      "quality-new#test2",
+      "quality-new#test3"
+    ],
+    "testAttempts": null,
+    "names": {
+      "train": "试产批（旧供应商）",
+      "arrival": "被退回的这批货"
+    }
+  },
+  "start": {
+    "carryFrom": "Q04",
+    "fallback": "learner-all",
+    "runOn": "arrival"
+  },
+  "pass": [
+    {
+      "type": "maxMissed",
+      "value": 4
+    },
+    {
+      "type": "maxFalseAlarm",
+      "value": 4
+    }
+  ],
+  "bet": {
+    "metric": "missed",
+    "ranges": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        5,
+        null
+      ]
+    ]
+  },
+  "followUps": [
+    {
+      "id": "neighbor-line",
+      "when": {
+        "firstRun": "pass"
+      },
+      "at": "start",
+      "intro": [
+        "你的生产线没有依赖托盘颜色，新批次照样分得对。",
+        "隔壁 2 号线就没这么幸运了。"
+      ],
+      "order": [
+        "隔壁 2 号线被客户退货了。",
+        "查出它为什么出错，把它修好。",
+        "验收批 40 件，最多漏放 4 件、错杀 4 件。"
+      ],
+      "start": {
+        "preset": "learner-all",
+        "runOn": "arrival"
+      }
+    }
+  ],
+  "lines": {
+    "learner-all": {
+      "id": "n7",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n6",
+          "type": "sensor",
+          "params": {
+            "reading": "round"
+          },
+          "out": {
+            "next": {
+              "id": "n5",
+              "type": "sensor",
+              "params": {
+                "reading": "tray"
+              },
+              "out": {
+                "next": {
+                  "id": "n4",
+                  "type": "learner",
+                  "params": {
+                    "algo": "tree",
+                    "maxDepth": 2,
+                    "model": null
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n3",
+                      "type": "gate",
+                      "params": {
+                        "reading": "pred",
+                        "op": "=",
+                        "threshold": 1
+                      },
+                      "out": {
+                        "yes": {
+                          "id": "n1",
+                          "type": "bin",
+                          "params": {
+                            "sink": "scrap"
+                          },
+                          "out": {}
+                        },
+                        "no": {
+                          "id": "n2",
+                          "type": "bin",
+                          "params": {
+                            "sink": "ship"
+                          },
+                          "out": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "learner-two": {
+      "id": "n6",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n5",
+          "type": "sensor",
+          "params": {
+            "reading": "round"
+          },
+          "out": {
+            "next": {
+              "id": "n4",
+              "type": "learner",
+              "params": {
+                "algo": "tree",
+                "maxDepth": 2,
+                "model": null
+              },
+              "out": {
+                "next": {
+                  "id": "n3",
+                  "type": "gate",
+                  "params": {
+                    "reading": "pred",
+                    "op": "=",
+                    "threshold": 1
+                  },
+                  "out": {
+                    "yes": {
+                      "id": "n1",
+                      "type": "bin",
+                      "params": {
+                        "sink": "scrap"
+                      },
+                      "out": {}
+                    },
+                    "no": {
+                      "id": "n2",
+                      "type": "bin",
+                      "params": {
+                        "sink": "ship"
+                      },
+                      "out": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "learner-crack": {
+      "id": "n5",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n4",
+          "type": "learner",
+          "params": {
+            "algo": "tree",
+            "maxDepth": 2,
+            "model": null
+          },
+          "out": {
+            "next": {
+              "id": "n3",
+              "type": "gate",
+              "params": {
+                "reading": "pred",
+                "op": "=",
+                "threshold": 1
+              },
+              "out": {
+                "yes": {
+                  "id": "n1",
+                  "type": "bin",
+                  "params": {
+                    "sink": "scrap"
+                  },
+                  "out": {}
+                },
+                "no": {
+                  "id": "n2",
+                  "type": "bin",
+                  "params": {
+                    "sink": "ship"
+                  },
+                  "out": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "hints": [
+    "点开退货箱和报废箱里的错件，看学习机是按什么把它们分走的。",
+    "新批次的托盘颜色和零件质量还有关系吗？",
+    "拆掉颜色仪，让学习机重新训练。"
+  ],
+  "debrief": [
+    "学习机在旧批次上学到“灰托盘就是坏件”。这在旧批次里恰好成立，但托盘颜色并不决定质量。这种碰巧成立的关系叫“伪相关”。",
+    "模型在没见过的数据上还能不能用，叫“泛化”。试产批如果不能代表以后要处理的零件，模型学到的规律就靠不住。"
+  ],
+  "terms": [
+    "generalization",
+    "spurious"
+  ],
+  "tags": [
+    "generalization"
+  ],
+  "contract": [
+    {
+      "name": "装有颜色仪时学习机第一道闸门选托盘颜色",
+      "line": "learner-all",
+      "fit": true,
+      "expectModel": {
+        "rootReading": "tray"
+      }
+    },
+    {
+      "name": "依赖托盘颜色的线在新到的批次上不达标",
+      "line": "learner-all",
+      "fit": true,
+      "on": "arrival",
+      "expect": {
+        "pass": false
+      }
+    },
+    {
+      "name": "依赖托盘颜色的线在新批次的验收批上不达标",
+      "line": "learner-all",
+      "fit": true,
+      "on": "test",
+      "expect": {
+        "pass": false
+      }
+    },
+    {
+      "name": "只装裂纹仪和圆度仪的学习机在新到的批次上达标",
+      "line": "learner-two",
+      "fit": true,
+      "on": "arrival",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "只装裂纹仪和圆度仪的学习机在新批次的验收批上达标",
+      "line": "learner-two",
+      "fit": true,
+      "on": "test",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "只装裂纹仪的学习机在新批次上不达标",
+      "line": "learner-crack",
+      "fit": true,
+      "on": "test1",
+      "expect": {
+        "pass": false
+      }
+    }
+  ],
+  "rating": {}
+}

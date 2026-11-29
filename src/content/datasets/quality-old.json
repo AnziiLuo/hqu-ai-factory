@@ -1,0 +1,4287 @@
+{
+  "id": "quality-old",
+  "generator": {
+    "name": "quality-v1",
+    "seed": 46,
+    "params": {
+      "noise": {
+        "crack": 0.05,
+        "round": 0.004
+      },
+      "oldDefectRate": {
+        "station2": 0.93,
+        "others": 0.04
+      },
+      "newDefectRate": 0.36,
+      "nightLabelErrorRate": 0.15,
+      "sizes": {
+        "train": 120,
+        "test": 40,
+        "arrival": 40,
+        "big": 80,
+        "pools": 3,
+        "sort": 12
+      }
+    }
+  },
+  "readings": {
+    "crack": {
+      "kind": "number",
+      "name": "裂纹长度",
+      "sensor": "裂纹仪",
+      "unit": "mm",
+      "noise": 0.05,
+      "digits": 2
+    },
+    "round": {
+      "kind": "number",
+      "name": "圆度偏差",
+      "sensor": "圆度仪",
+      "unit": "mm",
+      "noise": 0.004,
+      "digits": 3
+    },
+    "rough": {
+      "kind": "number",
+      "name": "表面粗糙度",
+      "sensor": "粗糙度仪",
+      "unit": "μm",
+      "digits": 1
+    },
+    "weight": {
+      "kind": "number",
+      "name": "重量",
+      "sensor": "称重台",
+      "unit": "g",
+      "digits": 1
+    },
+    "tray": {
+      "kind": "category",
+      "name": "托盘颜色",
+      "sensor": "颜色仪",
+      "values": [
+        "灰",
+        "蓝"
+      ]
+    },
+    "station": {
+      "kind": "category",
+      "name": "来源工位",
+      "sensor": "工位读码器",
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "recheck": {
+      "kind": "category",
+      "name": "客户复检单",
+      "sensor": "复检单读取器",
+      "values": [
+        "合格",
+        "缺陷"
+      ],
+      "postHoc": true,
+      "missingNote": "复检单是客户收货以后才出具的。验收批是还没出厂的新零件，查不到复检单。"
+    }
+  },
+  "batches": {
+    "train": [
+      {
+        "id": "T001",
+        "raw": {
+          "crack": 0.23,
+          "round": 0.039,
+          "rough": 1.8,
+          "weight": 152.3,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.226,
+          "round": 0.0365
+        }
+      },
+      {
+        "id": "T002",
+        "raw": {
+          "crack": 0.45,
+          "round": 0.023,
+          "rough": 2.4,
+          "weight": 149.2,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.455,
+          "round": 0.0291
+        }
+      },
+      {
+        "id": "T003",
+        "raw": {
+          "crack": 0.7,
+          "round": 0.035,
+          "rough": 1.2,
+          "weight": 151.2,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.745,
+          "round": 0.0391
+        }
+      },
+      {
+        "id": "T004",
+        "raw": {
+          "crack": 0.26,
+          "round": 0.026,
+          "rough": 3.2,
+          "weight": 149.6,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.252,
+          "round": 0.0303
+        }
+      },
+      {
+        "id": "T005",
+        "raw": {
+          "crack": 1.13,
+          "round": 0.021,
+          "rough": 1.1,
+          "weight": 151.3,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.114,
+          "round": 0.0227
+        }
+      },
+      {
+        "id": "T006",
+        "raw": {
+          "crack": 0.99,
+          "round": 0.015,
+          "rough": 1.7,
+          "weight": 151.9,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.888,
+          "round": 0.0142
+        }
+      },
+      {
+        "id": "T007",
+        "raw": {
+          "crack": 0.36,
+          "round": 0.067,
+          "rough": 1.3,
+          "weight": 152,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.265,
+          "round": 0.0626
+        }
+      },
+      {
+        "id": "T008",
+        "raw": {
+          "crack": 1.16,
+          "round": 0.017,
+          "rough": 2.6,
+          "weight": 150.9,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.154,
+          "round": 0.0146
+        }
+      },
+      {
+        "id": "T009",
+        "raw": {
+          "crack": 0.56,
+          "round": 0.027,
+          "rough": 3,
+          "weight": 150.7,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.575,
+          "round": 0.0245
+        }
+      },
+      {
+        "id": "T010",
+        "raw": {
+          "crack": 0.25,
+          "round": 0.005,
+          "rough": 1,
+          "weight": 152.3,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.247,
+          "round": 0.0105
+        }
+      },
+      {
+        "id": "T011",
+        "raw": {
+          "crack": 0.86,
+          "round": 0.029,
+          "rough": 2.2,
+          "weight": 151.2,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.758,
+          "round": 0.0363
+        }
+      },
+      {
+        "id": "T012",
+        "raw": {
+          "crack": 0.53,
+          "round": 0.019,
+          "rough": 1.6,
+          "weight": 153.1,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.516,
+          "round": 0.0143
+        }
+      },
+      {
+        "id": "T013",
+        "raw": {
+          "crack": 0.53,
+          "round": 0.085,
+          "rough": 1,
+          "weight": 152.6,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.578,
+          "round": 0.0853
+        }
+      },
+      {
+        "id": "T014",
+        "raw": {
+          "crack": 0.65,
+          "round": 0.009,
+          "rough": 1.4,
+          "weight": 152.4,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.57,
+          "round": 0.0104
+        }
+      },
+      {
+        "id": "T015",
+        "raw": {
+          "crack": 0.49,
+          "round": 0.041,
+          "rough": 1.9,
+          "weight": 154.1,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.391,
+          "round": 0.0463
+        }
+      },
+      {
+        "id": "T016",
+        "raw": {
+          "crack": 0.39,
+          "round": 0.05,
+          "rough": 0.9,
+          "weight": 152.8,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.383,
+          "round": 0.0447
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T017",
+        "raw": {
+          "crack": 0.34,
+          "round": 0.085,
+          "rough": 1.8,
+          "weight": 151.1,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.386,
+          "round": 0.0807
+        }
+      },
+      {
+        "id": "T018",
+        "raw": {
+          "crack": 0.76,
+          "round": 0.075,
+          "rough": 2.8,
+          "weight": 152.5,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.748,
+          "round": 0.0753
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T019",
+        "raw": {
+          "crack": 0.6,
+          "round": 0.04,
+          "rough": 1.4,
+          "weight": 153.3,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.664,
+          "round": 0.047
+        }
+      },
+      {
+        "id": "T020",
+        "raw": {
+          "crack": 0.73,
+          "round": 0.078,
+          "rough": 1.6,
+          "weight": 150,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.682,
+          "round": 0.0707
+        }
+      },
+      {
+        "id": "T021",
+        "raw": {
+          "crack": 0.56,
+          "round": 0.051,
+          "rough": 2.5,
+          "weight": 151.8,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.55,
+          "round": 0.0462
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T022",
+        "raw": {
+          "crack": 0.47,
+          "round": 0.04,
+          "rough": 2,
+          "weight": 149.1,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.432,
+          "round": 0.0269
+        }
+      },
+      {
+        "id": "T023",
+        "raw": {
+          "crack": 0.81,
+          "round": 0.011,
+          "rough": 3.1,
+          "weight": 150.5,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.751,
+          "round": 0.0194
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T024",
+        "raw": {
+          "crack": 0.52,
+          "round": 0.048,
+          "rough": 1.3,
+          "weight": 151.4,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.542,
+          "round": 0.045
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T025",
+        "raw": {
+          "crack": 0.3,
+          "round": 0.032,
+          "rough": 3.2,
+          "weight": 154.1,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.297,
+          "round": 0.031
+        }
+      },
+      {
+        "id": "T026",
+        "raw": {
+          "crack": 0.41,
+          "round": 0.054,
+          "rough": 2.7,
+          "weight": 151.6,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.316,
+          "round": 0.0489
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T027",
+        "raw": {
+          "crack": 0.77,
+          "round": 0.046,
+          "rough": 2.4,
+          "weight": 150.2,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.774,
+          "round": 0.0473
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T028",
+        "raw": {
+          "crack": 0.3,
+          "round": 0.043,
+          "rough": 0.8,
+          "weight": 149.2,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.313,
+          "round": 0.0428
+        }
+      },
+      {
+        "id": "T029",
+        "raw": {
+          "crack": 0.66,
+          "round": 0.024,
+          "rough": 2.9,
+          "weight": 154.1,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.639,
+          "round": 0.0245
+        }
+      },
+      {
+        "id": "T030",
+        "raw": {
+          "crack": 0.81,
+          "round": 0.012,
+          "rough": 3.1,
+          "weight": 149.4,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.714,
+          "round": 0.0142
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T031",
+        "raw": {
+          "crack": 0.97,
+          "round": 0.075,
+          "rough": 3.1,
+          "weight": 149.8,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.037,
+          "round": 0.0759
+        }
+      },
+      {
+        "id": "T032",
+        "raw": {
+          "crack": 0.96,
+          "round": 0.037,
+          "rough": 1.1,
+          "weight": 150.6,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.921,
+          "round": 0.0383
+        }
+      },
+      {
+        "id": "T033",
+        "raw": {
+          "crack": 0.42,
+          "round": 0.027,
+          "rough": 2.1,
+          "weight": 151.7,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.535,
+          "round": 0.0336
+        }
+      },
+      {
+        "id": "T034",
+        "raw": {
+          "crack": 0.77,
+          "round": 0.014,
+          "rough": 2.6,
+          "weight": 152.7,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.755,
+          "round": 0.0146
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T035",
+        "raw": {
+          "crack": 0.64,
+          "round": 0.014,
+          "rough": 2.7,
+          "weight": 152.4,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.58,
+          "round": 0.019
+        }
+      },
+      {
+        "id": "T036",
+        "raw": {
+          "crack": 0.39,
+          "round": 0.017,
+          "rough": 2,
+          "weight": 154.5,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.373,
+          "round": 0.0162
+        }
+      },
+      {
+        "id": "T037",
+        "raw": {
+          "crack": 0.53,
+          "round": 0.012,
+          "rough": 3.1,
+          "weight": 152.4,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.477,
+          "round": 0.0109
+        }
+      },
+      {
+        "id": "T038",
+        "raw": {
+          "crack": 0.76,
+          "round": 0.05,
+          "rough": 1.8,
+          "weight": 152,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.785,
+          "round": 0.0507
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T039",
+        "raw": {
+          "crack": 0.43,
+          "round": 0.06,
+          "rough": 1.8,
+          "weight": 151.1,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.418,
+          "round": 0.0596
+        }
+      },
+      {
+        "id": "T040",
+        "raw": {
+          "crack": 0.87,
+          "round": 0.028,
+          "rough": 2.7,
+          "weight": 149.8,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.911,
+          "round": 0.0198
+        }
+      },
+      {
+        "id": "T041",
+        "raw": {
+          "crack": 0.39,
+          "round": 0.027,
+          "rough": 0.9,
+          "weight": 152.9,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.39,
+          "round": 0.0322
+        }
+      },
+      {
+        "id": "T042",
+        "raw": {
+          "crack": 1.37,
+          "round": 0.029,
+          "rough": 2.2,
+          "weight": 150,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.267,
+          "round": 0.0223
+        }
+      },
+      {
+        "id": "T043",
+        "raw": {
+          "crack": 0.4,
+          "round": 0.043,
+          "rough": 2.6,
+          "weight": 154.9,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.461,
+          "round": 0.0478
+        }
+      },
+      {
+        "id": "T044",
+        "raw": {
+          "crack": 0.41,
+          "round": 0.016,
+          "rough": 2.4,
+          "weight": 150.1,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.431,
+          "round": 0.0191
+        }
+      },
+      {
+        "id": "T045",
+        "raw": {
+          "crack": 0.67,
+          "round": 0.017,
+          "rough": 1.8,
+          "weight": 152.5,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.653,
+          "round": 0.0223
+        }
+      },
+      {
+        "id": "T046",
+        "raw": {
+          "crack": 0.31,
+          "round": 0.021,
+          "rough": 1.2,
+          "weight": 152.4,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.277,
+          "round": 0.0277
+        }
+      },
+      {
+        "id": "T047",
+        "raw": {
+          "crack": 0.34,
+          "round": 0.038,
+          "rough": 1.1,
+          "weight": 150,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.362,
+          "round": 0.0416
+        }
+      },
+      {
+        "id": "T048",
+        "raw": {
+          "crack": 0.26,
+          "round": 0.025,
+          "rough": 1.8,
+          "weight": 151.2,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.361,
+          "round": 0.026
+        }
+      },
+      {
+        "id": "T049",
+        "raw": {
+          "crack": 0.72,
+          "round": 0.014,
+          "rough": 2.5,
+          "weight": 150.6,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.648,
+          "round": 0.0125
+        }
+      },
+      {
+        "id": "T050",
+        "raw": {
+          "crack": 0.84,
+          "round": 0.017,
+          "rough": 2.4,
+          "weight": 151.9,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.788,
+          "round": 0.0124
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T051",
+        "raw": {
+          "crack": 0.39,
+          "round": 0.033,
+          "rough": 1.6,
+          "weight": 152.9,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.409,
+          "round": 0.0315
+        }
+      },
+      {
+        "id": "T052",
+        "raw": {
+          "crack": 0.46,
+          "round": 0.03,
+          "rough": 3,
+          "weight": 149.7,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.455,
+          "round": 0.0273
+        }
+      },
+      {
+        "id": "T053",
+        "raw": {
+          "crack": 0.55,
+          "round": 0.031,
+          "rough": 2.7,
+          "weight": 152.5,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.596,
+          "round": 0.037
+        }
+      },
+      {
+        "id": "T054",
+        "raw": {
+          "crack": 0.49,
+          "round": 0.084,
+          "rough": 1.9,
+          "weight": 150.7,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.447,
+          "round": 0.0874
+        }
+      },
+      {
+        "id": "T055",
+        "raw": {
+          "crack": 0.54,
+          "round": 0.037,
+          "rough": 2.6,
+          "weight": 150.9,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.516,
+          "round": 0.0404
+        }
+      },
+      {
+        "id": "T056",
+        "raw": {
+          "crack": 0.97,
+          "round": 0.035,
+          "rough": 2.2,
+          "weight": 150.5,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.875,
+          "round": 0.0354
+        }
+      },
+      {
+        "id": "T057",
+        "raw": {
+          "crack": 0.23,
+          "round": 0.011,
+          "rough": 2.1,
+          "weight": 153.1,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.263,
+          "round": 0.0137
+        }
+      },
+      {
+        "id": "T058",
+        "raw": {
+          "crack": 0.5,
+          "round": 0.033,
+          "rough": 3,
+          "weight": 151.9,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.447,
+          "round": 0.034
+        }
+      },
+      {
+        "id": "T059",
+        "raw": {
+          "crack": 0.65,
+          "round": 0.02,
+          "rough": 1.7,
+          "weight": 147.8,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.612,
+          "round": 0.016
+        }
+      },
+      {
+        "id": "T060",
+        "raw": {
+          "crack": 0.6,
+          "round": 0.038,
+          "rough": 2.3,
+          "weight": 151.4,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.641,
+          "round": 0.0337
+        }
+      },
+      {
+        "id": "T061",
+        "raw": {
+          "crack": 0.21,
+          "round": 0.027,
+          "rough": 0.9,
+          "weight": 149.4,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.215,
+          "round": 0.0294
+        }
+      },
+      {
+        "id": "T062",
+        "raw": {
+          "crack": 0.46,
+          "round": 0.055,
+          "rough": 1.9,
+          "weight": 152,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.423,
+          "round": 0.0448
+        }
+      },
+      {
+        "id": "T063",
+        "raw": {
+          "crack": 0.74,
+          "round": 0.012,
+          "rough": 3.1,
+          "weight": 150.5,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.764,
+          "round": 0.0158
+        }
+      },
+      {
+        "id": "T064",
+        "raw": {
+          "crack": 0.41,
+          "round": 0.048,
+          "rough": 2.7,
+          "weight": 152.6,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.346,
+          "round": 0.0484
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T065",
+        "raw": {
+          "crack": 0.76,
+          "round": 0.036,
+          "rough": 2.2,
+          "weight": 154,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.744,
+          "round": 0.0371
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T066",
+        "raw": {
+          "crack": 0.72,
+          "round": 0.076,
+          "rough": 3.1,
+          "weight": 150.2,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.718,
+          "round": 0.0775
+        }
+      },
+      {
+        "id": "T067",
+        "raw": {
+          "crack": 0.6,
+          "round": 0.024,
+          "rough": 2.7,
+          "weight": 151.6,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.536,
+          "round": 0.0291
+        }
+      },
+      {
+        "id": "T068",
+        "raw": {
+          "crack": 0.43,
+          "round": 0.011,
+          "rough": 0.9,
+          "weight": 150.7,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.482,
+          "round": 0.0115
+        }
+      },
+      {
+        "id": "T069",
+        "raw": {
+          "crack": 1.13,
+          "round": 0.044,
+          "rough": 2.6,
+          "weight": 153.1,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.13,
+          "round": 0.0411
+        }
+      },
+      {
+        "id": "T070",
+        "raw": {
+          "crack": 1.05,
+          "round": 0.035,
+          "rough": 2.3,
+          "weight": 150.6,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.087,
+          "round": 0.0277
+        }
+      },
+      {
+        "id": "T071",
+        "raw": {
+          "crack": 1.4,
+          "round": 0.033,
+          "rough": 0.9,
+          "weight": 152.8,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.373,
+          "round": 0.0379
+        }
+      },
+      {
+        "id": "T072",
+        "raw": {
+          "crack": 1.19,
+          "round": 0.022,
+          "rough": 1.2,
+          "weight": 154.4,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.144,
+          "round": 0.02
+        }
+      },
+      {
+        "id": "T073",
+        "raw": {
+          "crack": 0.91,
+          "round": 0.017,
+          "rough": 3.2,
+          "weight": 151.2,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.938,
+          "round": 0.0168
+        }
+      },
+      {
+        "id": "T074",
+        "raw": {
+          "crack": 0.15,
+          "round": 0.01,
+          "rough": 1.2,
+          "weight": 152.5,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.225,
+          "round": 0.0101
+        }
+      },
+      {
+        "id": "T075",
+        "raw": {
+          "crack": 0.63,
+          "round": 0.012,
+          "rough": 2.4,
+          "weight": 150,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.634,
+          "round": 0.0147
+        }
+      },
+      {
+        "id": "T076",
+        "raw": {
+          "crack": 0.62,
+          "round": 0.03,
+          "rough": 1.9,
+          "weight": 151.9,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.568,
+          "round": 0.0314
+        }
+      },
+      {
+        "id": "T077",
+        "raw": {
+          "crack": 0.68,
+          "round": 0.04,
+          "rough": 2.9,
+          "weight": 151.4,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.724,
+          "round": 0.0401
+        }
+      },
+      {
+        "id": "T078",
+        "raw": {
+          "crack": 0.3,
+          "round": 0.02,
+          "rough": 2.1,
+          "weight": 151.8,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.329,
+          "round": 0.022
+        }
+      },
+      {
+        "id": "T079",
+        "raw": {
+          "crack": 0.33,
+          "round": 0.009,
+          "rough": 2.9,
+          "weight": 151.6,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.321,
+          "round": 0.0111
+        }
+      },
+      {
+        "id": "T080",
+        "raw": {
+          "crack": 0.22,
+          "round": 0.015,
+          "rough": 3,
+          "weight": 149.9,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.228,
+          "round": 0.0241
+        }
+      },
+      {
+        "id": "T081",
+        "raw": {
+          "crack": 1.2,
+          "round": 0.035,
+          "rough": 2,
+          "weight": 152.5,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.159,
+          "round": 0.0246
+        }
+      },
+      {
+        "id": "T082",
+        "raw": {
+          "crack": 0.75,
+          "round": 0.037,
+          "rough": 1.2,
+          "weight": 150.7,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.762,
+          "round": 0.0311
+        }
+      },
+      {
+        "id": "T083",
+        "raw": {
+          "crack": 0.49,
+          "round": 0.027,
+          "rough": 1.8,
+          "weight": 151.9,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.574,
+          "round": 0.0317
+        }
+      },
+      {
+        "id": "T084",
+        "raw": {
+          "crack": 0.84,
+          "round": 0.085,
+          "rough": 1.2,
+          "weight": 150.8,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.749,
+          "round": 0.0834
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T085",
+        "raw": {
+          "crack": 0.28,
+          "round": 0.017,
+          "rough": 1.5,
+          "weight": 149.9,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.326,
+          "round": 0.0175
+        }
+      },
+      {
+        "id": "T086",
+        "raw": {
+          "crack": 0.34,
+          "round": 0.054,
+          "rough": 1.5,
+          "weight": 153.2,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.206,
+          "round": 0.0499
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T087",
+        "raw": {
+          "crack": 0.35,
+          "round": 0.027,
+          "rough": 1.4,
+          "weight": 150.4,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.347,
+          "round": 0.0265
+        }
+      },
+      {
+        "id": "T088",
+        "raw": {
+          "crack": 0.42,
+          "round": 0.016,
+          "rough": 1.4,
+          "weight": 151.1,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.404,
+          "round": 0.0239
+        }
+      },
+      {
+        "id": "T089",
+        "raw": {
+          "crack": 0.54,
+          "round": 0.026,
+          "rough": 2.4,
+          "weight": 151.2,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.545,
+          "round": 0.0288
+        }
+      },
+      {
+        "id": "T090",
+        "raw": {
+          "crack": 0.83,
+          "round": 0.012,
+          "rough": 2.3,
+          "weight": 150.7,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.751,
+          "round": 0.0137
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T091",
+        "raw": {
+          "crack": 0.31,
+          "round": 0.055,
+          "rough": 1.7,
+          "weight": 151.6,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.361,
+          "round": 0.053
+        }
+      },
+      {
+        "id": "T092",
+        "raw": {
+          "crack": 0.74,
+          "round": 0.052,
+          "rough": 1.7,
+          "weight": 150.9,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.748,
+          "round": 0.052
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T093",
+        "raw": {
+          "crack": 0.68,
+          "round": 0.015,
+          "rough": 1.6,
+          "weight": 149.7,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.71,
+          "round": 0.0108
+        }
+      },
+      {
+        "id": "T094",
+        "raw": {
+          "crack": 0.98,
+          "round": 0.055,
+          "rough": 1.4,
+          "weight": 153.2,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.956,
+          "round": 0.0487
+        }
+      },
+      {
+        "id": "T095",
+        "raw": {
+          "crack": 0.68,
+          "round": 0.076,
+          "rough": 1.8,
+          "weight": 151.3,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.709,
+          "round": 0.073
+        }
+      },
+      {
+        "id": "T096",
+        "raw": {
+          "crack": 0.42,
+          "round": 0.041,
+          "rough": 1.2,
+          "weight": 151.6,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.338,
+          "round": 0.0421
+        }
+      },
+      {
+        "id": "T097",
+        "raw": {
+          "crack": 1.02,
+          "round": 0.034,
+          "rough": 1,
+          "weight": 150.5,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.012,
+          "round": 0.0327
+        }
+      },
+      {
+        "id": "T098",
+        "raw": {
+          "crack": 0.79,
+          "round": 0.01,
+          "rough": 1.5,
+          "weight": 151.7,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.785,
+          "round": 0.0194
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T099",
+        "raw": {
+          "crack": 0.52,
+          "round": 0.027,
+          "rough": 3.1,
+          "weight": 153.3,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.533,
+          "round": 0.0203
+        }
+      },
+      {
+        "id": "T100",
+        "raw": {
+          "crack": 0.46,
+          "round": 0.018,
+          "rough": 1.4,
+          "weight": 153.2,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.415,
+          "round": 0.0178
+        }
+      },
+      {
+        "id": "T101",
+        "raw": {
+          "crack": 0.37,
+          "round": 0.082,
+          "rough": 2.7,
+          "weight": 148.5,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.371,
+          "round": 0.0846
+        }
+      },
+      {
+        "id": "T102",
+        "raw": {
+          "crack": 0.53,
+          "round": 0.026,
+          "rough": 1,
+          "weight": 152.5,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.628,
+          "round": 0.0258
+        }
+      },
+      {
+        "id": "T103",
+        "raw": {
+          "crack": 0.73,
+          "round": 0.087,
+          "rough": 3,
+          "weight": 148.6,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.674,
+          "round": 0.0888
+        }
+      },
+      {
+        "id": "T104",
+        "raw": {
+          "crack": 0.28,
+          "round": 0.052,
+          "rough": 1.2,
+          "weight": 151.5,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.256,
+          "round": 0.0491
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T105",
+        "raw": {
+          "crack": 0.85,
+          "round": 0.021,
+          "rough": 3.1,
+          "weight": 154.6,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.853,
+          "round": 0.0188
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T106",
+        "raw": {
+          "crack": 0.36,
+          "round": 0.033,
+          "rough": 1.5,
+          "weight": 150.7,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.351,
+          "round": 0.0282
+        }
+      },
+      {
+        "id": "T107",
+        "raw": {
+          "crack": 0.39,
+          "round": 0.013,
+          "rough": 1.9,
+          "weight": 152,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.393,
+          "round": 0.0205
+        }
+      },
+      {
+        "id": "T108",
+        "raw": {
+          "crack": 0.24,
+          "round": 0.043,
+          "rough": 2.2,
+          "weight": 150.2,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.217,
+          "round": 0.0449
+        }
+      },
+      {
+        "id": "T109",
+        "raw": {
+          "crack": 0.37,
+          "round": 0.064,
+          "rough": 1.4,
+          "weight": 150.2,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.399,
+          "round": 0.0669
+        }
+      },
+      {
+        "id": "T110",
+        "raw": {
+          "crack": 0.28,
+          "round": 0.016,
+          "rough": 0.9,
+          "weight": 150.5,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.274,
+          "round": 0.0106
+        }
+      },
+      {
+        "id": "T111",
+        "raw": {
+          "crack": 0.27,
+          "round": 0.064,
+          "rough": 1.5,
+          "weight": 150.5,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.225,
+          "round": 0.0674
+        }
+      },
+      {
+        "id": "T112",
+        "raw": {
+          "crack": 0.8,
+          "round": 0.015,
+          "rough": 1.8,
+          "weight": 154.1,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.791,
+          "round": 0.0169
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "T113",
+        "raw": {
+          "crack": 0.31,
+          "round": 0.046,
+          "rough": 2.6,
+          "weight": 152.3,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.313,
+          "round": 0.0449
+        }
+      },
+      {
+        "id": "T114",
+        "raw": {
+          "crack": 1.22,
+          "round": 0.039,
+          "rough": 1.8,
+          "weight": 152,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.218,
+          "round": 0.0344
+        }
+      },
+      {
+        "id": "T115",
+        "raw": {
+          "crack": 1.12,
+          "round": 0.018,
+          "rough": 1.8,
+          "weight": 149.6,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.051,
+          "round": 0.0185
+        }
+      },
+      {
+        "id": "T116",
+        "raw": {
+          "crack": 0.22,
+          "round": 0.018,
+          "rough": 1.6,
+          "weight": 152.6,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.253,
+          "round": 0.0185
+        }
+      },
+      {
+        "id": "T117",
+        "raw": {
+          "crack": 0.51,
+          "round": 0.029,
+          "rough": 2.8,
+          "weight": 153.1,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.563,
+          "round": 0.0403
+        }
+      },
+      {
+        "id": "T118",
+        "raw": {
+          "crack": 1.46,
+          "round": 0.02,
+          "rough": 2.2,
+          "weight": 151.2,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.372,
+          "round": 0.0204
+        }
+      },
+      {
+        "id": "T119",
+        "raw": {
+          "crack": 0.31,
+          "round": 0.079,
+          "rough": 1,
+          "weight": 155.9,
+          "tray": "灰",
+          "station": "2",
+          "recheck": "缺陷"
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.274,
+          "round": 0.0799
+        }
+      },
+      {
+        "id": "T120",
+        "raw": {
+          "crack": 0.63,
+          "round": 0.007,
+          "rough": 1.1,
+          "weight": 152.7,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": "合格"
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.544,
+          "round": 0.0103
+        }
+      }
+    ],
+    "test1": [
+      {
+        "id": "A1-001",
+        "raw": {
+          "crack": 0.17,
+          "round": 0.028,
+          "rough": 0.9,
+          "weight": 149.5,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.22,
+          "round": 0.0337
+        }
+      },
+      {
+        "id": "A1-002",
+        "raw": {
+          "crack": 1.03,
+          "round": 0.067,
+          "rough": 2.1,
+          "weight": 153.4,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.094,
+          "round": 0.07
+        }
+      },
+      {
+        "id": "A1-003",
+        "raw": {
+          "crack": 0.54,
+          "round": 0.029,
+          "rough": 2.4,
+          "weight": 153.7,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.545,
+          "round": 0.0236
+        }
+      },
+      {
+        "id": "A1-004",
+        "raw": {
+          "crack": 0.18,
+          "round": 0.027,
+          "rough": 1.8,
+          "weight": 152.9,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.255,
+          "round": 0.0302
+        }
+      },
+      {
+        "id": "A1-005",
+        "raw": {
+          "crack": 0.55,
+          "round": 0.041,
+          "rough": 1.5,
+          "weight": 151.6,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.458,
+          "round": 0.0394
+        }
+      },
+      {
+        "id": "A1-006",
+        "raw": {
+          "crack": 0.22,
+          "round": 0.068,
+          "rough": 2.6,
+          "weight": 151.8,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.25,
+          "round": 0.0693
+        }
+      },
+      {
+        "id": "A1-007",
+        "raw": {
+          "crack": 0.94,
+          "round": 0.047,
+          "rough": 1.6,
+          "weight": 153.3,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.909,
+          "round": 0.0374
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "A1-008",
+        "raw": {
+          "crack": 1.26,
+          "round": 0.072,
+          "rough": 1.5,
+          "weight": 152.4,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.219,
+          "round": 0.0707
+        }
+      },
+      {
+        "id": "A1-009",
+        "raw": {
+          "crack": 0.24,
+          "round": 0.049,
+          "rough": 1.4,
+          "weight": 152.1,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.257,
+          "round": 0.0499
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "A1-010",
+        "raw": {
+          "crack": 0.64,
+          "round": 0.018,
+          "rough": 1.1,
+          "weight": 154.4,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.6,
+          "round": 0.0203
+        }
+      },
+      {
+        "id": "A1-011",
+        "raw": {
+          "crack": 1.02,
+          "round": 0.011,
+          "rough": 1,
+          "weight": 154.4,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.931,
+          "round": 0.0134
+        }
+      },
+      {
+        "id": "A1-012",
+        "raw": {
+          "crack": 0.68,
+          "round": 0.021,
+          "rough": 2.1,
+          "weight": 151.8,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.811,
+          "round": 0.0195
+        }
+      },
+      {
+        "id": "A1-013",
+        "raw": {
+          "crack": 0.36,
+          "round": 0.061,
+          "rough": 2.6,
+          "weight": 152.4,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.463,
+          "round": 0.0589
+        }
+      },
+      {
+        "id": "A1-014",
+        "raw": {
+          "crack": 0.68,
+          "round": 0.043,
+          "rough": 1.9,
+          "weight": 155,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.717,
+          "round": 0.0368
+        }
+      },
+      {
+        "id": "A1-015",
+        "raw": {
+          "crack": 0.96,
+          "round": 0.015,
+          "rough": 2.1,
+          "weight": 152.2,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.904,
+          "round": 0.0167
+        }
+      },
+      {
+        "id": "A1-016",
+        "raw": {
+          "crack": 0.74,
+          "round": 0.031,
+          "rough": 1.2,
+          "weight": 149.9,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.809,
+          "round": 0.0283
+        }
+      },
+      {
+        "id": "A1-017",
+        "raw": {
+          "crack": 0.59,
+          "round": 0.02,
+          "rough": 2.2,
+          "weight": 151.5,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.485,
+          "round": 0.0213
+        }
+      },
+      {
+        "id": "A1-018",
+        "raw": {
+          "crack": 0.72,
+          "round": 0.028,
+          "rough": 1.3,
+          "weight": 151.7,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.572,
+          "round": 0.0281
+        }
+      },
+      {
+        "id": "A1-019",
+        "raw": {
+          "crack": 0.43,
+          "round": 0.077,
+          "rough": 2.3,
+          "weight": 151.3,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.534,
+          "round": 0.0757
+        }
+      },
+      {
+        "id": "A1-020",
+        "raw": {
+          "crack": 0.4,
+          "round": 0.031,
+          "rough": 1.4,
+          "weight": 150.7,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.374,
+          "round": 0.0362
+        }
+      },
+      {
+        "id": "A1-021",
+        "raw": {
+          "crack": 0.72,
+          "round": 0.022,
+          "rough": 2.7,
+          "weight": 154.4,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.663,
+          "round": 0.0248
+        }
+      },
+      {
+        "id": "A1-022",
+        "raw": {
+          "crack": 0.59,
+          "round": 0.065,
+          "rough": 2.3,
+          "weight": 150.9,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.59,
+          "round": 0.0666
+        }
+      },
+      {
+        "id": "A1-023",
+        "raw": {
+          "crack": 0.58,
+          "round": 0.014,
+          "rough": 2.5,
+          "weight": 153.7,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.594,
+          "round": 0.0144
+        }
+      },
+      {
+        "id": "A1-024",
+        "raw": {
+          "crack": 0.29,
+          "round": 0.035,
+          "rough": 2.3,
+          "weight": 153.8,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.221,
+          "round": 0.0382
+        }
+      },
+      {
+        "id": "A1-025",
+        "raw": {
+          "crack": 0.56,
+          "round": 0.037,
+          "rough": 1.3,
+          "weight": 152,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.581,
+          "round": 0.0403
+        }
+      },
+      {
+        "id": "A1-026",
+        "raw": {
+          "crack": 0.64,
+          "round": 0.018,
+          "rough": 2.1,
+          "weight": 149,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.586,
+          "round": 0.0199
+        }
+      },
+      {
+        "id": "A1-027",
+        "raw": {
+          "crack": 1.36,
+          "round": 0.031,
+          "rough": 2,
+          "weight": 152.1,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.363,
+          "round": 0.0351
+        }
+      },
+      {
+        "id": "A1-028",
+        "raw": {
+          "crack": 0.18,
+          "round": 0.038,
+          "rough": 0.8,
+          "weight": 153.4,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.204,
+          "round": 0.0408
+        }
+      },
+      {
+        "id": "A1-029",
+        "raw": {
+          "crack": 0.82,
+          "round": 0.058,
+          "rough": 2.5,
+          "weight": 152.3,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.891,
+          "round": 0.0736
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "A1-030",
+        "raw": {
+          "crack": 0.72,
+          "round": 0.061,
+          "rough": 1.8,
+          "weight": 155,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.758,
+          "round": 0.0656
+        }
+      },
+      {
+        "id": "A1-031",
+        "raw": {
+          "crack": 0.22,
+          "round": 0.046,
+          "rough": 2.2,
+          "weight": 151.9,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.274,
+          "round": 0.0449
+        }
+      },
+      {
+        "id": "A1-032",
+        "raw": {
+          "crack": 0.29,
+          "round": 0.082,
+          "rough": 2.2,
+          "weight": 152.9,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.336,
+          "round": 0.0836
+        }
+      },
+      {
+        "id": "A1-033",
+        "raw": {
+          "crack": 0.4,
+          "round": 0.043,
+          "rough": 1.4,
+          "weight": 149.2,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.485,
+          "round": 0.042
+        }
+      },
+      {
+        "id": "A1-034",
+        "raw": {
+          "crack": 0.56,
+          "round": 0.045,
+          "rough": 3,
+          "weight": 151.2,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.504,
+          "round": 0.0421
+        }
+      },
+      {
+        "id": "A1-035",
+        "raw": {
+          "crack": 0.54,
+          "round": 0.02,
+          "rough": 1.3,
+          "weight": 152.4,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.459,
+          "round": 0.0224
+        }
+      },
+      {
+        "id": "A1-036",
+        "raw": {
+          "crack": 0.5,
+          "round": 0.015,
+          "rough": 1,
+          "weight": 152.8,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.579,
+          "round": 0.0135
+        }
+      },
+      {
+        "id": "A1-037",
+        "raw": {
+          "crack": 0.38,
+          "round": 0.043,
+          "rough": 3,
+          "weight": 152.4,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.394,
+          "round": 0.0481
+        }
+      },
+      {
+        "id": "A1-038",
+        "raw": {
+          "crack": 0.67,
+          "round": 0.043,
+          "rough": 1.3,
+          "weight": 149.6,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.63,
+          "round": 0.0436
+        }
+      },
+      {
+        "id": "A1-039",
+        "raw": {
+          "crack": 0.61,
+          "round": 0.048,
+          "rough": 1.8,
+          "weight": 153.9,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.648,
+          "round": 0.0519
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "A1-040",
+        "raw": {
+          "crack": 0.98,
+          "round": 0.064,
+          "rough": 1.8,
+          "weight": 153.9,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.94,
+          "round": 0.0656
+        }
+      }
+    ],
+    "test2": [
+      {
+        "id": "A2-001",
+        "raw": {
+          "crack": 0.56,
+          "round": 0.039,
+          "rough": 1.7,
+          "weight": 154.8,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.609,
+          "round": 0.0377
+        }
+      },
+      {
+        "id": "A2-002",
+        "raw": {
+          "crack": 0.49,
+          "round": 0.025,
+          "rough": 2.9,
+          "weight": 154.3,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.448,
+          "round": 0.0294
+        }
+      },
+      {
+        "id": "A2-003",
+        "raw": {
+          "crack": 0.96,
+          "round": 0.066,
+          "rough": 1.3,
+          "weight": 152.5,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.991,
+          "round": 0.0688
+        }
+      },
+      {
+        "id": "A2-004",
+        "raw": {
+          "crack": 0.95,
+          "round": 0.084,
+          "rough": 2.6,
+          "weight": 154.1,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.916,
+          "round": 0.087
+        }
+      },
+      {
+        "id": "A2-005",
+        "raw": {
+          "crack": 0.77,
+          "round": 0.044,
+          "rough": 2.2,
+          "weight": 151.6,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.76,
+          "round": 0.0433
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "A2-006",
+        "raw": {
+          "crack": 0.59,
+          "round": 0.04,
+          "rough": 2.4,
+          "weight": 152.2,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.584,
+          "round": 0.0372
+        }
+      },
+      {
+        "id": "A2-007",
+        "raw": {
+          "crack": 0.38,
+          "round": 0.01,
+          "rough": 1.1,
+          "weight": 151.7,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.382,
+          "round": 0.013
+        }
+      },
+      {
+        "id": "A2-008",
+        "raw": {
+          "crack": 0.34,
+          "round": 0.028,
+          "rough": 1.1,
+          "weight": 152.2,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.283,
+          "round": 0.0279
+        }
+      },
+      {
+        "id": "A2-009",
+        "raw": {
+          "crack": 0.42,
+          "round": 0.04,
+          "rough": 2.8,
+          "weight": 154.4,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.492,
+          "round": 0.0411
+        }
+      },
+      {
+        "id": "A2-010",
+        "raw": {
+          "crack": 0.95,
+          "round": 0.017,
+          "rough": 0.9,
+          "weight": 150.8,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.931,
+          "round": 0.0174
+        }
+      },
+      {
+        "id": "A2-011",
+        "raw": {
+          "crack": 0.63,
+          "round": 0.026,
+          "rough": 1.6,
+          "weight": 150.7,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.616,
+          "round": 0.0247
+        }
+      },
+      {
+        "id": "A2-012",
+        "raw": {
+          "crack": 0.67,
+          "round": 0.029,
+          "rough": 1.8,
+          "weight": 152.3,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.756,
+          "round": 0.0354
+        }
+      },
+      {
+        "id": "A2-013",
+        "raw": {
+          "crack": 0.35,
+          "round": 0.089,
+          "rough": 2.1,
+          "weight": 152.3,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.347,
+          "round": 0.0854
+        }
+      },
+      {
+        "id": "A2-014",
+        "raw": {
+          "crack": 0.41,
+          "round": 0.025,
+          "rough": 2,
+          "weight": 148.5,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.401,
+          "round": 0.025
+        }
+      },
+      {
+        "id": "A2-015",
+        "raw": {
+          "crack": 0.63,
+          "round": 0.061,
+          "rough": 1.9,
+          "weight": 153.8,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.61,
+          "round": 0.0654
+        }
+      },
+      {
+        "id": "A2-016",
+        "raw": {
+          "crack": 0.32,
+          "round": 0.024,
+          "rough": 1.3,
+          "weight": 151.9,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.292,
+          "round": 0.0258
+        }
+      },
+      {
+        "id": "A2-017",
+        "raw": {
+          "crack": 0.79,
+          "round": 0.028,
+          "rough": 2.2,
+          "weight": 149.1,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.721,
+          "round": 0.0362
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "A2-018",
+        "raw": {
+          "crack": 0.67,
+          "round": 0.045,
+          "rough": 1.9,
+          "weight": 152.2,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.704,
+          "round": 0.0464
+        }
+      },
+      {
+        "id": "A2-019",
+        "raw": {
+          "crack": 0.34,
+          "round": 0.03,
+          "rough": 2.1,
+          "weight": 151.6,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.427,
+          "round": 0.0295
+        }
+      },
+      {
+        "id": "A2-020",
+        "raw": {
+          "crack": 0.68,
+          "round": 0.036,
+          "rough": 1.2,
+          "weight": 151.1,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.616,
+          "round": 0.0326
+        }
+      },
+      {
+        "id": "A2-021",
+        "raw": {
+          "crack": 0.64,
+          "round": 0.052,
+          "rough": 2.8,
+          "weight": 149.9,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.662,
+          "round": 0.0551
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "A2-022",
+        "raw": {
+          "crack": 0.65,
+          "round": 0.027,
+          "rough": 1.6,
+          "weight": 149.9,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.723,
+          "round": 0.0264
+        }
+      },
+      {
+        "id": "A2-023",
+        "raw": {
+          "crack": 0.52,
+          "round": 0.036,
+          "rough": 2.6,
+          "weight": 151.5,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.528,
+          "round": 0.0351
+        }
+      },
+      {
+        "id": "A2-024",
+        "raw": {
+          "crack": 0.57,
+          "round": 0.018,
+          "rough": 2.8,
+          "weight": 154.1,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.601,
+          "round": 0.0208
+        }
+      },
+      {
+        "id": "A2-025",
+        "raw": {
+          "crack": 0.67,
+          "round": 0.046,
+          "rough": 1.7,
+          "weight": 152.8,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.678,
+          "round": 0.0442
+        }
+      },
+      {
+        "id": "A2-026",
+        "raw": {
+          "crack": 0.74,
+          "round": 0.027,
+          "rough": 1.6,
+          "weight": 151.1,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.638,
+          "round": 0.0338
+        }
+      },
+      {
+        "id": "A2-027",
+        "raw": {
+          "crack": 0.44,
+          "round": 0.022,
+          "rough": 2,
+          "weight": 152.4,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.419,
+          "round": 0.0233
+        }
+      },
+      {
+        "id": "A2-028",
+        "raw": {
+          "crack": 0.74,
+          "round": 0.043,
+          "rough": 0.9,
+          "weight": 148.4,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.734,
+          "round": 0.0413
+        }
+      },
+      {
+        "id": "A2-029",
+        "raw": {
+          "crack": 0.62,
+          "round": 0.016,
+          "rough": 1.7,
+          "weight": 149.3,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.607,
+          "round": 0.0153
+        }
+      },
+      {
+        "id": "A2-030",
+        "raw": {
+          "crack": 0.44,
+          "round": 0.038,
+          "rough": 3.2,
+          "weight": 149.2,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.398,
+          "round": 0.0349
+        }
+      },
+      {
+        "id": "A2-031",
+        "raw": {
+          "crack": 0.62,
+          "round": 0.04,
+          "rough": 0.9,
+          "weight": 155.1,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.604,
+          "round": 0.0423
+        }
+      },
+      {
+        "id": "A2-032",
+        "raw": {
+          "crack": 1.19,
+          "round": 0.016,
+          "rough": 2.6,
+          "weight": 151.2,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.238,
+          "round": 0.0153
+        }
+      },
+      {
+        "id": "A2-033",
+        "raw": {
+          "crack": 0.6,
+          "round": 0.019,
+          "rough": 1.8,
+          "weight": 152.4,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.553,
+          "round": 0.0242
+        }
+      },
+      {
+        "id": "A2-034",
+        "raw": {
+          "crack": 0.57,
+          "round": 0.034,
+          "rough": 1.9,
+          "weight": 149.6,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.527,
+          "round": 0.028
+        }
+      },
+      {
+        "id": "A2-035",
+        "raw": {
+          "crack": 0.98,
+          "round": 0.033,
+          "rough": 2.5,
+          "weight": 152.5,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.976,
+          "round": 0.0275
+        }
+      },
+      {
+        "id": "A2-036",
+        "raw": {
+          "crack": 0.35,
+          "round": 0.037,
+          "rough": 2.3,
+          "weight": 151.8,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.393,
+          "round": 0.0361
+        }
+      },
+      {
+        "id": "A2-037",
+        "raw": {
+          "crack": 0.99,
+          "round": 0.017,
+          "rough": 2.8,
+          "weight": 150.8,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.013,
+          "round": 0.0144
+        }
+      },
+      {
+        "id": "A2-038",
+        "raw": {
+          "crack": 0.67,
+          "round": 0.017,
+          "rough": 2.4,
+          "weight": 151.3,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.724,
+          "round": 0.0238
+        }
+      },
+      {
+        "id": "A2-039",
+        "raw": {
+          "crack": 0.25,
+          "round": 0.094,
+          "rough": 0.8,
+          "weight": 151.9,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.293,
+          "round": 0.0871
+        }
+      },
+      {
+        "id": "A2-040",
+        "raw": {
+          "crack": 0.86,
+          "round": 0.04,
+          "rough": 2.7,
+          "weight": 151.3,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.79,
+          "round": 0.031
+        }
+      }
+    ],
+    "test3": [
+      {
+        "id": "A3-001",
+        "raw": {
+          "crack": 0.46,
+          "round": 0.025,
+          "rough": 1.3,
+          "weight": 152.2,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.448,
+          "round": 0.0229
+        }
+      },
+      {
+        "id": "A3-002",
+        "raw": {
+          "crack": 0.64,
+          "round": 0.015,
+          "rough": 3.1,
+          "weight": 153.2,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.555,
+          "round": 0.015
+        }
+      },
+      {
+        "id": "A3-003",
+        "raw": {
+          "crack": 0.83,
+          "round": 0.006,
+          "rough": 0.9,
+          "weight": 153.4,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.764,
+          "round": 0.0117
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "A3-004",
+        "raw": {
+          "crack": 0.42,
+          "round": 0.015,
+          "rough": 2.7,
+          "weight": 152.5,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.399,
+          "round": 0.0205
+        }
+      },
+      {
+        "id": "A3-005",
+        "raw": {
+          "crack": 0.75,
+          "round": 0.066,
+          "rough": 2.2,
+          "weight": 150.5,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.743,
+          "round": 0.064
+        }
+      },
+      {
+        "id": "A3-006",
+        "raw": {
+          "crack": 0.53,
+          "round": 0.025,
+          "rough": 2.6,
+          "weight": 150.7,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.548,
+          "round": 0.0269
+        }
+      },
+      {
+        "id": "A3-007",
+        "raw": {
+          "crack": 0.39,
+          "round": 0.038,
+          "rough": 1,
+          "weight": 152.9,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.376,
+          "round": 0.0353
+        }
+      },
+      {
+        "id": "A3-008",
+        "raw": {
+          "crack": 1,
+          "round": 0.033,
+          "rough": 2,
+          "weight": 153.6,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.001,
+          "round": 0.0364
+        }
+      },
+      {
+        "id": "A3-009",
+        "raw": {
+          "crack": 0.52,
+          "round": 0.043,
+          "rough": 1.8,
+          "weight": 148.9,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.515,
+          "round": 0.0435
+        }
+      },
+      {
+        "id": "A3-010",
+        "raw": {
+          "crack": 0.54,
+          "round": 0.046,
+          "rough": 2.5,
+          "weight": 149.8,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.547,
+          "round": 0.0479
+        }
+      },
+      {
+        "id": "A3-011",
+        "raw": {
+          "crack": 0.5,
+          "round": 0.013,
+          "rough": 2.2,
+          "weight": 155.5,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.501,
+          "round": 0.0114
+        }
+      },
+      {
+        "id": "A3-012",
+        "raw": {
+          "crack": 0.6,
+          "round": 0.028,
+          "rough": 1.1,
+          "weight": 151.2,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.606,
+          "round": 0.026
+        }
+      },
+      {
+        "id": "A3-013",
+        "raw": {
+          "crack": 0.49,
+          "round": 0.05,
+          "rough": 1.8,
+          "weight": 151.5,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.514,
+          "round": 0.0535
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "A3-014",
+        "raw": {
+          "crack": 0.7,
+          "round": 0.047,
+          "rough": 1.7,
+          "weight": 151.9,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.7,
+          "round": 0.0428
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "A3-015",
+        "raw": {
+          "crack": 0.55,
+          "round": 0.029,
+          "rough": 2.4,
+          "weight": 150.8,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.46,
+          "round": 0.0285
+        }
+      },
+      {
+        "id": "A3-016",
+        "raw": {
+          "crack": 0.71,
+          "round": 0.032,
+          "rough": 1.9,
+          "weight": 151.6,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.731,
+          "round": 0.0267
+        }
+      },
+      {
+        "id": "A3-017",
+        "raw": {
+          "crack": 0.19,
+          "round": 0.047,
+          "rough": 3.2,
+          "weight": 149.7,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.242,
+          "round": 0.0464
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "A3-018",
+        "raw": {
+          "crack": 0.17,
+          "round": 0.023,
+          "rough": 2,
+          "weight": 152.1,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.234,
+          "round": 0.0231
+        }
+      },
+      {
+        "id": "A3-019",
+        "raw": {
+          "crack": 0.56,
+          "round": 0.03,
+          "rough": 1.1,
+          "weight": 154.4,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.573,
+          "round": 0.0291
+        }
+      },
+      {
+        "id": "A3-020",
+        "raw": {
+          "crack": 0.79,
+          "round": 0.038,
+          "rough": 2.1,
+          "weight": 151.6,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.755,
+          "round": 0.0368
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "A3-021",
+        "raw": {
+          "crack": 1.34,
+          "round": 0.09,
+          "rough": 2.8,
+          "weight": 151.7,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.254,
+          "round": 0.0858
+        }
+      },
+      {
+        "id": "A3-022",
+        "raw": {
+          "crack": 0.26,
+          "round": 0.043,
+          "rough": 1.6,
+          "weight": 153.3,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.271,
+          "round": 0.0489
+        }
+      },
+      {
+        "id": "A3-023",
+        "raw": {
+          "crack": 0.3,
+          "round": 0.033,
+          "rough": 2,
+          "weight": 152.5,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.304,
+          "round": 0.0293
+        }
+      },
+      {
+        "id": "A3-024",
+        "raw": {
+          "crack": 0.74,
+          "round": 0.039,
+          "rough": 1.3,
+          "weight": 150.9,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.661,
+          "round": 0.0365
+        }
+      },
+      {
+        "id": "A3-025",
+        "raw": {
+          "crack": 0.11,
+          "round": 0.029,
+          "rough": 1.1,
+          "weight": 152.1,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.248,
+          "round": 0.0292
+        }
+      },
+      {
+        "id": "A3-026",
+        "raw": {
+          "crack": 0.58,
+          "round": 0.032,
+          "rough": 1.6,
+          "weight": 151.6,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.515,
+          "round": 0.0334
+        }
+      },
+      {
+        "id": "A3-027",
+        "raw": {
+          "crack": 0.7,
+          "round": 0.029,
+          "rough": 1.2,
+          "weight": 149.5,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.734,
+          "round": 0.0222
+        }
+      },
+      {
+        "id": "A3-028",
+        "raw": {
+          "crack": 0.25,
+          "round": 0.039,
+          "rough": 1.8,
+          "weight": 151.4,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.248,
+          "round": 0.0399
+        }
+      },
+      {
+        "id": "A3-029",
+        "raw": {
+          "crack": 0.51,
+          "round": 0.021,
+          "rough": 2.5,
+          "weight": 150.6,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.457,
+          "round": 0.0234
+        }
+      },
+      {
+        "id": "A3-030",
+        "raw": {
+          "crack": 0.71,
+          "round": 0.054,
+          "rough": 1.3,
+          "weight": 152.2,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.753,
+          "round": 0.0479
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "A3-031",
+        "raw": {
+          "crack": 0.62,
+          "round": 0.052,
+          "rough": 2.3,
+          "weight": 156,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.641,
+          "round": 0.048
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "A3-032",
+        "raw": {
+          "crack": 0.21,
+          "round": 0.028,
+          "rough": 2.6,
+          "weight": 153,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.281,
+          "round": 0.0297
+        }
+      },
+      {
+        "id": "A3-033",
+        "raw": {
+          "crack": 0.28,
+          "round": 0.012,
+          "rough": 1.2,
+          "weight": 151.4,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.363,
+          "round": 0.0172
+        }
+      },
+      {
+        "id": "A3-034",
+        "raw": {
+          "crack": 0.32,
+          "round": 0.029,
+          "rough": 1.6,
+          "weight": 151.6,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.305,
+          "round": 0.0286
+        }
+      },
+      {
+        "id": "A3-035",
+        "raw": {
+          "crack": 0.77,
+          "round": 0.028,
+          "rough": 0.9,
+          "weight": 154,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.712,
+          "round": 0.027
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "A3-036",
+        "raw": {
+          "crack": 0.45,
+          "round": 0.046,
+          "rough": 1.8,
+          "weight": 152.5,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.473,
+          "round": 0.042
+        }
+      },
+      {
+        "id": "A3-037",
+        "raw": {
+          "crack": 0.71,
+          "round": 0.033,
+          "rough": 1.5,
+          "weight": 151.8,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.629,
+          "round": 0.034
+        }
+      },
+      {
+        "id": "A3-038",
+        "raw": {
+          "crack": 0.88,
+          "round": 0.039,
+          "rough": 1.7,
+          "weight": 150.6,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.905,
+          "round": 0.0437
+        }
+      },
+      {
+        "id": "A3-039",
+        "raw": {
+          "crack": 0.41,
+          "round": 0.042,
+          "rough": 2.8,
+          "weight": 149.3,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.435,
+          "round": 0.0429
+        }
+      },
+      {
+        "id": "A3-040",
+        "raw": {
+          "crack": 0.65,
+          "round": 0.087,
+          "rough": 2.1,
+          "weight": 151.6,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.612,
+          "round": 0.0858
+        }
+      }
+    ]
+  }
+}

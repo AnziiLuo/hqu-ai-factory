@@ -1,0 +1,349 @@
+{
+  "id": "Q06",
+  "version": 1,
+  "kind": "line",
+  "workshop": "quality",
+  "title": "越精细越好吗",
+  "intro": [
+    "接到一张大订单。新装了粗糙度仪和称重台，学习机也多了一个“精细度”旋钮：它决定学习机最多长出几层闸门。",
+    "质检科每批另外抽 80 件，用师傅的标准单独检验，叫“抽检批”。学习机不会用它来训练。"
+  ],
+  "order": [
+    "这批试产零件的标签是夜班目检记录的，不如师傅的标准卡可靠。",
+    "把精细度调到合适的位置。抽检批可以反复运行。",
+    "验收批 80 件，最多判错 10 件。"
+  ],
+  "scoring": {
+    "kind": "classification",
+    "positive": "缺陷",
+    "negative": "合格"
+  },
+  "palette": [
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "cost": 5
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "round"
+      },
+      "cost": 4
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "rough"
+      },
+      "cost": 2
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "weight"
+      },
+      "cost": 2
+    },
+    {
+      "type": "learner",
+      "max": 1
+    },
+    {
+      "type": "gate",
+      "max": 1
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "ship"
+      }
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "scrap"
+      }
+    }
+  ],
+  "limits": {
+    "requires": [
+      "learner"
+    ]
+  },
+  "data": {
+    "train": "quality-big#night",
+    "val": "quality-big#val",
+    "test": [
+      "quality-big#test1",
+      "quality-big#test2",
+      "quality-big#test3"
+    ],
+    "testAttempts": null,
+    "unreliableLabels": true,
+    "names": {
+      "train": "试产批（夜班记录）"
+    }
+  },
+  "charts": [
+    "depthCurve"
+  ],
+  "start": {
+    "preset": "night-d8",
+    "runOn": "val"
+  },
+  "pass": [
+    {
+      "type": "maxErrors",
+      "value": 10
+    }
+  ],
+  "bet": {
+    "metric": "errors",
+    "ranges": [
+      [
+        0,
+        5
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        11,
+        null
+      ]
+    ]
+  },
+  "lines": {
+    "night-d2": {
+      "id": "n8",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n7",
+          "type": "sensor",
+          "params": {
+            "reading": "round"
+          },
+          "out": {
+            "next": {
+              "id": "n6",
+              "type": "sensor",
+              "params": {
+                "reading": "rough"
+              },
+              "out": {
+                "next": {
+                  "id": "n5",
+                  "type": "sensor",
+                  "params": {
+                    "reading": "weight"
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n4",
+                      "type": "learner",
+                      "params": {
+                        "algo": "tree",
+                        "maxDepth": 2,
+                        "model": null
+                      },
+                      "out": {
+                        "next": {
+                          "id": "n3",
+                          "type": "gate",
+                          "params": {
+                            "reading": "pred",
+                            "op": "=",
+                            "threshold": 1
+                          },
+                          "out": {
+                            "yes": {
+                              "id": "n1",
+                              "type": "bin",
+                              "params": {
+                                "sink": "scrap"
+                              },
+                              "out": {}
+                            },
+                            "no": {
+                              "id": "n2",
+                              "type": "bin",
+                              "params": {
+                                "sink": "ship"
+                              },
+                              "out": {}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "night-d8": {
+      "id": "n8",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n7",
+          "type": "sensor",
+          "params": {
+            "reading": "round"
+          },
+          "out": {
+            "next": {
+              "id": "n6",
+              "type": "sensor",
+              "params": {
+                "reading": "rough"
+              },
+              "out": {
+                "next": {
+                  "id": "n5",
+                  "type": "sensor",
+                  "params": {
+                    "reading": "weight"
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n4",
+                      "type": "learner",
+                      "params": {
+                        "algo": "tree",
+                        "maxDepth": 8,
+                        "model": null
+                      },
+                      "out": {
+                        "next": {
+                          "id": "n3",
+                          "type": "gate",
+                          "params": {
+                            "reading": "pred",
+                            "op": "=",
+                            "threshold": 1
+                          },
+                          "out": {
+                            "yes": {
+                              "id": "n1",
+                              "type": "bin",
+                              "params": {
+                                "sink": "scrap"
+                              },
+                              "out": {}
+                            },
+                            "no": {
+                              "id": "n2",
+                              "type": "bin",
+                              "params": {
+                                "sink": "ship"
+                              },
+                              "out": {}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "hints": [
+    "把精细度调到最高，对比试产批和抽检批各错了几件。",
+    "试产批全对，不等于学得好。抽检批是学习机没见过的零件。",
+    "从低到高试一遍精细度，选抽检批错得最少的那一档。"
+  ],
+  "debrief": [
+    "精细度调高后，学习机把试产批里记错的标签也当成了规律，为它们单独长出闸门。这叫“过拟合”。",
+    "精细度是训练之前由人设定的，这类设置叫“超参数”。",
+    "抽检批不参加训练，专门用来挑选超参数。它的作用相当于“验证集”。"
+  ],
+  "terms": [
+    "overfitting",
+    "hyperparameter",
+    "validation"
+  ],
+  "tags": [
+    "overfitting"
+  ],
+  "contract": [
+    {
+      "name": "精细度最高时试产批接近全对",
+      "line": "night-d8",
+      "fit": true,
+      "on": "train",
+      "expectMetric": {
+        "accuracy": {
+          "min": 0.95
+        }
+      }
+    },
+    {
+      "name": "精细度最高时抽检批明显变差",
+      "compare": {
+        "a": "night-d8",
+        "b": "night-d2",
+        "fit": true,
+        "on": "val",
+        "metric": "errors",
+        "aMinusB": {
+          "min": 4
+        }
+      }
+    },
+    {
+      "name": "精细度为 2 时验收达标",
+      "line": "night-d2",
+      "fit": true,
+      "on": "test",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "精细度最高时在第一个验收批上不达标",
+      "line": "night-d8",
+      "fit": true,
+      "on": "test1",
+      "expect": {
+        "pass": false
+      }
+    }
+  ],
+  "rating": {
+    "quality": {
+      "metric": "errors",
+      "good": 8,
+      "excellent": 5
+    },
+    "cost": {
+      "metric": "elementCost",
+      "good": 11,
+      "excellent": 9
+    },
+    "simplicity": {
+      "metric": "elementCount",
+      "good": 11,
+      "excellent": 7
+    }
+  }
+}

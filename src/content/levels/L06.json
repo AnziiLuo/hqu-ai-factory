@@ -1,0 +1,500 @@
+{
+  "id": "L06",
+  "version": 2,
+  "kind": "grid",
+  "workshop": "logistics",
+  "title": "油污区",
+  "intro": [
+    "三号通道漏了油。AGV 开进有油污的格子要慢慢走，花的时间是平地的 3 倍。",
+    "现在比的不是步数，是时间。进来时先让“铺开找”跑了一遍。"
+  ],
+  "order": [
+    "这一趟要最省时；",
+    "探查的格子不超过 30 个。"
+  ],
+  "hints": [
+    "“铺开找”数的是步数。直着穿过油污步数最少，花的时间却不是最少。",
+    "“两头都算”算的是时间。它有三种估计剩余时间的办法，逐个跑一遍，看“耗时”和“探查格数”。",
+    "选“按平地估”：它不会把剩下的时间估多，所以找到的路最省时；又比“不估计”探查得少。"
+  ],
+  "debrief": [
+    "每一步的代价不一样时，“步数最少”和“代价最小”不再是一回事。“铺开找”只保证前者。",
+    "估计值从不超过真实的剩余代价，叫“可采纳”。估计可采纳时，“两头都算”找到的路一定代价最小。",
+    "估计过头，探查得更少，但不再保证最优。要不要这样换，看这一单更在乎路上的时间，还是更在乎计算量。",
+    "最后一张订单里地面本来是干净的。你倒了几格油，“铺开找”照走原路：它的规矩里只有步数，没有时间。"
+  ],
+  "terms": [
+    "weighted-cost",
+    "admissible"
+  ],
+  "tags": [
+    "search",
+    "astar",
+    "transfer"
+  ],
+  "labs": [
+    "搜索算法与AGV路径规划"
+  ],
+  "map": {
+    "rows": [
+      "...........",
+      ".##.~~~.##.",
+      "....~~~....",
+      "S...~~~...G",
+      "....~~~....",
+      ".##.....##.",
+      "..........."
+    ],
+    "oilCost": 3
+  },
+  "mode": "plan",
+  "chips": [
+    {
+      "type": "bfs"
+    },
+    {
+      "type": "astar",
+      "heuristics": [
+        "zero",
+        "manhattan",
+        "manhattanOil"
+      ]
+    }
+  ],
+  "pass": [
+    {
+      "type": "maxExtraCost",
+      "value": 0
+    },
+    {
+      "type": "maxExpanded",
+      "value": 30
+    }
+  ],
+  "start": {
+    "plan": "bfs"
+  },
+  "handover": {
+    "after": 6,
+    "picks": 3
+  },
+  "followUps": [
+    {
+      "id": "rush",
+      "intro": [
+        "调度员说：把剩下的时间估得狠一点，芯片就更敢往前冲，算得更快。"
+      ],
+      "order": [
+        "急单。探查的格子不超过 15 个；",
+        "耗时可以比最省时的多 2。"
+      ],
+      "hints": [
+        "三种估计办法里，哪一种探查得最少？",
+        "“按油污估”把每一格都当成油污，估出来的时间比实际多。",
+        "选“按油污估”。它算得快，但走的不是最省时的路——这一单允许。"
+      ],
+      "pass": [
+        {
+          "type": "maxExpanded",
+          "value": 15
+        },
+        {
+          "type": "maxExtraCost",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "spill",
+      "intro": [
+        "三号通道的油污擦干净了。地面干净的时候，“铺开找”走的路步数最少，也最省时。",
+        "现在换你给它出题：点地面上的空格倒一格油污，再点一下擦掉。进来时先让它在干净的地面上跑了一遍。"
+      ],
+      "order": [
+        "倒不超过 6 格油污，",
+        "让“铺开找”花的时间比最省时的走法至少多 4。"
+      ],
+      "hints": [
+        "“铺开找”只数步数，看不见油污。油污倒在哪儿，它走的都是同一条路。",
+        "油污要倒在它走的路上。只倒一格不够：穿过去多花 2，绕过去也是多走 2 步，一样。",
+        "在它走的那条直路上连着倒 3 格，上下两排留着别倒：第 4 行的第 5、6、7 列。"
+      ],
+      "map": {
+        "rows": [
+          "...........",
+          ".##.....##.",
+          "...........",
+          "S.........G",
+          "...........",
+          ".##.....##.",
+          "..........."
+        ],
+        "oilCost": 3
+      },
+      "chips": [
+        {
+          "type": "bfs"
+        }
+      ],
+      "maxOils": 6,
+      "handover": null,
+      "pass": [
+        {
+          "type": "minExtraCost",
+          "value": 4
+        }
+      ],
+      "start": {
+        "plan": "bfs"
+      }
+    }
+  ],
+  "plans": {
+    "bfs": {
+      "chip": {
+        "type": "bfs"
+      }
+    },
+    "spill-one": {
+      "chip": {
+        "type": "bfs"
+      },
+      "oils": [
+        38
+      ]
+    },
+    "spill-two": {
+      "chip": {
+        "type": "bfs"
+      },
+      "oils": [
+        37,
+        38
+      ]
+    },
+    "spill-three": {
+      "chip": {
+        "type": "bfs"
+      },
+      "oils": [
+        37,
+        38,
+        39
+      ]
+    },
+    "spill-four": {
+      "chip": {
+        "type": "bfs"
+      },
+      "oils": [
+        36,
+        37,
+        38,
+        39
+      ]
+    },
+    "spill-aside": {
+      "chip": {
+        "type": "bfs"
+      },
+      "oils": [
+        26,
+        27,
+        28
+      ]
+    },
+    "spill-too-many": {
+      "chip": {
+        "type": "bfs"
+      },
+      "oils": [
+        36,
+        37,
+        38,
+        39,
+        34,
+        35,
+        40
+      ]
+    },
+    "spill-on-start": {
+      "chip": {
+        "type": "bfs"
+      },
+      "oils": [
+        33,
+        37,
+        38
+      ]
+    },
+    "astar-zero": {
+      "chip": {
+        "type": "astar",
+        "heuristic": "zero"
+      }
+    },
+    "astar-flat": {
+      "chip": {
+        "type": "astar",
+        "heuristic": "manhattan"
+      }
+    },
+    "astar-oil": {
+      "chip": {
+        "type": "astar",
+        "heuristic": "manhattanOil"
+      }
+    }
+  },
+  "contract": [
+    {
+      "name": "“铺开找”步数最少，但不是最省时",
+      "plan": "bfs",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxExtraCost"
+        ]
+      },
+      "expectMetric": {
+        "extraSteps": {
+          "max": 0
+        },
+        "extraCost": {
+          "min": 2
+        }
+      }
+    },
+    {
+      "name": "不估计：最省时，但探查得太多",
+      "plan": "astar-zero",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxExpanded"
+        ]
+      },
+      "expectMetric": {
+        "extraCost": {
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "按平地估：最省时，探查得也少",
+      "plan": "astar-flat",
+      "expect": {
+        "pass": true
+      },
+      "expectMetric": {
+        "extraCost": {
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "按油污估：估过头了，不是最省时",
+      "plan": "astar-oil",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxExtraCost"
+        ]
+      }
+    },
+    {
+      "name": "按平地估比不估计至少少探查 20 格",
+      "compare": {
+        "a": "astar-zero",
+        "b": "astar-flat",
+        "metric": "expanded",
+        "aMinusB": {
+          "min": 20
+        }
+      }
+    },
+    {
+      "name": "急单：按油污估探查得最少，耗时只多 2",
+      "task": "rush",
+      "plan": "astar-oil",
+      "expect": {
+        "pass": true
+      },
+      "expectMetric": {
+        "extraCost": {
+          "min": 1,
+          "max": 2
+        }
+      }
+    },
+    {
+      "name": "急单：按平地估探查得太多",
+      "task": "rush",
+      "plan": "astar-flat",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxExpanded"
+        ]
+      }
+    },
+    {
+      "name": "急单：“铺开找”探查得太多",
+      "task": "rush",
+      "plan": "bfs",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxExpanded"
+        ]
+      }
+    },
+    {
+      "name": "前两张订单上不能倒油污",
+      "plan": "spill-three",
+      "expect": {
+        "halted": true,
+        "issues": [
+          "tooManyOils"
+        ]
+      }
+    },
+    {
+      "name": "出题：不倒油污，“铺开找”的路就是最省时的",
+      "task": "spill",
+      "plan": "bfs",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "minExtraCost"
+        ]
+      },
+      "expectMetric": {
+        "extraCost": {
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "出题：路上只倒一格不够，绕过去和穿过去一样",
+      "task": "spill",
+      "plan": "spill-one",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "minExtraCost"
+        ]
+      },
+      "expectMetric": {
+        "extraCost": {
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "出题：路上倒两格，只慢 2",
+      "task": "spill",
+      "plan": "spill-two",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "minExtraCost"
+        ]
+      },
+      "expectMetric": {
+        "extraCost": {
+          "min": 2,
+          "max": 2
+        }
+      }
+    },
+    {
+      "name": "出题：路上连着倒三格，它照走原路，慢 4；步数仍然最少",
+      "task": "spill",
+      "plan": "spill-three",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "simplicity": "excellent"
+        }
+      },
+      "expectMetric": {
+        "extraCost": {
+          "min": 4,
+          "max": 4
+        },
+        "extraSteps": {
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "出题：倒四格慢 6，评级降一档",
+      "task": "spill",
+      "plan": "spill-four",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "simplicity": "good"
+        }
+      },
+      "expectMetric": {
+        "extraCost": {
+          "min": 6,
+          "max": 6
+        }
+      }
+    },
+    {
+      "name": "出题：倒在它不走的地方没有用",
+      "task": "spill",
+      "plan": "spill-aside",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "minExtraCost"
+        ]
+      },
+      "expectMetric": {
+        "extraCost": {
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "出题：油污超过 6 格不能运行",
+      "task": "spill",
+      "plan": "spill-too-many",
+      "expect": {
+        "halted": true,
+        "issues": [
+          "tooManyOils"
+        ]
+      }
+    },
+    {
+      "name": "出题：起点上不能倒",
+      "task": "spill",
+      "plan": "spill-on-start",
+      "expect": {
+        "halted": true,
+        "issues": [
+          "badOil"
+        ]
+      }
+    }
+  ],
+  "rating": {
+    "simplicity": {
+      "metric": "oils",
+      "good": 4,
+      "excellent": 3
+    }
+  },
+  "ratingNames": {
+    "simplicity": "油污格数"
+  }
+}

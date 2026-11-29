@@ -1,0 +1,596 @@
+{
+  "id": "E05",
+  "version": 1,
+  "kind": "energy",
+  "workshop": "energy",
+  "title": "该装哪些表",
+  "intro": [
+    "这条线的设备不光负载在变，转速也在变。只看负载，预估器报不准了。",
+    "仓库里有四块表可以装，各有各的价钱。装上之后预估器会自动校准，每块表对应一个系数。"
+  ],
+  "order": [
+    "在预算 9 以内选装仪表。",
+    "下周 12 个班次，平均偏差不超过 12 千瓦。"
+  ],
+  "hints": [
+    "一块一块地装上、拆下，看“平均偏差”变了多少。变化很小的那块表，就是没有帮上忙。",
+    "看“影响”那一栏：这块表的读数从最低变到最高，预估功率会变多少千瓦。不要直接比系数的大小——转速的系数很小，是因为转速的数字本身很大。",
+    "装负载表和转速表，其余两块不装，再送检。"
+  ],
+  "debrief": [
+    "预估功率 = 截距 + 系数₁ × 负载 + 系数₂ × 转速。用好几个读数一起预估，叫“多元回归”。",
+    "环境温度和班组编号与功率没有关系。装上它们，预估器照样会给一个系数，但偏差几乎不变——这样的读数叫“无关特征”，白花钱，还可能把预估带偏。",
+    "系数的大小不能直接比。负载在 20 到 100 之间变，转速在 900 到 2100 之间变，单位和范围都不一样，这叫“特征尺度”不同。要比谁影响大，得看读数变动一整个范围时功率变多少。",
+    "班组编号是 1、2、3、4，看着是数，其实只是个代号。把代号当成大小来用，本身就不合适。"
+  ],
+  "terms": [
+    "multiple-regression",
+    "irrelevant-feature",
+    "feature-scale"
+  ],
+  "tags": [
+    "regression",
+    "feature-selection"
+  ],
+  "labs": [
+    "线性回归与梯度下降"
+  ],
+  "mode": "meters",
+  "data": {
+    "train": [
+      {
+        "id": "a01",
+        "name": "周一早班",
+        "x": {
+          "load": 80,
+          "speed": 1440,
+          "temp": 19.9,
+          "crew": 1
+        },
+        "power": 337
+      },
+      {
+        "id": "a02",
+        "name": "周一中班",
+        "x": {
+          "load": 86,
+          "speed": 1530,
+          "temp": 26.1,
+          "crew": 2
+        },
+        "power": 355
+      },
+      {
+        "id": "a03",
+        "name": "周一夜班",
+        "x": {
+          "load": 56,
+          "speed": 1450,
+          "temp": 20.3,
+          "crew": 1
+        },
+        "power": 285
+      },
+      {
+        "id": "a04",
+        "name": "周二早班",
+        "x": {
+          "load": 72,
+          "speed": 1370,
+          "temp": 20.2,
+          "crew": 1
+        },
+        "power": 304
+      },
+      {
+        "id": "a05",
+        "name": "周二中班",
+        "x": {
+          "load": 36,
+          "speed": 1980,
+          "temp": 24,
+          "crew": 4
+        },
+        "power": 279
+      },
+      {
+        "id": "a06",
+        "name": "周二夜班",
+        "x": {
+          "load": 28,
+          "speed": 1940,
+          "temp": 18.4,
+          "crew": 1
+        },
+        "power": 252
+      },
+      {
+        "id": "a07",
+        "name": "周三早班",
+        "x": {
+          "load": 24,
+          "speed": 1560,
+          "temp": 31.8,
+          "crew": 3
+        },
+        "power": 205
+      },
+      {
+        "id": "a08",
+        "name": "周三中班",
+        "x": {
+          "load": 37,
+          "speed": 1720,
+          "temp": 25.6,
+          "crew": 3
+        },
+        "power": 241
+      },
+      {
+        "id": "a09",
+        "name": "周三夜班",
+        "x": {
+          "load": 70,
+          "speed": 2020,
+          "temp": 21.4,
+          "crew": 2
+        },
+        "power": 346
+      },
+      {
+        "id": "a10",
+        "name": "周四早班",
+        "x": {
+          "load": 67,
+          "speed": 920,
+          "temp": 26.3,
+          "crew": 2
+        },
+        "power": 290
+      },
+      {
+        "id": "a11",
+        "name": "周四中班",
+        "x": {
+          "load": 54,
+          "speed": 980,
+          "temp": 22.6,
+          "crew": 4
+        },
+        "power": 244
+      },
+      {
+        "id": "a12",
+        "name": "周四夜班",
+        "x": {
+          "load": 30,
+          "speed": 1200,
+          "temp": 25.1,
+          "crew": 4
+        },
+        "power": 185
+      },
+      {
+        "id": "a13",
+        "name": "周五早班",
+        "x": {
+          "load": 51,
+          "speed": 1710,
+          "temp": 22.9,
+          "crew": 4
+        },
+        "power": 289
+      },
+      {
+        "id": "a14",
+        "name": "周五中班",
+        "x": {
+          "load": 48,
+          "speed": 940,
+          "temp": 31.8,
+          "crew": 2
+        },
+        "power": 226
+      },
+      {
+        "id": "a15",
+        "name": "周五夜班",
+        "x": {
+          "load": 98,
+          "speed": 1580,
+          "temp": 30.6,
+          "crew": 3
+        },
+        "power": 388
+      },
+      {
+        "id": "a16",
+        "name": "周六早班",
+        "x": {
+          "load": 92,
+          "speed": 1140,
+          "temp": 24.1,
+          "crew": 1
+        },
+        "power": 356
+      },
+      {
+        "id": "a17",
+        "name": "周六中班",
+        "x": {
+          "load": 62,
+          "speed": 1240,
+          "temp": 20.1,
+          "crew": 3
+        },
+        "power": 283
+      },
+      {
+        "id": "a18",
+        "name": "周六夜班",
+        "x": {
+          "load": 41,
+          "speed": 1770,
+          "temp": 30.7,
+          "crew": 1
+        },
+        "power": 275
+      },
+      {
+        "id": "a19",
+        "name": "周日早班",
+        "x": {
+          "load": 93,
+          "speed": 940,
+          "temp": 21.8,
+          "crew": 1
+        },
+        "power": 351
+      },
+      {
+        "id": "a20",
+        "name": "周日中班",
+        "x": {
+          "load": 80,
+          "speed": 1290,
+          "temp": 25.3,
+          "crew": 2
+        },
+        "power": 327
+      }
+    ],
+    "test": [
+      {
+        "id": "b01",
+        "name": "周一早班",
+        "x": {
+          "load": 45,
+          "speed": 1690,
+          "temp": 29.5,
+          "crew": 2
+        },
+        "power": 284
+      },
+      {
+        "id": "b02",
+        "name": "周一中班",
+        "x": {
+          "load": 69,
+          "speed": 2070,
+          "temp": 26,
+          "crew": 1
+        },
+        "power": 358
+      },
+      {
+        "id": "b03",
+        "name": "周一夜班",
+        "x": {
+          "load": 57,
+          "speed": 1550,
+          "temp": 27.6,
+          "crew": 4
+        },
+        "power": 290
+      },
+      {
+        "id": "b04",
+        "name": "周二早班",
+        "x": {
+          "load": 87,
+          "speed": 2040,
+          "temp": 25,
+          "crew": 1
+        },
+        "power": 392
+      },
+      {
+        "id": "b05",
+        "name": "周二中班",
+        "x": {
+          "load": 66,
+          "speed": 1040,
+          "temp": 19.3,
+          "crew": 1
+        },
+        "power": 278
+      },
+      {
+        "id": "b06",
+        "name": "周二夜班",
+        "x": {
+          "load": 79,
+          "speed": 1960,
+          "temp": 20,
+          "crew": 2
+        },
+        "power": 380
+      },
+      {
+        "id": "b07",
+        "name": "周三早班",
+        "x": {
+          "load": 23,
+          "speed": 950,
+          "temp": 25.2,
+          "crew": 3
+        },
+        "power": 181
+      },
+      {
+        "id": "b08",
+        "name": "周三中班",
+        "x": {
+          "load": 38,
+          "speed": 1410,
+          "temp": 23.8,
+          "crew": 2
+        },
+        "power": 236
+      },
+      {
+        "id": "b09",
+        "name": "周三夜班",
+        "x": {
+          "load": 32,
+          "speed": 1610,
+          "temp": 24.6,
+          "crew": 4
+        },
+        "power": 247
+      },
+      {
+        "id": "b10",
+        "name": "周四早班",
+        "x": {
+          "load": 100,
+          "speed": 1060,
+          "temp": 32,
+          "crew": 2
+        },
+        "power": 360
+      },
+      {
+        "id": "b11",
+        "name": "周四中班",
+        "x": {
+          "load": 53,
+          "speed": 1670,
+          "temp": 30.8,
+          "crew": 3
+        },
+        "power": 280
+      },
+      {
+        "id": "b12",
+        "name": "周四夜班",
+        "x": {
+          "load": 80,
+          "speed": 1420,
+          "temp": 29.7,
+          "crew": 1
+        },
+        "power": 355
+      }
+    ]
+  },
+  "meters": [
+    {
+      "key": "load",
+      "cost": 4
+    },
+    {
+      "key": "speed",
+      "cost": 4
+    },
+    {
+      "key": "temp",
+      "cost": 2
+    },
+    {
+      "key": "crew",
+      "cost": 1
+    }
+  ],
+  "budget": 9,
+  "readings": {
+    "load": {
+      "name": "负载",
+      "meter": "负载表",
+      "unit": "%"
+    },
+    "speed": {
+      "name": "转速",
+      "meter": "转速表",
+      "unit": "转/分"
+    },
+    "temp": {
+      "name": "环境温度",
+      "meter": "温度计",
+      "unit": "℃"
+    },
+    "crew": {
+      "name": "班组编号",
+      "meter": "班组牌"
+    }
+  },
+  "batchNames": {
+    "train": "上周的班次",
+    "test": "下周的班次"
+  },
+  "plans": {
+    "none": {
+      "meters": []
+    },
+    "load-only": {
+      "meters": [
+        "load"
+      ]
+    },
+    "speed-only": {
+      "meters": [
+        "speed"
+      ]
+    },
+    "load-speed": {
+      "meters": [
+        "load",
+        "speed"
+      ]
+    },
+    "load-speed-crew": {
+      "meters": [
+        "load",
+        "speed",
+        "crew"
+      ]
+    },
+    "cheap-three": {
+      "meters": [
+        "load",
+        "temp",
+        "crew"
+      ]
+    },
+    "all": {
+      "meters": [
+        "load",
+        "speed",
+        "temp",
+        "crew"
+      ]
+    }
+  },
+  "start": {
+    "plan": "load-only"
+  },
+  "ratingNames": {
+    "cost": "仪表花费",
+    "simplicity": "仪表数"
+  },
+  "pass": [
+    {
+      "type": "maxMae",
+      "value": 12
+    }
+  ],
+  "rating": {
+    "cost": {
+      "metric": "meterCost",
+      "good": 9,
+      "excellent": 8
+    },
+    "simplicity": {
+      "metric": "meterCount",
+      "good": 3,
+      "excellent": 2
+    }
+  },
+  "contract": [
+    {
+      "name": "负载表加转速表：通过，两项都是优秀",
+      "plan": "load-speed",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "cost": "excellent",
+          "simplicity": "excellent"
+        }
+      }
+    },
+    {
+      "name": "只装负载表过不了",
+      "plan": "load-only",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxMae"
+        ]
+      }
+    },
+    {
+      "name": "只装转速表过不了",
+      "plan": "speed-only",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxMae"
+        ]
+      }
+    },
+    {
+      "name": "一块表都不装（只报平均数）过不了",
+      "plan": "none",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxMae"
+        ]
+      }
+    },
+    {
+      "name": "负载表配两块便宜的表也过不了",
+      "plan": "cheap-three",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxMae"
+        ]
+      }
+    },
+    {
+      "name": "再加一块班组牌也能过，但评级降一档",
+      "plan": "load-speed-crew",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "cost": "good",
+          "simplicity": "good"
+        }
+      }
+    },
+    {
+      "name": "加不加班组牌，平均偏差相差不到 1.5 千瓦",
+      "compare": {
+        "a": "load-speed-crew",
+        "b": "load-speed",
+        "metric": "mae",
+        "aMinusB": {
+          "min": -1.5,
+          "max": 1.5
+        }
+      }
+    },
+    {
+      "name": "四块全装超出预算，不能运行",
+      "plan": "all",
+      "expect": {
+        "halted": true,
+        "issues": [
+          "overBudget"
+        ]
+      }
+    }
+  ],
+  "seed": 1
+}

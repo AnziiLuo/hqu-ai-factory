@@ -1,0 +1,284 @@
+{
+  "id": "L04",
+  "version": 2,
+  "kind": "grid",
+  "workshop": "logistics",
+  "title": "朝着目标冲",
+  "intro": [
+    "第三块芯片叫“直奔目标”：它估计每个格子离装配线还有几格，总是先探查估计最近的那个。",
+    "估计的办法很简单：横着差几格，加上竖着差几格，不管中间有没有货架。"
+  ],
+  "order": [
+    "新车间很开阔。探查的格子不超过 15 个，",
+    "走的步数也必须是最少的。"
+  ],
+  "hints": [
+    "两种芯片各跑一遍，比一比探查格数。",
+    "地方开阔时，朝着终点走基本不会错。",
+    "选“直奔目标”，再送检。"
+  ],
+  "debrief": [
+    "“估计离终点还有多远”的办法叫“启发式”。只跟着启发式走的搜索，叫“贪婪搜索”。",
+    "启发式不知道货架在哪儿。它说“近”的方向，可能是一条远路。",
+    "你刚才做的是“构造反例”：想知道一个算法靠不靠得住，就去找能让它出错的情况。"
+  ],
+  "terms": [
+    "heuristic",
+    "greedy-search",
+    "counterexample"
+  ],
+  "tags": [
+    "search",
+    "greedy"
+  ],
+  "labs": [
+    "搜索算法与AGV路径规划"
+  ],
+  "map": {
+    "rows": [
+      "...........",
+      ".#.......#.",
+      "...........",
+      "S.........G",
+      "...........",
+      ".#.......#.",
+      "..........."
+    ]
+  },
+  "mode": "plan",
+  "chips": [
+    {
+      "type": "bfs"
+    },
+    {
+      "type": "greedy"
+    }
+  ],
+  "handover": {
+    "after": 3,
+    "picks": 3
+  },
+  "pass": [
+    {
+      "type": "maxExpanded",
+      "value": 15
+    },
+    {
+      "type": "maxExtraSteps",
+      "value": 0
+    }
+  ],
+  "followUps": [
+    {
+      "id": "trap",
+      "intro": [
+        "“直奔目标”又快又准？那是因为这张地图没有难为它。",
+        "现在换你给它出题：点地面上的空格可以摆障碍，再点一下拿走。"
+      ],
+      "order": [
+        "摆不超过 8 个障碍，",
+        "让“直奔目标”比最短的路多走至少 2 步。"
+      ],
+      "hints": [
+        "先在它前面摆一道障碍，跑一遍，看它往哪一边绕。",
+        "它绕过去之后，在它绕的那一边再挡一次。另一边留着别堵：那才是近路。",
+        "它只看“离终点还有几格”，分不出哪一边真的通。让它选中的那一边越绕越远。"
+      ],
+      "chips": [
+        {
+          "type": "greedy"
+        }
+      ],
+      "maxWalls": 8,
+      "handover": null,
+      "pass": [
+        {
+          "type": "minExtraSteps",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "plans": {
+    "bfs": {
+      "chip": {
+        "type": "bfs"
+      }
+    },
+    "greedy": {
+      "chip": {
+        "type": "greedy"
+      }
+    },
+    "one-wall": {
+      "chip": {
+        "type": "greedy"
+      },
+      "walls": [
+        39
+      ]
+    },
+    "three": {
+      "chip": {
+        "type": "greedy"
+      },
+      "walls": [
+        30,
+        39,
+        40
+      ]
+    },
+    "eight": {
+      "chip": {
+        "type": "greedy"
+      },
+      "walls": [
+        23,
+        32,
+        34,
+        41,
+        42,
+        46,
+        51,
+        61
+      ]
+    },
+    "too-many": {
+      "chip": {
+        "type": "greedy"
+      },
+      "walls": [
+        23,
+        32,
+        34,
+        41,
+        42,
+        46,
+        51,
+        61,
+        0
+      ]
+    },
+    "sealed": {
+      "chip": {
+        "type": "greedy"
+      },
+      "walls": [
+        22,
+        34,
+        44
+      ]
+    }
+  },
+  "rating": {
+    "simplicity": {
+      "metric": "walls",
+      "good": 5,
+      "excellent": 3
+    }
+  },
+  "ratingNames": {
+    "simplicity": "障碍数"
+  },
+  "contract": [
+    {
+      "name": "开阔地上“直奔目标”又快又准",
+      "plan": "greedy",
+      "expect": {
+        "pass": true
+      },
+      "expectMetric": {
+        "expanded": {
+          "max": 12
+        }
+      }
+    },
+    {
+      "name": "“铺开找”探查得太多",
+      "plan": "bfs",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxExpanded"
+        ]
+      }
+    },
+    {
+      "name": "不摆障碍难不住它",
+      "task": "trap",
+      "plan": "greedy",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "minExtraSteps"
+        ]
+      }
+    },
+    {
+      "name": "只摆一道障碍也难不住它",
+      "task": "trap",
+      "plan": "one-wall",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "minExtraSteps"
+        ]
+      }
+    },
+    {
+      "name": "三个障碍就够了：这一种摆法让它多走 4 步",
+      "task": "trap",
+      "plan": "three",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "simplicity": "excellent"
+        }
+      },
+      "expectMetric": {
+        "extraSteps": {
+          "min": 4,
+          "max": 4
+        }
+      }
+    },
+    {
+      "name": "八个障碍可以让它多走 12 步",
+      "task": "trap",
+      "plan": "eight",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "simplicity": "pass"
+        }
+      },
+      "expectMetric": {
+        "extraSteps": {
+          "min": 12
+        }
+      }
+    },
+    {
+      "name": "障碍超过 8 个不能运行",
+      "task": "trap",
+      "plan": "too-many",
+      "expect": {
+        "halted": true,
+        "issues": [
+          "tooManyWalls"
+        ]
+      }
+    },
+    {
+      "name": "把起点围死不算难住它",
+      "task": "trap",
+      "plan": "sealed",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "arrive"
+        ]
+      }
+    }
+  ]
+}

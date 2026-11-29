@@ -1,0 +1,681 @@
+{
+  "id": "E07",
+  "version": 2,
+  "kind": "energy",
+  "workshop": "energy",
+  "title": "新设备进厂",
+  "intro": [
+    "新设备进厂了，明天开始满负荷试产：负载在 80% 到 118% 之间。老设备的负载从来没有超过 70%。",
+    "手上的预估器是用老设备的班次校准的，在那些班次上 R² 很高。它能不能直接用在新设备上？设备铭牌上写着最大功率 620 千瓦。",
+    "开工前师傅要你先猜一猜：照样预估，新设备的 12 个班次会跳闸几个。猜错了不要紧，猜完才能送检。"
+  ],
+  "order": [
+    "明天就开工，来不及采新数据。先猜，再送检。",
+    "新设备的 12 个班次，一个也不能跳闸。"
+  ],
+  "hints": [
+    "先在控制台上回答师傅的问题，再点“送检”看开工：开关会不会一个接一个跳下来？图上老设备的点都在左边，新设备要去的是右边那一片，那里一个点也没有，线伸过去只是照着原来的方向接着画。",
+    "预估器只在校准过的范围里验证过。超出范围的班次，它报的数没有任何依据。",
+    "选“超出范围的班次按铭牌功率订”，再送检。"
+  ],
+  "debrief": [
+    "在校准过的范围之外用模型，叫“外推”。模型在范围里再准，也说明不了范围外的事：新设备在高负载下散热风机全开，功率涨得比原来快得多。",
+    "每个模型都有“适用范围”：校准它的数据覆盖到哪里，它就只能用到哪里。超出范围时，老老实实用保守的办法（按铭牌订），比相信一条伸出去的线可靠。",
+    "R² 高只说明在那一批数据上贴得好。老设备上的 R² 再高，也不是新设备上的成绩单。",
+    "想在新范围里也报得准，只能去采新范围的数据。把新老数据硬凑在一起拉一条直线也不行：两段的规律不一样，一条直线两头都顾不上。"
+  ],
+  "terms": [
+    "extrapolation",
+    "applicable-range"
+  ],
+  "tags": [
+    "regression",
+    "transfer",
+    "extrapolation"
+  ],
+  "labs": [
+    "线性回归与梯度下降"
+  ],
+  "mode": "transfer",
+  "data": {
+    "train": [
+      {
+        "id": "a01",
+        "name": "周一早班",
+        "x": {
+          "load": 67,
+          "speed": 1500,
+          "temp": 18,
+          "crew": 2
+        },
+        "power": 309
+      },
+      {
+        "id": "a02",
+        "name": "周一中班",
+        "x": {
+          "load": 46,
+          "speed": 1500,
+          "temp": 30.1,
+          "crew": 3
+        },
+        "power": 261
+      },
+      {
+        "id": "a03",
+        "name": "周一夜班",
+        "x": {
+          "load": 28,
+          "speed": 1500,
+          "temp": 20.9,
+          "crew": 3
+        },
+        "power": 205
+      },
+      {
+        "id": "a04",
+        "name": "周二早班",
+        "x": {
+          "load": 21,
+          "speed": 1500,
+          "temp": 21.4,
+          "crew": 4
+        },
+        "power": 193
+      },
+      {
+        "id": "a05",
+        "name": "周二中班",
+        "x": {
+          "load": 34,
+          "speed": 1500,
+          "temp": 28,
+          "crew": 1
+        },
+        "power": 230
+      },
+      {
+        "id": "a06",
+        "name": "周二夜班",
+        "x": {
+          "load": 65,
+          "speed": 1500,
+          "temp": 20,
+          "crew": 4
+        },
+        "power": 306
+      },
+      {
+        "id": "a07",
+        "name": "周三早班",
+        "x": {
+          "load": 54,
+          "speed": 1500,
+          "temp": 20.7,
+          "crew": 2
+        },
+        "power": 275
+      },
+      {
+        "id": "a08",
+        "name": "周三中班",
+        "x": {
+          "load": 60,
+          "speed": 1500,
+          "temp": 28.4,
+          "crew": 1
+        },
+        "power": 293
+      },
+      {
+        "id": "a09",
+        "name": "周三夜班",
+        "x": {
+          "load": 62,
+          "speed": 1500,
+          "temp": 30.5,
+          "crew": 2
+        },
+        "power": 272
+      },
+      {
+        "id": "a10",
+        "name": "周四早班",
+        "x": {
+          "load": 49,
+          "speed": 1500,
+          "temp": 31.1,
+          "crew": 1
+        },
+        "power": 266
+      },
+      {
+        "id": "a11",
+        "name": "周四中班",
+        "x": {
+          "load": 23,
+          "speed": 1500,
+          "temp": 31.7,
+          "crew": 2
+        },
+        "power": 206
+      },
+      {
+        "id": "a12",
+        "name": "周四夜班",
+        "x": {
+          "load": 57,
+          "speed": 1500,
+          "temp": 28.1,
+          "crew": 2
+        },
+        "power": 294
+      },
+      {
+        "id": "a13",
+        "name": "周五早班",
+        "x": {
+          "load": 36,
+          "speed": 1500,
+          "temp": 23.4,
+          "crew": 2
+        },
+        "power": 239
+      },
+      {
+        "id": "a14",
+        "name": "周五中班",
+        "x": {
+          "load": 40,
+          "speed": 1500,
+          "temp": 21.9,
+          "crew": 4
+        },
+        "power": 240
+      },
+      {
+        "id": "a15",
+        "name": "周五夜班",
+        "x": {
+          "load": 42,
+          "speed": 1500,
+          "temp": 31.3,
+          "crew": 2
+        },
+        "power": 254
+      },
+      {
+        "id": "a16",
+        "name": "周六早班",
+        "x": {
+          "load": 32,
+          "speed": 1500,
+          "temp": 28.8,
+          "crew": 4
+        },
+        "power": 233
+      }
+    ],
+    "test": [
+      {
+        "id": "b01",
+        "name": "周一早班",
+        "x": {
+          "load": 117,
+          "speed": 1500,
+          "temp": 30.4,
+          "crew": 2
+        },
+        "power": 569
+      },
+      {
+        "id": "b02",
+        "name": "周一中班",
+        "x": {
+          "load": 98,
+          "speed": 1500,
+          "temp": 18.5,
+          "crew": 3
+        },
+        "power": 448
+      },
+      {
+        "id": "b03",
+        "name": "周一夜班",
+        "x": {
+          "load": 85,
+          "speed": 1500,
+          "temp": 25.2,
+          "crew": 2
+        },
+        "power": 384
+      },
+      {
+        "id": "b04",
+        "name": "周二早班",
+        "x": {
+          "load": 91,
+          "speed": 1500,
+          "temp": 26.5,
+          "crew": 2
+        },
+        "power": 423
+      },
+      {
+        "id": "b05",
+        "name": "周二中班",
+        "x": {
+          "load": 106,
+          "speed": 1500,
+          "temp": 18.7,
+          "crew": 4
+        },
+        "power": 503
+      },
+      {
+        "id": "b06",
+        "name": "周二夜班",
+        "x": {
+          "load": 83,
+          "speed": 1500,
+          "temp": 18.4,
+          "crew": 4
+        },
+        "power": 384
+      },
+      {
+        "id": "b07",
+        "name": "周三早班",
+        "x": {
+          "load": 104,
+          "speed": 1500,
+          "temp": 26.8,
+          "crew": 2
+        },
+        "power": 493
+      },
+      {
+        "id": "b08",
+        "name": "周三中班",
+        "x": {
+          "load": 110,
+          "speed": 1500,
+          "temp": 31.3,
+          "crew": 2
+        },
+        "power": 514
+      },
+      {
+        "id": "b09",
+        "name": "周三夜班",
+        "x": {
+          "load": 100,
+          "speed": 1500,
+          "temp": 27.9,
+          "crew": 2
+        },
+        "power": 455
+      },
+      {
+        "id": "b10",
+        "name": "周四早班",
+        "x": {
+          "load": 115,
+          "speed": 1500,
+          "temp": 30,
+          "crew": 3
+        },
+        "power": 550
+      },
+      {
+        "id": "b11",
+        "name": "周四中班",
+        "x": {
+          "load": 88,
+          "speed": 1500,
+          "temp": 27.9,
+          "crew": 3
+        },
+        "power": 399
+      },
+      {
+        "id": "b12",
+        "name": "周四夜班",
+        "x": {
+          "load": 93,
+          "speed": 1500,
+          "temp": 20.2,
+          "crew": 2
+        },
+        "power": 416
+      }
+    ],
+    "extra": [
+      {
+        "id": "c01",
+        "name": "周一早班",
+        "x": {
+          "load": 78,
+          "speed": 1500,
+          "temp": 24.5,
+          "crew": 2
+        },
+        "power": 352
+      },
+      {
+        "id": "c02",
+        "name": "周一中班",
+        "x": {
+          "load": 100,
+          "speed": 1500,
+          "temp": 31.4,
+          "crew": 2
+        },
+        "power": 467
+      },
+      {
+        "id": "c03",
+        "name": "周一夜班",
+        "x": {
+          "load": 95,
+          "speed": 1500,
+          "temp": 29.7,
+          "crew": 4
+        },
+        "power": 438
+      },
+      {
+        "id": "c04",
+        "name": "周二早班",
+        "x": {
+          "load": 97,
+          "speed": 1500,
+          "temp": 27.4,
+          "crew": 3
+        },
+        "power": 472
+      },
+      {
+        "id": "c05",
+        "name": "周二中班",
+        "x": {
+          "load": 113,
+          "speed": 1500,
+          "temp": 22.8,
+          "crew": 2
+        },
+        "power": 530
+      },
+      {
+        "id": "c06",
+        "name": "周二夜班",
+        "x": {
+          "load": 104,
+          "speed": 1500,
+          "temp": 28.2,
+          "crew": 2
+        },
+        "power": 486
+      },
+      {
+        "id": "c07",
+        "name": "周三早班",
+        "x": {
+          "load": 90,
+          "speed": 1500,
+          "temp": 28.8,
+          "crew": 1
+        },
+        "power": 418
+      },
+      {
+        "id": "c08",
+        "name": "周三中班",
+        "x": {
+          "load": 120,
+          "speed": 1500,
+          "temp": 21.8,
+          "crew": 1
+        },
+        "power": 565
+      },
+      {
+        "id": "c09",
+        "name": "周三夜班",
+        "x": {
+          "load": 111,
+          "speed": 1500,
+          "temp": 23.9,
+          "crew": 1
+        },
+        "power": 533
+      },
+      {
+        "id": "c10",
+        "name": "周四早班",
+        "x": {
+          "load": 86,
+          "speed": 1500,
+          "temp": 24,
+          "crew": 3
+        },
+        "power": 400
+      }
+    ]
+  },
+  "sources": [
+    "old"
+  ],
+  "stake": "trips",
+  "nameplate": 620,
+  "readings": {
+    "load": {
+      "name": "负载",
+      "meter": "负载表",
+      "unit": "%"
+    },
+    "speed": {
+      "name": "转速",
+      "meter": "转速表",
+      "unit": "转/分"
+    },
+    "temp": {
+      "name": "环境温度",
+      "meter": "温度计",
+      "unit": "℃"
+    },
+    "crew": {
+      "name": "班组编号",
+      "meter": "班组牌"
+    }
+  },
+  "batchNames": {
+    "train": "老设备的班次",
+    "test": "新设备下周的班次",
+    "extra": "新设备试运行的班次"
+  },
+  "plans": {
+    "old-all": {
+      "source": "old",
+      "scope": "all"
+    },
+    "old-range": {
+      "source": "old",
+      "scope": "range"
+    },
+    "new-all": {
+      "source": "new",
+      "scope": "all"
+    },
+    "new-range": {
+      "source": "new",
+      "scope": "range"
+    },
+    "both-all": {
+      "source": "both",
+      "scope": "all"
+    }
+  },
+  "start": {
+    "plan": "old-all"
+  },
+  "ratingNames": {
+    "quality": "偏差"
+  },
+  "pass": [
+    {
+      "type": "maxTrips",
+      "value": 0
+    }
+  ],
+  "followUps": [
+    {
+      "id": "recalibrate",
+      "intro": [
+        "按铭牌订，一次闸也没跳，可是每个班次都白白多订了一百多千瓦。",
+        "试运行一周，攒下了新设备 10 个班次的数据。现在可以选用哪些数据来校准了。"
+      ],
+      "order": [
+        "用上新设备试运行的数据。",
+        "新设备下周的 12 个班次，平均偏差不超过 13.2 千瓦。"
+      ],
+      "hints": [
+        "三种校准数据逐个试，看图上的线和右边那些新设备的点贴不贴。",
+        "新老两批点不在一条直线上：老设备那一段平缓，新设备那一段陡。合在一起拉一条线，两头都贴不上。",
+        "选“只用新设备试运行的班次”，范围选“照样预估”，再送检。"
+      ],
+      "sources": [
+        "old",
+        "new",
+        "both"
+      ],
+      "pass": [
+        {
+          "type": "maxMae",
+          "value": 13.2
+        }
+      ],
+      "start": {
+        "plan": "old-range"
+      }
+    }
+  ],
+  "rating": {
+    "quality": {
+      "metric": "mae",
+      "good": 13.2,
+      "excellent": 8.4
+    }
+  },
+  "contract": [
+    {
+      "name": "老预估器直接用到新设备上：每个班次都跳闸",
+      "plan": "old-all",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxTrips"
+        ]
+      },
+      "expectMetric": {
+        "trips": {
+          "min": 12
+        }
+      }
+    },
+    {
+      "name": "老预估器在老设备的班次上 R² 很高",
+      "plan": "old-all",
+      "expectMetric": {
+        "trainR2": {
+          "min": 0.9
+        }
+      }
+    },
+    {
+      "name": "超出范围按铭牌订：一个也不跳闸，通过",
+      "plan": "old-range",
+      "expect": {
+        "pass": true
+      },
+      "expectMetric": {
+        "avgWaste": {
+          "min": 60
+        }
+      }
+    },
+    {
+      "name": "第一张订单上还不能用新数据",
+      "plan": "new-all",
+      "expect": {
+        "halted": true,
+        "issues": [
+          "sourceNotAllowed"
+        ]
+      }
+    },
+    {
+      "name": "重新校准：按铭牌订，偏差太大",
+      "task": "recalibrate",
+      "plan": "old-range",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxMae"
+        ]
+      },
+      "expectMetric": {
+        "mae": {
+          "min": 60
+        }
+      }
+    },
+    {
+      "name": "重新校准：老预估器照样预估，偏差也太大",
+      "task": "recalibrate",
+      "plan": "old-all",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxMae"
+        ]
+      }
+    },
+    {
+      "name": "重新校准：只用新设备的数据，通过，偏差评为优秀",
+      "task": "recalibrate",
+      "plan": "new-all",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "quality": "excellent"
+        }
+      }
+    },
+    {
+      "name": "重新校准：新数据盖住了下周的负载范围，限不限范围结果一样",
+      "task": "recalibrate",
+      "compare": {
+        "a": "new-range",
+        "b": "new-all",
+        "metric": "mae",
+        "aMinusB": {
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "重新校准：新老数据合在一起拉一条线，过不了",
+      "task": "recalibrate",
+      "plan": "both-all",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxMae"
+        ]
+      }
+    }
+  ],
+  "seed": 1
+}

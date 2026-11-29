@@ -1,0 +1,246 @@
+{
+  "id": "L08",
+  "version": 1,
+  "kind": "grid",
+  "workshop": "logistics",
+  "title": "原地打转",
+  "intro": [
+    "夜班的同事怕 AGV 半路没电，在充电桩上加了一张贴纸：每开进充电桩一次 +5。",
+    "进来时已经按这套贴纸让学徒试跑了 200 趟，又照着学到的箭头试送了 20 趟。先看看它学成了什么样。"
+  ],
+  "order": [
+    "把贴纸改好，再教一遍：试送 20 趟，要全部送到；",
+    "平均每趟不超过 12 步。"
+  ],
+  "hints": [
+    "看 AGV 试送时走的路：它开到充电桩之后在做什么？再看“平均每趟充电”那个数。",
+    "学徒只在乎往后一共能得多少分。开进充电桩一次 +5，可以反复进；送到装配线只有一次 +10。",
+    "把充电桩的贴纸改成“不贴”，试跑 100 趟，再送检。"
+  ],
+  "debrief": [
+    "学徒没有出错：它确实找到了得分最高的做法。出错的是贴纸——贴纸奖励的是“开进充电桩”，我们真正想要的是“把货送到”。",
+    "学习者只照奖励办事。奖励和真实目标不一致的地方，就是会被钻的空子。这是“奖励设计”要解决的问题。",
+    "学徒比的是“往后一共能得多少分”，这个总数叫“回报”。能反复拿的小分，累起来会超过只能拿一次的大分。",
+    "把充电桩改成 +1 也能过关，但前提是每一步在扣分：进出一次要走两步，扣 2 分，只挣 1 分，不划算。不扣步数的话，+1 照样会被刷。",
+    "改完奖励要重新试跑、重新试送。贴纸“看上去合理”不算数，学出来的行为才算数。"
+  ],
+  "terms": [
+    "reward-design",
+    "reward-hacking",
+    "return"
+  ],
+  "tags": [
+    "rl",
+    "reward-design"
+  ],
+  "labs": [
+    "Q-Learning导航"
+  ],
+  "map": {
+    "rows": [
+      "...........",
+      ".##.....##.",
+      "...........",
+      "S.........G",
+      "..##.##....",
+      "..#####....",
+      "..........."
+    ]
+  },
+  "mode": "learn",
+  "learn": {
+    "slick": [],
+    "slipChance": 0,
+    "charger": [
+      48
+    ],
+    "alpha": 0.2,
+    "gamma": 0.95,
+    "epsilon": 0.2,
+    "batch": 50,
+    "maxEpisodes": 500,
+    "episodeCap": 200,
+    "frameEvery": 5,
+    "trips": 20,
+    "tripCap": 60,
+    "seed": "agv-0",
+    "stickers": {
+      "goal": [
+        0,
+        10
+      ],
+      "step": [
+        0,
+        -1
+      ],
+      "bump": [
+        0
+      ],
+      "charge": [
+        0,
+        1,
+        5
+      ]
+    }
+  },
+  "pass": [
+    {
+      "type": "maxAvgSteps",
+      "value": 12
+    }
+  ],
+  "start": {
+    "plan": "night-shift"
+  },
+  "plans": {
+    "night-shift": {
+      "stickers": {
+        "goal": 10,
+        "step": -1,
+        "bump": 0,
+        "charge": 5
+      },
+      "episodes": 200
+    },
+    "no-charge-100": {
+      "stickers": {
+        "goal": 10,
+        "step": -1,
+        "bump": 0,
+        "charge": 0
+      },
+      "episodes": 100
+    },
+    "small-charge-200": {
+      "stickers": {
+        "goal": 10,
+        "step": -1,
+        "bump": 0,
+        "charge": 1
+      },
+      "episodes": 200
+    },
+    "small-charge-free-steps": {
+      "stickers": {
+        "goal": 10,
+        "step": 0,
+        "bump": 0,
+        "charge": 1
+      },
+      "episodes": 200
+    }
+  },
+  "rating": {
+    "cost": {
+      "metric": "episodes",
+      "good": 200,
+      "excellent": 100
+    }
+  },
+  "ratingNames": {
+    "cost": "试跑趟数"
+  },
+  "contract": [
+    {
+      "name": "夜班的贴纸：一趟也送不到，一趟要进充电桩 20 次以上",
+      "plan": "night-shift",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "arrive"
+        ]
+      },
+      "expectMetric": {
+        "arrivals": {
+          "max": 0
+        },
+        "avgCharges": {
+          "min": 20
+        }
+      }
+    },
+    {
+      "name": "不贴充电桩，试跑 100 趟：全部送到",
+      "plan": "no-charge-100",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "cost": "excellent"
+        }
+      }
+    },
+    {
+      "name": "充电桩 +1、每一步 −1：刷分不划算，全部送到",
+      "plan": "small-charge-200",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "充电桩 +1、不扣步数：照样刷分，一趟也送不到",
+      "plan": "small-charge-free-steps",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "arrive"
+        ]
+      },
+      "expectMetric": {
+        "arrivals": {
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "充电桩 +5，不管别的怎么贴、试跑多少趟，都过不了",
+      "every": {
+        "stickers": {
+          "charge": 5
+        }
+      },
+      "expect": {
+        "pass": false
+      }
+    },
+    {
+      "name": "充电桩 +1、不扣步数，试跑多少趟都过不了",
+      "every": {
+        "stickers": {
+          "charge": 1,
+          "step": 0
+        }
+      },
+      "expect": {
+        "pass": false
+      }
+    },
+    {
+      "name": "不贴充电桩、终点 +10、每一步 −1（第三层提示），试跑满 100 趟后每一档都能过",
+      "every": {
+        "stickers": {
+          "goal": 10,
+          "step": -1,
+          "charge": 0
+        },
+        "minEpisodes": 100
+      },
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "充电桩 +1、终点 +10、每一步 −1，试跑满 200 趟后每一档都能过",
+      "every": {
+        "stickers": {
+          "goal": 10,
+          "step": -1,
+          "charge": 1
+        },
+        "minEpisodes": 200
+      },
+      "expect": {
+        "pass": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "id": "Q02",
+  "version": 1,
+  "kind": "line",
+  "workshop": "quality",
+  "title": "第一道闸门",
+  "intro": [
+    "裂纹仪和圆度仪到货了。机器人等着你告诉它怎么分拣。"
+  ],
+  "order": [
+    "这批来料的问题只出在裂纹上。",
+    "装一台传感器和一道闸门，让机器替你分拣。",
+    "验收批 40 件，最多漏放 3 件、错杀 3 件。"
+  ],
+  "scoring": {
+    "kind": "classification",
+    "positive": "缺陷",
+    "negative": "合格"
+  },
+  "palette": [
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "cost": 0
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "round"
+      },
+      "cost": 0
+    },
+    {
+      "type": "gate"
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "ship"
+      }
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "scrap"
+      }
+    }
+  ],
+  "limits": {
+    "maxElements": 2
+  },
+  "data": {
+    "train": "quality-crack#train",
+    "test": [
+      "quality-crack#test1",
+      "quality-crack#test2",
+      "quality-crack#test3"
+    ],
+    "testAttempts": null
+  },
+  "pass": [
+    {
+      "type": "maxMissed",
+      "value": 3
+    },
+    {
+      "type": "maxFalseAlarm",
+      "value": 3
+    }
+  ],
+  "lines": {
+    "crack-gate": {
+      "id": "n4",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n3",
+          "type": "gate",
+          "params": {
+            "reading": "crack",
+            "op": ">",
+            "threshold": 0.8
+          },
+          "out": {
+            "yes": {
+              "id": "n1",
+              "type": "bin",
+              "params": {
+                "sink": "scrap"
+              },
+              "out": {}
+            },
+            "no": {
+              "id": "n2",
+              "type": "bin",
+              "params": {
+                "sink": "ship"
+              },
+              "out": {}
+            }
+          }
+        }
+      }
+    },
+    "round-gate": {
+      "id": "n4",
+      "type": "sensor",
+      "params": {
+        "reading": "round"
+      },
+      "out": {
+        "next": {
+          "id": "n3",
+          "type": "gate",
+          "params": {
+            "reading": "round",
+            "op": ">",
+            "threshold": 0.05
+          },
+          "out": {
+            "yes": {
+              "id": "n1",
+              "type": "bin",
+              "params": {
+                "sink": "scrap"
+              },
+              "out": {}
+            },
+            "no": {
+              "id": "n2",
+              "type": "bin",
+              "params": {
+                "sink": "ship"
+              },
+              "out": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  "hints": [
+    "先把一台传感器放进第一个槽位，再在它后面放一道闸门。",
+    "这批来料只有裂纹问题，哪台传感器的读数有用？",
+    "装裂纹仪，闸门设为“裂纹长度大于 0.80”，“是”接报废箱，“否”接发货箱。"
+  ],
+  "debrief": [
+    "传感器读到的数叫“特征”。机器只能依据它装了传感器的特征做判断。",
+    "“裂纹长度大于 0.80 就报废”是一条“规则”，0.80 是它的“阈值”。",
+    "如果有几件判错了，点开看看：它们的读数和真实尺寸差了一点。只凭读数，边界件总有判错的可能。"
+  ],
+  "terms": [
+    "feature",
+    "rule",
+    "threshold"
+  ],
+  "tags": [
+    "basics"
+  ],
+  "contract": [
+    {
+      "name": "装裂纹仪的一道闸门达标",
+      "line": "crack-gate",
+      "on": "test",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "装圆度仪的一道闸门不达标",
+      "line": "round-gate",
+      "on": "test",
+      "expect": {
+        "pass": false
+      }
+    }
+  ]
+}

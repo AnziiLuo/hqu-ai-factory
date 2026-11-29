@@ -1,0 +1,225 @@
+@import 'tailwindcss';
+
+/*
+ * 颜色按角色定义，组件里不写具体色值。
+ * 图表配色取自 dataviz 规范的参考调色板；首版只做浅色界面（教室投影）。
+ */
+@theme {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+
+  --color-plane: #f9f9f7;
+  --color-surface: #fcfcfb;
+  --color-sunken: #f0efec;
+  --color-ink: #0b0b0b;
+  --color-ink-2: #52514e;
+  /* 三级文字：在最深的底色（sunken）上对比度也要到 4.5:1 */
+  --color-ink-3: #6b6a65;
+  --color-hairline: #e1e0d9;
+  --color-axis: #c3c2b7;
+
+  /* 强调色与选中态。白字放在强调色上对比度要到 4.5:1，所以比图表的系列色略深 */
+  --color-accent: #2672cf;
+  --color-accent-strong: #1c5cab;
+  --color-accent-soft: #cde2fb;
+
+  /* 图表的两个系列 */
+  --color-series-1: #2a78d6;
+  --color-series-2: #eb6834;
+
+  /* 状态色：只表示好坏，始终配图标和文字 */
+  --color-good: #0ca30c;
+  --color-good-text: #006300;
+  --color-good-soft: #e3f4e3;
+  --color-warning: #fab219;
+  --color-warning-soft: #fdf0d2;
+  --color-critical: #d03b3b;
+  --color-critical-soft: #f9e3e3;
+
+  /* 托盘颜色：是零件的一个属性，不是数据系列 */
+  --color-tray-gray: #b9b8b1;
+  --color-tray-blue: #9ec5f4;
+
+  /* 第二版：设备、传送带和奖章。只用在图形上，不用在文字上 */
+  --color-steel: #aeb6c2;
+  --color-steel-light: #e6eaef;
+  --color-steel-dark: #586273;
+  --color-belt: #3d4554;
+  --color-belt-edge: #252b36;
+  --color-crate: #c9975a;
+  --color-crate-dark: #946a38;
+  --color-lamp: #ffd766;
+  --color-bronze: #b9773f;
+  --color-silver: #a4adb8;
+  --color-gold: #e3aa1c;
+  --color-stamp: #c0392b;
+}
+
+:root {
+  /* 投影模式把它调大，整个界面按比例放大 */
+  --ui-scale: 1;
+  font-size: calc(16px * var(--ui-scale));
+}
+
+:root[data-projector='true'] {
+  --ui-scale: 1.3;
+}
+
+/*
+ * 投影模式下的关卡页：两边的栏跟着文字一起放大，三列并排时中间的生产线反而被挤小。
+ * 改成两列：元件栏在左，生产线占满右边，设置与追查排到生产线下面。
+ * 元素在页面里的先后不变，键盘的焦点顺序也就不变。
+ */
+@media (min-width: 64rem) {
+  :root[data-projector='true'] .level-columns {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+
+  :root[data-projector='true'] .level-columns > :nth-child(3) {
+    grid-column: 2;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-plane);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 键盘焦点：所有可操作的元素都要看得见焦点 */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+svg :focus-visible {
+  outline: none;
+}
+
+/* SVG 里的焦点用描边表示 */
+svg [tabindex]:focus-visible > .focus-ring,
+svg a:focus-visible > .focus-ring {
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * 关闭动画：系统设置或界面里的开关。
+ * 过渡的时长是 0，不是常见写法里的 0.01ms：那样写等于给每个元素的每个属性都加上一段极短的过渡，
+ * 样式要到下一帧才变过来——按钮刚解除禁用的那一帧还是半透明的，自动扫描正好撞上过。
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+  }
+}
+
+:root[data-motion='off'] *,
+:root[data-motion='off'] *::before,
+:root[data-motion='off'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+}
+
+/* 只给读屏软件看的文字 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 第二版的动效。关闭动画时上面的规则让它们一步到位 ---------- */
+
+@keyframes rf-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes rf-drop {
+  0% { transform: translateY(-14px); opacity: 0; }
+  70% { transform: translateY(2px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes rf-stamp {
+  0% { transform: rotate(-12deg) scale(2.4); opacity: 0; }
+  60% { transform: rotate(-12deg) scale(0.92); opacity: 1; }
+  100% { transform: rotate(-12deg) scale(1); opacity: 1; }
+}
+/* 厂区是像素画：下面这几个动画一格一格跳，位移的单位是画里的像素格 */
+@keyframes rf-bob {
+  0%, 49% { transform: translateY(0); }
+  50%, 100% { transform: translateY(-2px); }
+}
+@keyframes rf-smoke {
+  0% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0.9; }
+  100% { transform: translate(5px, -14px); opacity: 0; }
+}
+@keyframes rf-belt {
+  to { stroke-dashoffset: -16; }
+}
+@keyframes rf-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.2; }
+}
+/* 两个样子轮流露出来：旗子飘 */
+@keyframes rf-frame-a {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes rf-frame-b {
+  0%, 49% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+@keyframes rf-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rf-pop { animation: rf-pop 0.28s ease-out both; transform-box: fill-box; transform-origin: center; }
+.rf-drop { animation: rf-drop 0.32s ease-out both; }
+.rf-stamp { animation: rf-stamp 0.42s cubic-bezier(0.2, 1.4, 0.4, 1) both; transform: rotate(-12deg); }
+.rf-bob { animation: rf-bob 0.8s steps(1, end) infinite; }
+.rf-smoke { animation: rf-smoke 3.2s steps(7, end) infinite; }
+.rf-belt { animation: rf-belt 0.5s linear infinite; }
+.rf-blink { animation: rf-blink 1.2s steps(1, end) infinite; }
+.rf-frame-a { animation: rf-frame-a 0.9s steps(1, end) infinite; }
+/* 关掉动画时停在第一个样子上 */
+.rf-frame-b { opacity: 0; animation: rf-frame-b 0.9s steps(1, end) infinite; }
+.rf-fade { animation: rf-fade 0.4s ease-out both; }
+
+/* 厂区的夜色底 */
+.rf-sky {
+  background: linear-gradient(180deg, #17233b 0%, #2b3d5e 55%, #3d5273 100%);
+}
+
+/* 厂区楼前的牌子：鼠标移上去变亮；键盘焦点是一圈蓝框，粗细按画里的像素格算 */
+[data-campus] [data-building]:hover > .focus-ring {
+  fill: #fffaf0;
+}
+[data-campus] [tabindex]:focus-visible > .focus-ring {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}

@@ -1,0 +1,529 @@
+{
+  "id": "E04",
+  "version": 2,
+  "kind": "energy",
+  "workshop": "energy",
+  "title": "一步一步调",
+  "intro": [
+    "新来的一批预估器没有“一键校准”，只有一个校准旋钮：每按一下，它自己朝着偏差变小的方向挪一步。",
+    "一步挪多大由你定，这叫步长。今天开工前只来得及按 10 下。预估器出厂时斜率和截距都是 0。",
+    "车间里画着一道 U 形槽，槽里的小车就是预估器现在的位置：槽底是偏差最小的地方，小车离槽底越远，站得越高。"
+  ],
+  "order": [
+    "选一个步长，最多走 10 步。",
+    "把上周班次上的平均偏差降到 11 千瓦以内。"
+  ],
+  "hints": [
+    "选一个步长，一步一步走，看槽里的小车怎么动：是一点点往下挪，一下子下去一大截，还是冲到对面去了？",
+    "步长太小，10 步爬不到槽底；步长太大，一步冲过槽底落到对面，再大就越冲越高。槽的高度是“偏差平方的平均数”，订单看的“平均偏差”在右边的看板上：小车越靠近槽底，两个数都越小。",
+    "选步长 0.3，走完 10 步，再送检。"
+  ],
+  "debrief": [
+    "这种“朝着损失变小的方向一步一步挪”的办法叫“梯度下降”。梯度告诉它往哪边挪、该挪多少；它不知道终点在哪，只知道脚下哪边是下坡。那道槽的高度就是损失，这里用的是偏差平方的平均数。",
+    "步长在术语里叫“学习率”。它不是预估器学出来的，是你事先定的。",
+    "小车一步比一步低、最后停在槽底，叫“收敛”；越冲越高，叫“发散”。学习率太小收敛得慢，太大就发散。",
+    "上一关的最小二乘一步到位，为什么还要学这个？因为模型一复杂（比如后面的神经网络），就没有现成的公式了，只能这样一步一步走。"
+  ],
+  "terms": [
+    "gradient-descent",
+    "learning-rate",
+    "convergence"
+  ],
+  "tags": [
+    "regression",
+    "gradient-descent"
+  ],
+  "labs": [
+    "线性回归与梯度下降"
+  ],
+  "mode": "descent",
+  "data": {
+    "train": [
+      {
+        "id": "a01",
+        "name": "周一早班",
+        "x": {
+          "load": 31,
+          "speed": 1500,
+          "temp": 31.2,
+          "crew": 1
+        },
+        "power": 221
+      },
+      {
+        "id": "a02",
+        "name": "周一中班",
+        "x": {
+          "load": 27,
+          "speed": 1500,
+          "temp": 25.7,
+          "crew": 1
+        },
+        "power": 216
+      },
+      {
+        "id": "a03",
+        "name": "周一夜班",
+        "x": {
+          "load": 64,
+          "speed": 1500,
+          "temp": 27.6,
+          "crew": 1
+        },
+        "power": 312
+      },
+      {
+        "id": "a04",
+        "name": "周二早班",
+        "x": {
+          "load": 59,
+          "speed": 1500,
+          "temp": 24.2,
+          "crew": 4
+        },
+        "power": 293
+      },
+      {
+        "id": "a05",
+        "name": "周二中班",
+        "x": {
+          "load": 95,
+          "speed": 1500,
+          "temp": 29.4,
+          "crew": 1
+        },
+        "power": 376
+      },
+      {
+        "id": "a06",
+        "name": "周二夜班",
+        "x": {
+          "load": 86,
+          "speed": 1500,
+          "temp": 26,
+          "crew": 3
+        },
+        "power": 354
+      },
+      {
+        "id": "a07",
+        "name": "周三早班",
+        "x": {
+          "load": 47,
+          "speed": 1500,
+          "temp": 26,
+          "crew": 1
+        },
+        "power": 254
+      },
+      {
+        "id": "a08",
+        "name": "周三中班",
+        "x": {
+          "load": 91,
+          "speed": 1500,
+          "temp": 31.5,
+          "crew": 3
+        },
+        "power": 364
+      },
+      {
+        "id": "a09",
+        "name": "周三夜班",
+        "x": {
+          "load": 84,
+          "speed": 1500,
+          "temp": 31.3,
+          "crew": 3
+        },
+        "power": 355
+      },
+      {
+        "id": "a10",
+        "name": "周四早班",
+        "x": {
+          "load": 73,
+          "speed": 1500,
+          "temp": 27.9,
+          "crew": 4
+        },
+        "power": 320
+      },
+      {
+        "id": "a11",
+        "name": "周四中班",
+        "x": {
+          "load": 40,
+          "speed": 1500,
+          "temp": 25.2,
+          "crew": 3
+        },
+        "power": 260
+      },
+      {
+        "id": "a12",
+        "name": "周四夜班",
+        "x": {
+          "load": 78,
+          "speed": 1500,
+          "temp": 20.1,
+          "crew": 4
+        },
+        "power": 336
+      },
+      {
+        "id": "a13",
+        "name": "周五早班",
+        "x": {
+          "load": 69,
+          "speed": 1500,
+          "temp": 18,
+          "crew": 2
+        },
+        "power": 302
+      },
+      {
+        "id": "a14",
+        "name": "周五中班",
+        "x": {
+          "load": 35,
+          "speed": 1500,
+          "temp": 24.9,
+          "crew": 3
+        },
+        "power": 219
+      },
+      {
+        "id": "a15",
+        "name": "周五夜班",
+        "x": {
+          "load": 51,
+          "speed": 1500,
+          "temp": 27.5,
+          "crew": 3
+        },
+        "power": 258
+      },
+      {
+        "id": "a16",
+        "name": "周六早班",
+        "x": {
+          "load": 22,
+          "speed": 1500,
+          "temp": 27.7,
+          "crew": 3
+        },
+        "power": 206
+      }
+    ],
+    "test": [
+      {
+        "id": "b01",
+        "name": "周一早班",
+        "x": {
+          "load": 97,
+          "speed": 1500,
+          "temp": 19.3,
+          "crew": 4
+        },
+        "power": 389
+      },
+      {
+        "id": "b02",
+        "name": "周一中班",
+        "x": {
+          "load": 25,
+          "speed": 1500,
+          "temp": 30.4,
+          "crew": 3
+        },
+        "power": 224
+      },
+      {
+        "id": "b03",
+        "name": "周一夜班",
+        "x": {
+          "load": 38,
+          "speed": 1500,
+          "temp": 27.7,
+          "crew": 3
+        },
+        "power": 234
+      },
+      {
+        "id": "b04",
+        "name": "周二早班",
+        "x": {
+          "load": 90,
+          "speed": 1500,
+          "temp": 19.3,
+          "crew": 1
+        },
+        "power": 372
+      },
+      {
+        "id": "b05",
+        "name": "周二中班",
+        "x": {
+          "load": 66,
+          "speed": 1500,
+          "temp": 27.6,
+          "crew": 4
+        },
+        "power": 314
+      },
+      {
+        "id": "b06",
+        "name": "周二夜班",
+        "x": {
+          "load": 70,
+          "speed": 1500,
+          "temp": 22.7,
+          "crew": 3
+        },
+        "power": 323
+      },
+      {
+        "id": "b07",
+        "name": "周三早班",
+        "x": {
+          "load": 51,
+          "speed": 1500,
+          "temp": 22,
+          "crew": 3
+        },
+        "power": 269
+      },
+      {
+        "id": "b08",
+        "name": "周三中班",
+        "x": {
+          "load": 45,
+          "speed": 1500,
+          "temp": 21.8,
+          "crew": 1
+        },
+        "power": 246
+      },
+      {
+        "id": "b09",
+        "name": "周三夜班",
+        "x": {
+          "load": 77,
+          "speed": 1500,
+          "temp": 20.8,
+          "crew": 1
+        },
+        "power": 337
+      },
+      {
+        "id": "b10",
+        "name": "周四早班",
+        "x": {
+          "load": 33,
+          "speed": 1500,
+          "temp": 18.6,
+          "crew": 1
+        },
+        "power": 220
+      },
+      {
+        "id": "b11",
+        "name": "周四中班",
+        "x": {
+          "load": 83,
+          "speed": 1500,
+          "temp": 28.3,
+          "crew": 2
+        },
+        "power": 347
+      },
+      {
+        "id": "b12",
+        "name": "周四夜班",
+        "x": {
+          "load": 56,
+          "speed": 1500,
+          "temp": 22.9,
+          "crew": 4
+        },
+        "power": 290
+      }
+    ]
+  },
+  "descent": {
+    "rates": [
+      0.02,
+      0.1,
+      0.3,
+      0.9,
+      1.1
+    ],
+    "maxSteps": 10,
+    "start": {
+      "slope": 0,
+      "intercept": 0
+    }
+  },
+  "readings": {
+    "load": {
+      "name": "负载",
+      "meter": "负载表",
+      "unit": "%"
+    },
+    "speed": {
+      "name": "转速",
+      "meter": "转速表",
+      "unit": "转/分"
+    },
+    "temp": {
+      "name": "环境温度",
+      "meter": "温度计",
+      "unit": "℃"
+    },
+    "crew": {
+      "name": "班组编号",
+      "meter": "班组牌"
+    }
+  },
+  "batchNames": {
+    "train": "上周的班次",
+    "test": "下周的班次"
+  },
+  "plans": {
+    "tiny": {
+      "rate": 0.02,
+      "steps": 10
+    },
+    "slow": {
+      "rate": 0.1,
+      "steps": 10
+    },
+    "steady": {
+      "rate": 0.3,
+      "steps": 10
+    },
+    "steady-6": {
+      "rate": 0.3,
+      "steps": 6
+    },
+    "bouncy": {
+      "rate": 0.9,
+      "steps": 10
+    },
+    "wild": {
+      "rate": 1.1,
+      "steps": 10
+    },
+    "not-started": {
+      "rate": 0.3,
+      "steps": 0
+    },
+    "eleven": {
+      "rate": 0.3,
+      "steps": 11
+    }
+  },
+  "start": {
+    "plan": "not-started"
+  },
+  "ratingNames": {
+    "cost": "步数"
+  },
+  "pass": [
+    {
+      "type": "maxTrainMae",
+      "value": 11
+    }
+  ],
+  "rating": {
+    "cost": {
+      "metric": "steps",
+      "good": 8,
+      "excellent": 6
+    }
+  },
+  "contract": [
+    {
+      "name": "步长 0.3 走 10 步：收敛，通过",
+      "plan": "steady",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "步长 0.3 走 6 步就够，步数评为优秀",
+      "plan": "steady-6",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "cost": "excellent"
+        }
+      }
+    },
+    {
+      "name": "步长 0.02 太小，10 步走不到",
+      "plan": "tiny",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxTrainMae"
+        ]
+      },
+      "expectMetric": {
+        "trainMae": {
+          "min": 100
+        }
+      }
+    },
+    {
+      "name": "步长 0.1 也还差一截",
+      "plan": "slow",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxTrainMae"
+        ]
+      }
+    },
+    {
+      "name": "步长 0.9 来回跳，10 步还没稳住",
+      "plan": "bouncy",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxTrainMae"
+        ]
+      }
+    },
+    {
+      "name": "步长 1.1 越走越远：比出厂时还差",
+      "compare": {
+        "a": "wild",
+        "b": "not-started",
+        "metric": "trainMae",
+        "aMinusB": {
+          "min": 100
+        }
+      }
+    },
+    {
+      "name": "一步没走过不了",
+      "plan": "not-started",
+      "expect": {
+        "pass": false
+      }
+    },
+    {
+      "name": "超过 10 步不能运行",
+      "plan": "eleven",
+      "expect": {
+        "halted": true,
+        "issues": [
+          "badSteps"
+        ]
+      }
+    }
+  ],
+  "seed": 1
+}

@@ -1,0 +1,471 @@
+{
+  "id": "E01",
+  "version": 1,
+  "kind": "energy",
+  "workshop": "energy",
+  "title": "先报个数",
+  "intro": [
+    "能源站每个班次开工前，要向电站预订这个班次的用电功率。订少了会跳闸，整条线停产；订多了，多出来的白白付费。",
+    "你手上只有上周 16 个班次的实际功率。先用最笨的办法：所有班次订同一个数。"
+  ],
+  "order": [
+    "所有班次只能订同一个数。",
+    "下周 12 个班次，平均偏差不超过 51 千瓦。"
+  ],
+  "hints": [
+    "拖动预订线，看“平均偏差”怎么变：线放得太高或太低，它都会变大。",
+    "线放在这些柱子的中间位置时，偏差最小。",
+    "把预订线放在上周各班次功率的平均数附近（大约 290 千瓦），再送检。"
+  ],
+  "debrief": [
+    "你刚才做的是“数值预测”：要报的不是“合格还是缺陷”，而是一个数。这类问题叫“回归”。",
+    "预估和实际差多少，叫“偏差”（误差）。把每个班次的偏差取绝对值再平均，就是“平均偏差”，术语叫 MAE。",
+    "不管什么情况都报同一个数，是最简单的预估办法，叫“基线”。后面每做出一个新的预估器，都要回头和它比：比只报平均数好多少。",
+    "只报一个数，偏差降不下去，因为各班次的功率本来就差得很远。要报得更准，得知道每个班次有什么不同。"
+  ],
+  "terms": [
+    "regression",
+    "prediction-error",
+    "mean-baseline",
+    "mae"
+  ],
+  "tags": [
+    "regression",
+    "baseline"
+  ],
+  "labs": [
+    "线性回归与梯度下降"
+  ],
+  "mode": "constant",
+  "data": {
+    "train": [
+      {
+        "id": "a01",
+        "name": "周一早班",
+        "x": {
+          "load": 88,
+          "speed": 1500,
+          "temp": 27.4,
+          "crew": 4
+        },
+        "power": 359
+      },
+      {
+        "id": "a02",
+        "name": "周一中班",
+        "x": {
+          "load": 50,
+          "speed": 1500,
+          "temp": 23.7,
+          "crew": 4
+        },
+        "power": 263
+      },
+      {
+        "id": "a03",
+        "name": "周一夜班",
+        "x": {
+          "load": 32,
+          "speed": 1500,
+          "temp": 18.3,
+          "crew": 4
+        },
+        "power": 210
+      },
+      {
+        "id": "a04",
+        "name": "周二早班",
+        "x": {
+          "load": 65,
+          "speed": 1500,
+          "temp": 18.5,
+          "crew": 2
+        },
+        "power": 300
+      },
+      {
+        "id": "a05",
+        "name": "周二中班",
+        "x": {
+          "load": 30,
+          "speed": 1500,
+          "temp": 19.7,
+          "crew": 3
+        },
+        "power": 221
+      },
+      {
+        "id": "a06",
+        "name": "周二夜班",
+        "x": {
+          "load": 99,
+          "speed": 1500,
+          "temp": 19.5,
+          "crew": 3
+        },
+        "power": 389
+      },
+      {
+        "id": "a07",
+        "name": "周三早班",
+        "x": {
+          "load": 91,
+          "speed": 1500,
+          "temp": 31.9,
+          "crew": 4
+        },
+        "power": 369
+      },
+      {
+        "id": "a08",
+        "name": "周三中班",
+        "x": {
+          "load": 74,
+          "speed": 1500,
+          "temp": 19.9,
+          "crew": 4
+        },
+        "power": 330
+      },
+      {
+        "id": "a09",
+        "name": "周三夜班",
+        "x": {
+          "load": 84,
+          "speed": 1500,
+          "temp": 30.6,
+          "crew": 3
+        },
+        "power": 349
+      },
+      {
+        "id": "a10",
+        "name": "周四早班",
+        "x": {
+          "load": 77,
+          "speed": 1500,
+          "temp": 18.2,
+          "crew": 2
+        },
+        "power": 344
+      },
+      {
+        "id": "a11",
+        "name": "周四中班",
+        "x": {
+          "load": 48,
+          "speed": 1500,
+          "temp": 23.8,
+          "crew": 1
+        },
+        "power": 247
+      },
+      {
+        "id": "a12",
+        "name": "周四夜班",
+        "x": {
+          "load": 64,
+          "speed": 1500,
+          "temp": 22.8,
+          "crew": 1
+        },
+        "power": 301
+      },
+      {
+        "id": "a13",
+        "name": "周五早班",
+        "x": {
+          "load": 43,
+          "speed": 1500,
+          "temp": 22.2,
+          "crew": 3
+        },
+        "power": 250
+      },
+      {
+        "id": "a14",
+        "name": "周五中班",
+        "x": {
+          "load": 57,
+          "speed": 1500,
+          "temp": 22.8,
+          "crew": 2
+        },
+        "power": 288
+      },
+      {
+        "id": "a15",
+        "name": "周五夜班",
+        "x": {
+          "load": 39,
+          "speed": 1500,
+          "temp": 20.2,
+          "crew": 3
+        },
+        "power": 245
+      },
+      {
+        "id": "a16",
+        "name": "周六早班",
+        "x": {
+          "load": 23,
+          "speed": 1500,
+          "temp": 24.5,
+          "crew": 3
+        },
+        "power": 203
+      }
+    ],
+    "test": [
+      {
+        "id": "b01",
+        "name": "周一早班",
+        "x": {
+          "load": 44,
+          "speed": 1500,
+          "temp": 25.7,
+          "crew": 3
+        },
+        "power": 251
+      },
+      {
+        "id": "b02",
+        "name": "周一中班",
+        "x": {
+          "load": 93,
+          "speed": 1500,
+          "temp": 25.3,
+          "crew": 1
+        },
+        "power": 367
+      },
+      {
+        "id": "b03",
+        "name": "周一夜班",
+        "x": {
+          "load": 52,
+          "speed": 1500,
+          "temp": 25.8,
+          "crew": 1
+        },
+        "power": 290
+      },
+      {
+        "id": "b04",
+        "name": "周二早班",
+        "x": {
+          "load": 39,
+          "speed": 1500,
+          "temp": 21.1,
+          "crew": 1
+        },
+        "power": 235
+      },
+      {
+        "id": "b05",
+        "name": "周二中班",
+        "x": {
+          "load": 81,
+          "speed": 1500,
+          "temp": 27.1,
+          "crew": 3
+        },
+        "power": 343
+      },
+      {
+        "id": "b06",
+        "name": "周二夜班",
+        "x": {
+          "load": 80,
+          "speed": 1500,
+          "temp": 31.7,
+          "crew": 1
+        },
+        "power": 329
+      },
+      {
+        "id": "b07",
+        "name": "周三早班",
+        "x": {
+          "load": 59,
+          "speed": 1500,
+          "temp": 25.5,
+          "crew": 2
+        },
+        "power": 289
+      },
+      {
+        "id": "b08",
+        "name": "周三中班",
+        "x": {
+          "load": 98,
+          "speed": 1500,
+          "temp": 27.7,
+          "crew": 4
+        },
+        "power": 387
+      },
+      {
+        "id": "b09",
+        "name": "周三夜班",
+        "x": {
+          "load": 71,
+          "speed": 1500,
+          "temp": 29.3,
+          "crew": 3
+        },
+        "power": 308
+      },
+      {
+        "id": "b10",
+        "name": "周四早班",
+        "x": {
+          "load": 30,
+          "speed": 1500,
+          "temp": 28.2,
+          "crew": 3
+        },
+        "power": 227
+      },
+      {
+        "id": "b11",
+        "name": "周四中班",
+        "x": {
+          "load": 22,
+          "speed": 1500,
+          "temp": 29.2,
+          "crew": 2
+        },
+        "power": 214
+      },
+      {
+        "id": "b12",
+        "name": "周四夜班",
+        "x": {
+          "load": 65,
+          "speed": 1500,
+          "temp": 24.2,
+          "crew": 1
+        },
+        "power": 308
+      }
+    ]
+  },
+  "sliders": {
+    "value": {
+      "min": 150,
+      "max": 450,
+      "step": 5
+    }
+  },
+  "readings": {
+    "load": {
+      "name": "负载",
+      "meter": "负载表",
+      "unit": "%"
+    },
+    "speed": {
+      "name": "转速",
+      "meter": "转速表",
+      "unit": "转/分"
+    },
+    "temp": {
+      "name": "环境温度",
+      "meter": "温度计",
+      "unit": "℃"
+    },
+    "crew": {
+      "name": "班组编号",
+      "meter": "班组牌"
+    }
+  },
+  "batchNames": {
+    "train": "上周的班次",
+    "test": "下周的班次"
+  },
+  "plans": {
+    "mean": {
+      "value": 290
+    },
+    "low": {
+      "value": 230
+    },
+    "high": {
+      "value": 350
+    },
+    "bottom": {
+      "value": 150
+    }
+  },
+  "start": {
+    "plan": "bottom"
+  },
+  "ratingNames": {
+    "quality": "偏差"
+  },
+  "pass": [
+    {
+      "type": "maxMae",
+      "value": 51
+    }
+  ],
+  "rating": {
+    "quality": {
+      "metric": "mae",
+      "good": 48,
+      "excellent": 46
+    }
+  },
+  "contract": [
+    {
+      "name": "订上周的平均数：通过，偏差评为优秀",
+      "plan": "mean",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "quality": "excellent"
+        }
+      }
+    },
+    {
+      "name": "订得太低，偏差太大",
+      "plan": "low",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxMae"
+        ]
+      }
+    },
+    {
+      "name": "订得太高，偏差也太大",
+      "plan": "high",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxMae"
+        ]
+      }
+    },
+    {
+      "name": "只报一个数，平均偏差至少 30 千瓦",
+      "plan": "mean",
+      "expectMetric": {
+        "mae": {
+          "min": 30
+        }
+      }
+    },
+    {
+      "name": "订上周的平均数时，上周的 R² 是 0 左右",
+      "plan": "mean",
+      "expectMetric": {
+        "trainR2": {
+          "min": -0.01,
+          "max": 0.01
+        }
+      }
+    }
+  ],
+  "seed": 1
+}

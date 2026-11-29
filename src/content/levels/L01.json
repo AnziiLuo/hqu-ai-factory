@@ -1,0 +1,139 @@
+{
+  "id": "L01",
+  "version": 1,
+  "kind": "grid",
+  "workshop": "logistics",
+  "title": "手动送一趟",
+  "intro": [
+    "物流区的 AGV（自动搬运车）还没有装导航。",
+    "第一趟由你来开：按方向键，或者点地图旁边的箭头。"
+  ],
+  "order": [
+    "把这箱轴承座从仓库送到装配线。",
+    "走几步都行；撞上货架会记一次碰撞。"
+  ],
+  "hints": [
+    "先用眼睛找出一条通到装配线的路，再动手开。",
+    "被货架挡住的方向走不通，换个方向绕过去。",
+    "从装配线倒着往回看：哪些格子能通到它？"
+  ],
+  "debrief": [
+    "AGV 停在哪一格，是它的“状态”；上、下、左、右各走一格，是它能做的“动作”。",
+    "一条路总共走了多少步，是这条路的“代价”。同样能送到，步数少的路更好。",
+    "刚才是你在替 AGV 找路。接下来把找路这件事交给导航芯片。"
+  ],
+  "terms": [
+    "state",
+    "action",
+    "path-cost"
+  ],
+  "tags": [
+    "search"
+  ],
+  "labs": [
+    "搜索算法与AGV路径规划"
+  ],
+  "map": {
+    "rows": [
+      "S..#......",
+      ".#.#.##.#.",
+      ".#...#..#.",
+      ".###.#.##.",
+      ".....#....",
+      ".##....#.G"
+    ]
+  },
+  "mode": "drive",
+  "plans": {
+    "shortest": {
+      "route": "RRDDRRDDDRRURRRD"
+    },
+    "wander": {
+      "route": "RRDDRRUURRRRRDDDDD"
+    },
+    "bumpy": {
+      "route": "ULRRDDRRDDDRRURRRD"
+    },
+    "stuck": {
+      "route": "RR"
+    }
+  },
+  "rating": {
+    "quality": {
+      "metric": "extraSteps",
+      "good": 4,
+      "excellent": 0
+    },
+    "cost": {
+      "metric": "bumps",
+      "good": 2,
+      "excellent": 0
+    }
+  },
+  "ratingNames": {
+    "quality": "路线",
+    "cost": "碰撞"
+  },
+  "contract": [
+    {
+      "name": "最短的路线：16 步，两项都是优秀",
+      "plan": "shortest",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "quality": "excellent",
+          "cost": "excellent"
+        }
+      },
+      "expectMetric": {
+        "steps": {
+          "min": 16,
+          "max": 16
+        }
+      }
+    },
+    {
+      "name": "绕了一点路也能送到，路线评级降一档",
+      "plan": "wander",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "quality": "good"
+        }
+      },
+      "expectMetric": {
+        "extraSteps": {
+          "min": 1,
+          "max": 4
+        }
+      }
+    },
+    {
+      "name": "撞了两次：送到了，碰撞评级降一档",
+      "plan": "bumpy",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "quality": "excellent",
+          "cost": "good"
+        }
+      },
+      "expectMetric": {
+        "bumps": {
+          "min": 2,
+          "max": 2
+        }
+      }
+    },
+    {
+      "name": "没开到装配线不算完成",
+      "plan": "stuck",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "arrive"
+        ]
+      }
+    }
+  ]
+}

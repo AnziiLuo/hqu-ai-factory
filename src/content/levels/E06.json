@@ -1,0 +1,639 @@
+{
+  "id": "E06",
+  "version": 2,
+  "kind": "energy",
+  "workshop": "energy",
+  "title": "一次大失误",
+  "intro": [
+    "上周有一个班次设备卡滞，功率比平时高出一大截，当场跳闸停产。预估器是一键校准的，校准时把这个班次也算进去了。值班记录上没写是哪一个班次。",
+    "在图上的点或者图下面的开关上点一下，就把这个班次放到一边，校准时不算它；再点一下放回来。最多放 2 个。",
+    "结果里有两种偏差的算法：平均偏差，和均方根偏差（偏差先平方、取平均、再开方）。看看放对了、放错了，线和这两个数各怎么变。"
+  ],
+  "order": [
+    "找出该放到一边的班次（最多 2 个），重新校准。",
+    "下周 12 个班次，平均偏差不超过 13 千瓦。"
+  ],
+  "hints": [
+    "在图上找离线最远的点，点它（或者点它下面的开关）把它放到一边，看线怎么动：放错了，线还是歪着，偏差降不下来；放对了，线明显落回点里。",
+    "放到一边之后，看板上多出“含、不含你放到一边的班次”两行：平均偏差和均方根偏差，哪一个被这个班次拉高得更多？一键校准要让偏差的平方和最小，一个差了一百多千瓦的班次，平方之后顶得上几百个正常的班次，线会被它拽过去。",
+    "把负载最高的那个班次（第 1 只开关，周一早班）放到一边，别的都放回来，再送检。"
+  ],
+  "debrief": [
+    "偏差先平方、再平均、再开方，叫“均方根偏差”（RMSE）。平方会把大的偏差放得更大，所以一次大失误对 RMSE 的影响远大于对 MAE 的影响。",
+    "明显不合常规的记录叫“异常值”。最小二乘用的是平方，所以特别容易被异常值带偏。去掉之前要先弄清原因：周一早班那一班是设备卡滞，不是正常用电，所以不该拿来校准。只是离线稍远一点的正常班次不该去掉——你也看到了，去掉它偏差降不下来。",
+    "该看 MAE 还是 RMSE，取决于你怕什么：怕偶尔一次大错，看 RMSE；只关心平常差多少，看 MAE。",
+    "订少了跳闸停产，订多了只是多付电费：两个方向的错，代价差得很远，这叫“不对称代价”。这时不该瞄着“偏差最小”，而要故意往代价小的那一边偏——加“安全余量”。",
+    "余量加多少，是拿多付的电费换不停产。它是一个要权衡的决定，不是算出来的唯一答案。"
+  ],
+  "terms": [
+    "rmse",
+    "outlier",
+    "asymmetric-cost",
+    "safety-margin"
+  ],
+  "tags": [
+    "regression",
+    "metrics",
+    "cost"
+  ],
+  "labs": [
+    "线性回归与梯度下降"
+  ],
+  "mode": "clean",
+  "data": {
+    "train": [
+      {
+        "id": "a01",
+        "name": "周一早班",
+        "x": {
+          "load": 96,
+          "speed": 1500,
+          "temp": 31.7,
+          "crew": 4
+        },
+        "power": 565,
+        "tags": [
+          "outlier"
+        ]
+      },
+      {
+        "id": "a02",
+        "name": "周一中班",
+        "x": {
+          "load": 84,
+          "speed": 1500,
+          "temp": 21.3,
+          "crew": 3
+        },
+        "power": 353
+      },
+      {
+        "id": "a03",
+        "name": "周一夜班",
+        "x": {
+          "load": 62,
+          "speed": 1500,
+          "temp": 22.2,
+          "crew": 3
+        },
+        "power": 296
+      },
+      {
+        "id": "a04",
+        "name": "周二早班",
+        "x": {
+          "load": 86,
+          "speed": 1500,
+          "temp": 27.2,
+          "crew": 1
+        },
+        "power": 350
+      },
+      {
+        "id": "a05",
+        "name": "周二中班",
+        "x": {
+          "load": 79,
+          "speed": 1500,
+          "temp": 29.5,
+          "crew": 3
+        },
+        "power": 338
+      },
+      {
+        "id": "a06",
+        "name": "周二夜班",
+        "x": {
+          "load": 37,
+          "speed": 1500,
+          "temp": 24.7,
+          "crew": 2
+        },
+        "power": 238
+      },
+      {
+        "id": "a07",
+        "name": "周三早班",
+        "x": {
+          "load": 32,
+          "speed": 1500,
+          "temp": 30,
+          "crew": 4
+        },
+        "power": 216
+      },
+      {
+        "id": "a08",
+        "name": "周三中班",
+        "x": {
+          "load": 58,
+          "speed": 1500,
+          "temp": 30.7,
+          "crew": 2
+        },
+        "power": 278
+      },
+      {
+        "id": "a09",
+        "name": "周三夜班",
+        "x": {
+          "load": 54,
+          "speed": 1500,
+          "temp": 29.2,
+          "crew": 2
+        },
+        "power": 284
+      },
+      {
+        "id": "a10",
+        "name": "周四早班",
+        "x": {
+          "load": 72,
+          "speed": 1500,
+          "temp": 19.7,
+          "crew": 2
+        },
+        "power": 317
+      },
+      {
+        "id": "a11",
+        "name": "周四中班",
+        "x": {
+          "load": 91,
+          "speed": 1500,
+          "temp": 27.1,
+          "crew": 1
+        },
+        "power": 361
+      },
+      {
+        "id": "a12",
+        "name": "周四夜班",
+        "x": {
+          "load": 69,
+          "speed": 1500,
+          "temp": 28.6,
+          "crew": 3
+        },
+        "power": 309
+      },
+      {
+        "id": "a13",
+        "name": "周五早班",
+        "x": {
+          "load": 28,
+          "speed": 1500,
+          "temp": 30.6,
+          "crew": 2
+        },
+        "power": 209
+      },
+      {
+        "id": "a14",
+        "name": "周五中班",
+        "x": {
+          "load": 48,
+          "speed": 1500,
+          "temp": 28.5,
+          "crew": 1
+        },
+        "power": 268
+      },
+      {
+        "id": "a15",
+        "name": "周五夜班",
+        "x": {
+          "load": 42,
+          "speed": 1500,
+          "temp": 30.5,
+          "crew": 2
+        },
+        "power": 263
+      },
+      {
+        "id": "a16",
+        "name": "周六早班",
+        "x": {
+          "load": 21,
+          "speed": 1500,
+          "temp": 31.7,
+          "crew": 2
+        },
+        "power": 199
+      }
+    ],
+    "test": [
+      {
+        "id": "b01",
+        "name": "周一早班",
+        "x": {
+          "load": 79,
+          "speed": 1500,
+          "temp": 25.2,
+          "crew": 4
+        },
+        "power": 348
+      },
+      {
+        "id": "b02",
+        "name": "周一中班",
+        "x": {
+          "load": 22,
+          "speed": 1500,
+          "temp": 21.1,
+          "crew": 3
+        },
+        "power": 209
+      },
+      {
+        "id": "b03",
+        "name": "周一夜班",
+        "x": {
+          "load": 73,
+          "speed": 1500,
+          "temp": 20.6,
+          "crew": 4
+        },
+        "power": 317
+      },
+      {
+        "id": "b04",
+        "name": "周二早班",
+        "x": {
+          "load": 48,
+          "speed": 1500,
+          "temp": 28.3,
+          "crew": 4
+        },
+        "power": 267
+      },
+      {
+        "id": "b05",
+        "name": "周二中班",
+        "x": {
+          "load": 83,
+          "speed": 1500,
+          "temp": 20.6,
+          "crew": 2
+        },
+        "power": 342
+      },
+      {
+        "id": "b06",
+        "name": "周二夜班",
+        "x": {
+          "load": 90,
+          "speed": 1500,
+          "temp": 29.8,
+          "crew": 3
+        },
+        "power": 367
+      },
+      {
+        "id": "b07",
+        "name": "周三早班",
+        "x": {
+          "load": 45,
+          "speed": 1500,
+          "temp": 23.6,
+          "crew": 3
+        },
+        "power": 258
+      },
+      {
+        "id": "b08",
+        "name": "周三中班",
+        "x": {
+          "load": 63,
+          "speed": 1500,
+          "temp": 19.2,
+          "crew": 1
+        },
+        "power": 303
+      },
+      {
+        "id": "b09",
+        "name": "周三夜班",
+        "x": {
+          "load": 98,
+          "speed": 1500,
+          "temp": 27.4,
+          "crew": 2
+        },
+        "power": 371
+      },
+      {
+        "id": "b10",
+        "name": "周四早班",
+        "x": {
+          "load": 55,
+          "speed": 1500,
+          "temp": 21.1,
+          "crew": 3
+        },
+        "power": 284
+      },
+      {
+        "id": "b11",
+        "name": "周四中班",
+        "x": {
+          "load": 39,
+          "speed": 1500,
+          "temp": 21.7,
+          "crew": 3
+        },
+        "power": 247
+      },
+      {
+        "id": "b12",
+        "name": "周四夜班",
+        "x": {
+          "load": 33,
+          "speed": 1500,
+          "temp": 20.1,
+          "crew": 4
+        },
+        "power": 239
+      }
+    ]
+  },
+  "fixedMeters": [
+    "load"
+  ],
+  "maxExclude": 2,
+  "readings": {
+    "load": {
+      "name": "负载",
+      "meter": "负载表",
+      "unit": "%"
+    },
+    "speed": {
+      "name": "转速",
+      "meter": "转速表",
+      "unit": "转/分"
+    },
+    "temp": {
+      "name": "环境温度",
+      "meter": "温度计",
+      "unit": "℃"
+    },
+    "crew": {
+      "name": "班组编号",
+      "meter": "班组牌"
+    }
+  },
+  "batchNames": {
+    "train": "上周的班次",
+    "test": "下周的班次"
+  },
+  "plans": {
+    "keep": {
+      "drop": false
+    },
+    "drop": {
+      "drop": true
+    },
+    "pick-right": {
+      "exclude": [
+        "a01"
+      ]
+    },
+    "pick-wrong": {
+      "exclude": [
+        "a11"
+      ]
+    },
+    "pick-both": {
+      "exclude": [
+        "a01",
+        "a11"
+      ]
+    },
+    "pick-three": {
+      "exclude": [
+        "a01",
+        "a11",
+        "a02"
+      ]
+    },
+    "no-margin": {
+      "drop": true,
+      "margin": 0
+    },
+    "snug": {
+      "drop": true,
+      "margin": 12
+    },
+    "by-history": {
+      "drop": true,
+      "margin": 16
+    },
+    "picked-by-history": {
+      "exclude": [
+        "a01"
+      ],
+      "margin": 16
+    },
+    "fat": {
+      "drop": true,
+      "margin": 60
+    }
+  },
+  "start": {
+    "plan": "keep"
+  },
+  "ratingNames": {
+    "cost": "多订的电"
+  },
+  "pass": [
+    {
+      "type": "maxMae",
+      "value": 13
+    }
+  ],
+  "followUps": [
+    {
+      "id": "margin",
+      "intro": [
+        "线校准好了。可是照着线订，差不多有一半的班次实际功率会比预估高一点——高一点就跳闸。",
+        "跳一次闸，整条线停产半个班；多订 1 千瓦，只是多付一点电费。给预估器加上安全余量：每个班次在预估的基础上再多订一些。"
+      ],
+      "order": [
+        "加安全余量：下周 12 个班次一个也不能跳闸；",
+        "平均每班多订不超过 14.7 千瓦。"
+      ],
+      "hints": [
+        "拖动安全余量，看上周有几个班次跳闸、平均每班多订了多少。",
+        "余量太小还会跳闸；余量太大，多订的电超出要求。你放到一边的那个卡滞的班次不用管它：那不是预估器的错，加多少余量也兜不住。",
+        "把余量加到上周除了放到一边的班次以外都不跳闸为止（16 千瓦），再送检。"
+      ],
+      "sliders": {
+        "margin": {
+          "min": 0,
+          "max": 60,
+          "step": 2
+        }
+      },
+      "pass": [
+        {
+          "type": "maxTrips",
+          "value": 0
+        },
+        {
+          "type": "maxAvgWaste",
+          "value": 14.7
+        }
+      ],
+      "start": {
+        "plan": "no-margin"
+      }
+    }
+  ],
+  "rating": {
+    "cost": {
+      "metric": "avgWaste",
+      "good": 12.7,
+      "excellent": 10.7
+    }
+  },
+  "contract": [
+    {
+      "name": "带着异常班次校准：下周的偏差太大",
+      "plan": "keep",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxMae"
+        ]
+      }
+    },
+    {
+      "name": "不带异常班次校准：通过",
+      "plan": "drop",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "自己把异常班次放到一边：通过",
+      "plan": "pick-right",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "自己放对了，和按标记去掉异常班次结果一样",
+      "compare": {
+        "a": "pick-right",
+        "b": "drop",
+        "metric": "mae",
+        "aMinusB": {
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "放错了：放到一边的是一个正常班次，过不了",
+      "plan": "pick-wrong",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxMae"
+        ]
+      }
+    },
+    {
+      "name": "放错了一个正常班次，偏差降不下来：下周的平均偏差比放对了至少大 3 千瓦",
+      "compare": {
+        "a": "pick-wrong",
+        "b": "pick-right",
+        "metric": "mae",
+        "aMinusB": {
+          "min": 3
+        }
+      }
+    },
+    {
+      "name": "异常班次和一个正常班次都放到一边：也能过",
+      "plan": "pick-both",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "放到一边的超过 2 个，不能运行",
+      "plan": "pick-three",
+      "expect": {
+        "halted": true,
+        "issues": [
+          "tooManyExcluded"
+        ]
+      }
+    },
+    {
+      "name": "带着异常班次，上周的均方根偏差比平均偏差大 10 千瓦以上",
+      "plan": "keep",
+      "expectMetric": {
+        "trainRmse": {
+          "min": 35.629999999999995
+        }
+      }
+    },
+    {
+      "name": "余量：一点余量都不加，下周有班次跳闸",
+      "task": "margin",
+      "plan": "no-margin",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxTrips"
+        ]
+      }
+    },
+    {
+      "name": "余量：加到刚好够，通过，多订的电评为优秀",
+      "task": "margin",
+      "plan": "snug",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "cost": "excellent"
+        }
+      }
+    },
+    {
+      "name": "余量：照着上周调到不跳闸（第三层提示），下周也通过",
+      "task": "margin",
+      "plan": "by-history",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "余量：沿用自己放到一边的选择，照着上周调到不跳闸，下周也通过",
+      "task": "margin",
+      "plan": "picked-by-history",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "余量：加到 60 千瓦，不跳闸，但多订得太多",
+      "task": "margin",
+      "plan": "fat",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxAvgWaste"
+        ]
+      },
+      "expectMetric": {
+        "trips": {
+          "max": 0
+        }
+      }
+    }
+  ],
+  "seed": 5
+}

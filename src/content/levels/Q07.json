@@ -1,0 +1,370 @@
+{
+  "id": "Q07",
+  "version": 1,
+  "kind": "line",
+  "workshop": "quality",
+  "title": "只能送检三次",
+  "intro": [
+    "预算被砍了，客户也定了新规矩。"
+  ],
+  "order": [
+    "传感器预算降到 9，现在的生产线超支了。",
+    "每个验收批只能送检 3 次。3 次都没通过，就换一批重新验收，并记一次交付延期。",
+    "验收批 80 件，最多判错 10 件。"
+  ],
+  "scoring": {
+    "kind": "classification",
+    "positive": "缺陷",
+    "negative": "合格"
+  },
+  "palette": [
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "cost": 5
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "round"
+      },
+      "cost": 4
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "rough"
+      },
+      "cost": 2
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "weight"
+      },
+      "cost": 2
+    },
+    {
+      "type": "learner",
+      "max": 1
+    },
+    {
+      "type": "gate",
+      "max": 1
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "ship"
+      }
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "scrap"
+      }
+    }
+  ],
+  "limits": {
+    "maxElementCost": 9,
+    "requires": [
+      "learner"
+    ]
+  },
+  "data": {
+    "train": "quality-big#night",
+    "val": "quality-big#val",
+    "test": [
+      "quality-big#test1",
+      "quality-big#test2",
+      "quality-big#test3"
+    ],
+    "testAttempts": 3,
+    "unreliableLabels": true,
+    "names": {
+      "train": "试产批（夜班记录）"
+    }
+  },
+  "charts": [
+    "depthCurve"
+  ],
+  "start": {
+    "preset": "night-d8"
+  },
+  "pass": [
+    {
+      "type": "maxErrors",
+      "value": 10
+    }
+  ],
+  "bet": {
+    "metric": "errors",
+    "ranges": [
+      [
+        0,
+        5
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        11,
+        null
+      ]
+    ]
+  },
+  "extensions": [
+    "q07.cherryPick"
+  ],
+  "lines": {
+    "night-d8": {
+      "id": "n8",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n7",
+          "type": "sensor",
+          "params": {
+            "reading": "round"
+          },
+          "out": {
+            "next": {
+              "id": "n6",
+              "type": "sensor",
+              "params": {
+                "reading": "rough"
+              },
+              "out": {
+                "next": {
+                  "id": "n5",
+                  "type": "sensor",
+                  "params": {
+                    "reading": "weight"
+                  },
+                  "out": {
+                    "next": {
+                      "id": "n4",
+                      "type": "learner",
+                      "params": {
+                        "algo": "tree",
+                        "maxDepth": 8,
+                        "model": null
+                      },
+                      "out": {
+                        "next": {
+                          "id": "n3",
+                          "type": "gate",
+                          "params": {
+                            "reading": "pred",
+                            "op": "=",
+                            "threshold": 1
+                          },
+                          "out": {
+                            "yes": {
+                              "id": "n1",
+                              "type": "bin",
+                              "params": {
+                                "sink": "scrap"
+                              },
+                              "out": {}
+                            },
+                            "no": {
+                              "id": "n2",
+                              "type": "bin",
+                              "params": {
+                                "sink": "ship"
+                              },
+                              "out": {}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "night-two-d2": {
+      "id": "n6",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n5",
+          "type": "sensor",
+          "params": {
+            "reading": "round"
+          },
+          "out": {
+            "next": {
+              "id": "n4",
+              "type": "learner",
+              "params": {
+                "algo": "tree",
+                "maxDepth": 2,
+                "model": null
+              },
+              "out": {
+                "next": {
+                  "id": "n3",
+                  "type": "gate",
+                  "params": {
+                    "reading": "pred",
+                    "op": "=",
+                    "threshold": 1
+                  },
+                  "out": {
+                    "yes": {
+                      "id": "n1",
+                      "type": "bin",
+                      "params": {
+                        "sink": "scrap"
+                      },
+                      "out": {}
+                    },
+                    "no": {
+                      "id": "n2",
+                      "type": "bin",
+                      "params": {
+                        "sink": "ship"
+                      },
+                      "out": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "night-two-d8": {
+      "id": "n6",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n5",
+          "type": "sensor",
+          "params": {
+            "reading": "round"
+          },
+          "out": {
+            "next": {
+              "id": "n4",
+              "type": "learner",
+              "params": {
+                "algo": "tree",
+                "maxDepth": 8,
+                "model": null
+              },
+              "out": {
+                "next": {
+                  "id": "n3",
+                  "type": "gate",
+                  "params": {
+                    "reading": "pred",
+                    "op": "=",
+                    "threshold": 1
+                  },
+                  "out": {
+                    "yes": {
+                      "id": "n1",
+                      "type": "bin",
+                      "params": {
+                        "sink": "scrap"
+                      },
+                      "out": {}
+                    },
+                    "no": {
+                      "id": "n2",
+                      "type": "bin",
+                      "params": {
+                        "sink": "ship"
+                      },
+                      "out": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "hints": [
+    "先拆掉对判断没有帮助的传感器，把成本降到 9 以内。",
+    "送检之前，在抽检批上把方案调好。抽检批可以无限次运行，验收批不行。",
+    "只留裂纹仪和圆度仪，选抽检批上错得最少的精细度，再送检。"
+  ],
+  "debrief": [
+    "验收批相当于“测试集”：它只用来回答“这个方案到底行不行”。",
+    "如果反复送检、挑最好的一次，挑出来的方案只是碰巧适合这一批。验收批的信息漏进了方案里，这叫“数据泄漏”。",
+    "所以调整方案用抽检批，验收批只在最后用。"
+  ],
+  "terms": [
+    "test-set",
+    "leakage"
+  ],
+  "tags": [
+    "evaluation"
+  ],
+  "contract": [
+    {
+      "name": "起始生产线超出预算，无法运行",
+      "line": "night-d8",
+      "on": "val",
+      "expect": {
+        "halted": true,
+        "issues": [
+          "overCost"
+        ]
+      }
+    },
+    {
+      "name": "只留裂纹仪和圆度仪、精细度为 2 时验收达标",
+      "line": "night-two-d2",
+      "fit": true,
+      "on": "test",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "只留裂纹仪和圆度仪、精细度最高时在第一个验收批上不达标",
+      "line": "night-two-d8",
+      "fit": true,
+      "on": "test1",
+      "expect": {
+        "pass": false
+      }
+    }
+  ],
+  "rating": {
+    "quality": {
+      "metric": "errors",
+      "good": 9,
+      "excellent": 5
+    },
+    "simplicity": {
+      "metric": "elementCount",
+      "good": 11,
+      "excellent": 7
+    }
+  }
+}

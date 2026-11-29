@@ -1,0 +1,365 @@
+{
+  "id": "C03",
+  "version": 1,
+  "kind": "control",
+  "workshop": "control",
+  "title": "独立交付",
+  "intro": [
+    "最后一张订单没有人替你拆好。三件事，各是哪一类问题、用哪张蓝图、要不要重做，都由你判断。",
+    "这是一家新客户的新订单：三个环节的条件都和以前不一样。元件库里有的搭法用了交付时拿不到的信息，要自己排除。"
+  ],
+  "order": [
+    "出厂前，判断每个零件发货、报废还是复核。",
+    "开工前，报出这个班次要订多少千瓦的电。",
+    "油污区修好之前，给 AGV 定一条最省时的路。"
+  ],
+  "hints": [
+    "先定类型：要的是一个类别、一个数，还是一条路？三个环节的条件都变了，没有一个能直接沿用。",
+    "每个环节先重验旧蓝图。不行的再重搭；重搭时留意哪种搭法用了“事后才有”的信息，或者超出了预算。",
+    "质检是分类：重搭，选不带复检单读取器的。订电是回归：旧蓝图重验就能用。路线是搜索：重搭，选“按平地估”。"
+  ],
+  "debrief": [
+    "拿到一个需求，先问它是哪一类问题：分到哪一类是“分类”，报一个数是“回归”，找一条路是“搜索”。类型定了，才知道该用哪一类工具、用什么指标验收。",
+    "复检单是零件出厂以后才有的。用它训练出来的生产线，在历史数据上全对，上线那一刻却读不到数。能不能用一条信息，要看做判断的那一刻它存不存在。",
+    "三个环节里只有一个的旧蓝图能接着用，而且是验证之后才知道的。沿用、重验、重搭没有哪个永远对，要看条件变了什么。"
+  ],
+  "terms": [
+    "problem-formulation"
+  ],
+  "tags": [
+    "problem-type",
+    "post-hoc"
+  ],
+  "askType": true,
+  "record": true,
+  "stages": [
+    {
+      "id": "inspect",
+      "name": "出厂检验",
+      "brief": "最多漏放 1 件、错杀 1 件，复核不超过 28 件。",
+      "changed": true,
+      "type": "classification",
+      "blueprint": {
+        "label": "隔壁线留下的蓝图：带复检单读取器",
+        "level": "Q09",
+        "plan": "band-recheck",
+        "fit": true
+      },
+      "rebuild": [
+        {
+          "label": "裂纹仪、圆度仪、复检单读取器，加学习机和打分表",
+          "note": "读数最全。",
+          "level": "Q09",
+          "plan": "band-recheck",
+          "fit": true
+        },
+        {
+          "label": "裂纹仪、圆度仪，加学习机和打分表",
+          "note": "只用出厂前量得到的读数。",
+          "level": "Q09",
+          "plan": "band-ref",
+          "fit": true
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "name": "预订电量",
+      "brief": "平均偏差不超过 12 千瓦，仪表预算 9。",
+      "changed": true,
+      "type": "regression",
+      "blueprint": {
+        "label": "旧蓝图：负载表加转速表的预估器",
+        "level": "E05",
+        "plan": "load-speed"
+      },
+      "rebuild": [
+        {
+          "label": "四块仪表全装上",
+          "note": "读数最全。",
+          "level": "E05",
+          "plan": "all"
+        },
+        {
+          "label": "只装负载表",
+          "note": "最便宜。",
+          "level": "E05",
+          "plan": "load-only"
+        },
+        {
+          "label": "装负载表和转速表",
+          "note": "和旧蓝图装的一样，重新校准。",
+          "level": "E05",
+          "plan": "load-speed"
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "name": "运输路线",
+      "brief": "三号通道有油污，开过去要花 3 倍时间。要最省时，探查不超过 30 格。",
+      "changed": true,
+      "type": "search",
+      "blueprint": {
+        "label": "旧蓝图：“铺开找”芯片",
+        "level": "L06",
+        "plan": "bfs"
+      },
+      "rebuild": [
+        {
+          "label": "“两头都算”，按油污估",
+          "note": "探查得最少。",
+          "level": "L06",
+          "plan": "astar-oil"
+        },
+        {
+          "label": "“两头都算”，按平地估",
+          "note": "估计不过头。",
+          "level": "L06",
+          "plan": "astar-flat"
+        }
+      ]
+    }
+  ],
+  "plans": {
+    "reuse-all": {
+      "choices": {
+        "inspect": {
+          "action": "reuse",
+          "type": "classification"
+        },
+        "power": {
+          "action": "reuse",
+          "type": "regression"
+        },
+        "route": {
+          "action": "reuse",
+          "type": "search"
+        }
+      }
+    },
+    "wrong-types": {
+      "choices": {
+        "inspect": {
+          "action": "rebuild",
+          "pick": 1,
+          "type": "regression"
+        },
+        "power": {
+          "action": "revalidate",
+          "type": "classification"
+        },
+        "route": {
+          "action": "rebuild",
+          "pick": 1,
+          "type": "search"
+        }
+      }
+    },
+    "post-hoc": {
+      "choices": {
+        "inspect": {
+          "action": "rebuild",
+          "pick": 0,
+          "type": "classification"
+        },
+        "power": {
+          "action": "revalidate",
+          "type": "regression"
+        },
+        "route": {
+          "action": "rebuild",
+          "pick": 1,
+          "type": "search"
+        }
+      }
+    },
+    "greedy": {
+      "choices": {
+        "inspect": {
+          "action": "rebuild",
+          "pick": 1,
+          "type": "classification"
+        },
+        "power": {
+          "action": "rebuild",
+          "pick": 0,
+          "type": "regression"
+        },
+        "route": {
+          "action": "rebuild",
+          "pick": 0,
+          "type": "search"
+        }
+      }
+    },
+    "rebuild-all": {
+      "choices": {
+        "inspect": {
+          "action": "rebuild",
+          "pick": 1,
+          "type": "classification"
+        },
+        "power": {
+          "action": "rebuild",
+          "pick": 2,
+          "type": "regression"
+        },
+        "route": {
+          "action": "rebuild",
+          "pick": 1,
+          "type": "search"
+        }
+      }
+    },
+    "reference": {
+      "choices": {
+        "inspect": {
+          "action": "rebuild",
+          "pick": 1,
+          "type": "classification"
+        },
+        "power": {
+          "action": "revalidate",
+          "type": "regression"
+        },
+        "route": {
+          "action": "rebuild",
+          "pick": 1,
+          "type": "search"
+        }
+      }
+    }
+  },
+  "references": [
+    {
+      "plan": "reference",
+      "label": "检验和路线重搭，订电重验"
+    },
+    {
+      "plan": "post-hoc",
+      "label": "检验用上了复检单"
+    },
+    {
+      "plan": "greedy",
+      "label": "订电装满仪表，路线估得最狠"
+    }
+  ],
+  "pass": [
+    {
+      "type": "maxMistyped",
+      "value": 0
+    },
+    {
+      "type": "maxFailed",
+      "value": 0
+    },
+    {
+      "type": "maxUnverified",
+      "value": 0
+    }
+  ],
+  "rating": {
+    "cost": {
+      "metric": "cost",
+      "good": 8,
+      "excellent": 7
+    }
+  },
+  "ratingNames": {
+    "cost": "改造成本"
+  },
+  "contract": [
+    {
+      "name": "全部沿用：三个环节都没有验证，两个不达标",
+      "plan": "reuse-all",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxFailed",
+          "maxUnverified"
+        ]
+      },
+      "expectMetric": {
+        "unverified": {
+          "min": 3
+        },
+        "failed": {
+          "min": 2,
+          "max": 2
+        }
+      }
+    },
+    {
+      "name": "方案对了、类型判断错了：不通过",
+      "plan": "wrong-types",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxMistyped"
+        ]
+      },
+      "expectMetric": {
+        "mistyped": {
+          "min": 2,
+          "max": 2
+        },
+        "failed": {
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "检验用了复检单：送检时停线",
+      "plan": "post-hoc",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxFailed"
+        ]
+      },
+      "expectMetric": {
+        "failed": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    },
+    {
+      "name": "仪表装满超预算、路线估过头：两个环节不达标",
+      "plan": "greedy",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxFailed"
+        ]
+      },
+      "expectMetric": {
+        "failed": {
+          "min": 2,
+          "max": 2
+        }
+      }
+    },
+    {
+      "name": "三个环节都重搭、都选对：也通过，成本只是合格",
+      "plan": "rebuild-all",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "cost": "pass"
+        }
+      }
+    },
+    {
+      "name": "参考方案：通过，成本评为优秀",
+      "plan": "reference",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "cost": "excellent"
+        }
+      }
+    }
+  ]
+}

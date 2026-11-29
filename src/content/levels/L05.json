@@ -1,0 +1,204 @@
+{
+  "id": "L05",
+  "version": 2,
+  "kind": "grid",
+  "workshop": "logistics",
+  "title": "两头都算",
+  "intro": [
+    "前三块芯片拆开看是同一台机器：都有一张待探查名单，区别只在名单里先取谁。",
+    "第四块芯片由你来拼。两个旋钮：名单里先取谁；要是取“分数最小的”，分数怎么算。"
+  ],
+  "order": [
+    "老车间货架多。车载电脑有上限：探查的格子不超过 25 个；",
+    "走的步数也必须是最少的。"
+  ],
+  "hints": [
+    "几种拼法各跑一遍，对照订单上的两项要求。先取“最早进来的”“最晚进来的”，拼出来的就是用过的“铺开找”和“走到黑”。",
+    "分数只算已花的时间：路最短，但探查得太多。只算估计还剩的时间：探查得少，却绕了远路。",
+    "先取“分数最小的”，分数算“两个相加”。看它探查过的格子：朝着终点去，但不会一头扎进死胡同不回头。"
+  ],
+  "debrief": [
+    "你拼出来的“先取分数最小的，分数是已花加估计”，就是 A* 算法，游戏里叫“两头都算”。",
+    "几种芯片是同一个搜索过程，只差一条：名单里先取谁。取最早进来的是“铺开找”，取最晚进来的是“走到黑”，取估计最小的是“直奔目标”。",
+    "只算已经走了多远，稳但慢，在平地上和“铺开找”是一回事；只估还剩多远，快但会上当。两头都算，才能又省计算、又不走远路。",
+    "它的路最短是有条件的：估计不能过头。下一关会看到估计过头时发生什么。"
+  ],
+  "terms": [
+    "astar"
+  ],
+  "tags": [
+    "search",
+    "astar"
+  ],
+  "labs": [
+    "搜索算法与AGV路径规划"
+  ],
+  "map": {
+    "rows": [
+      ".####......",
+      ".#.......#.",
+      ".###.....#.",
+      "S#....###.G",
+      "...........",
+      "...........",
+      "..###......"
+    ]
+  },
+  "mode": "plan",
+  "compose": true,
+  "chips": [
+    {
+      "type": "bfs"
+    },
+    {
+      "type": "dfs"
+    },
+    {
+      "type": "greedy"
+    },
+    {
+      "type": "astar",
+      "heuristics": [
+        "manhattan",
+        "zero"
+      ]
+    }
+  ],
+  "handover": {
+    "after": 8,
+    "picks": 3
+  },
+  "pass": [
+    {
+      "type": "maxExpanded",
+      "value": 25
+    },
+    {
+      "type": "maxExtraSteps",
+      "value": 0
+    }
+  ],
+  "plans": {
+    "bfs": {
+      "chip": {
+        "type": "bfs"
+      }
+    },
+    "dfs": {
+      "chip": {
+        "type": "dfs"
+      }
+    },
+    "greedy": {
+      "chip": {
+        "type": "greedy"
+      }
+    },
+    "astar": {
+      "chip": {
+        "type": "astar"
+      }
+    },
+    "spent": {
+      "chip": {
+        "type": "astar",
+        "heuristic": "zero"
+      }
+    }
+  },
+  "contract": [
+    {
+      "name": "“两头都算”两项都满足",
+      "plan": "astar",
+      "expect": {
+        "pass": true
+      },
+      "expectMetric": {
+        "expanded": {
+          "max": 20
+        }
+      }
+    },
+    {
+      "name": "“铺开找”路最短，但探查得太多",
+      "plan": "bfs",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxExpanded"
+        ]
+      },
+      "expectMetric": {
+        "extraSteps": {
+          "max": 0
+        },
+        "expanded": {
+          "min": 40
+        }
+      }
+    },
+    {
+      "name": "“走到黑”绕了远路",
+      "plan": "dfs",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxExtraSteps"
+        ]
+      },
+      "expectMetric": {
+        "extraSteps": {
+          "min": 4
+        }
+      }
+    },
+    {
+      "name": "“直奔目标”探查得少，但绕了远路",
+      "plan": "greedy",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxExtraSteps"
+        ]
+      },
+      "expectMetric": {
+        "extraSteps": {
+          "min": 4
+        },
+        "expanded": {
+          "max": 25
+        }
+      }
+    },
+    {
+      "name": "只看已花的时间：路最短，但探查得太多",
+      "plan": "spent",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxExpanded"
+        ]
+      },
+      "expectMetric": {
+        "extraSteps": {
+          "max": 0
+        },
+        "expanded": {
+          "min": 40
+        }
+      }
+    },
+    {
+      "name": "只看已花的时间，在平地上和“铺开找”探查得一样多",
+      "compare": {
+        "a": "spent",
+        "b": "bfs",
+        "metric": "expanded",
+        "aMinusB": {
+          "min": 0,
+          "max": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "id": "L03",
+  "version": 2,
+  "kind": "grid",
+  "workshop": "logistics",
+  "title": "一条道走到黑",
+  "intro": [
+    "第二块芯片叫“走到黑”：认准一个方向一直走，走不通了才退回上一个路口换方向。",
+    "它试方向的顺序固定是上、右、下、左。"
+  ],
+  "order": [
+    "急件。车载电脑快没电了，算不了太多：",
+    "探查的格子不超过 20 个，送到就行。"
+  ],
+  "hints": [
+    "两种芯片各跑一遍，看“探查格数”。",
+    "“铺开找”要把近处的格子全看一遍；“走到黑”只沿着一条路往前。",
+    "选“走到黑”，再送检。"
+  ],
+  "debrief": [
+    "“走到黑”是“深度优先搜索”：一条路走到底，走不通再退回。它把没试过的路口记成一摞，后记的先取，这叫“栈”。",
+    "“探查了多少格”和“路有多长”是两回事：前者是找路时花的计算，后者是 AGV 真正要走的距离。",
+    "这张地图上“走到黑”探查得少，是因为它先试的方向碰巧通到了装配线。最后一张订单里你只堵了一两格，它就把整个车间转了一遍。",
+    "想知道一个算法靠不靠得住，就去找能让它吃亏的情况。这叫“构造反例”。"
+  ],
+  "terms": [
+    "dfs",
+    "stack",
+    "expanded"
+  ],
+  "tags": [
+    "search",
+    "dfs"
+  ],
+  "labs": [
+    "搜索算法与AGV路径规划"
+  ],
+  "map": {
+    "rows": [
+      ".........",
+      ".##.###..",
+      ".#.....#.",
+      "S..#.#..G",
+      ".#.....#.",
+      ".##.###..",
+      "........."
+    ]
+  },
+  "mode": "plan",
+  "chips": [
+    {
+      "type": "bfs"
+    },
+    {
+      "type": "dfs"
+    }
+  ],
+  "handover": {
+    "after": 4,
+    "picks": 3
+  },
+  "pass": [
+    {
+      "type": "maxExpanded",
+      "value": 20
+    }
+  ],
+  "followUps": [
+    {
+      "id": "short",
+      "intro": [
+        "急件送到了。看一眼它走的路：绕了车间大半圈。"
+      ],
+      "order": [
+        "这一趟运的是精密轴承，多颠一步都心疼：",
+        "走的步数必须是最少的。"
+      ],
+      "hints": [
+        "看“步数”，再和“最少步数”比。",
+        "“走到黑”找到的是它碰上的第一条路，不一定最短。",
+        "选“铺开找”，再送检。"
+      ],
+      "pass": [
+        {
+          "type": "maxExtraSteps",
+          "value": 0
+        }
+      ],
+      "start": {
+        "plan": "dfs"
+      }
+    },
+    {
+      "id": "snare",
+      "intro": [
+        "急件那一单，“走到黑”只探查了 15 格。那是这张地图碰巧顺了它的意。",
+        "现在换你给它出题：点地面上的空格可以摆一个障碍，再点一下拿走。路不能堵死，货还得送到。"
+      ],
+      "order": [
+        "摆不超过 4 个障碍，",
+        "让“走到黑”探查的格子不少于 30 个。"
+      ],
+      "hints": [
+        "先不摆障碍跑一遍，看它是沿着哪条路走到装配线的。",
+        "在它快到装配线的地方堵一下。它不会掉头另找近路，只会一格一格退回去，把路过的岔口挨个试一遍。",
+        "在装配线的上面和左面各摆一个障碍：第 3 行第 9 列，第 4 行第 8 列。"
+      ],
+      "chips": [
+        {
+          "type": "dfs"
+        }
+      ],
+      "maxWalls": 4,
+      "handover": null,
+      "pass": [
+        {
+          "type": "minExpanded",
+          "value": 30
+        }
+      ]
+    }
+  ],
+  "plans": {
+    "bfs": {
+      "chip": {
+        "type": "bfs"
+      }
+    },
+    "dfs": {
+      "chip": {
+        "type": "dfs"
+      }
+    },
+    "one-wall": {
+      "chip": {
+        "type": "dfs"
+      },
+      "walls": [
+        26
+      ]
+    },
+    "two": {
+      "chip": {
+        "type": "dfs"
+      },
+      "walls": [
+        26,
+        34
+      ]
+    },
+    "three": {
+      "chip": {
+        "type": "dfs"
+      },
+      "walls": [
+        26,
+        34,
+        39
+      ]
+    },
+    "too-many": {
+      "chip": {
+        "type": "dfs"
+      },
+      "walls": [
+        26,
+        34,
+        39,
+        0,
+        8
+      ]
+    },
+    "sealed": {
+      "chip": {
+        "type": "dfs"
+      },
+      "walls": [
+        26,
+        34,
+        44
+      ]
+    }
+  },
+  "rating": {
+    "simplicity": {
+      "metric": "walls",
+      "good": 3,
+      "excellent": 2
+    }
+  },
+  "ratingNames": {
+    "simplicity": "障碍数"
+  },
+  "contract": [
+    {
+      "name": "“走到黑”探查得少，急件能送",
+      "plan": "dfs",
+      "expect": {
+        "pass": true
+      },
+      "expectMetric": {
+        "expanded": {
+          "max": 20
+        }
+      }
+    },
+    {
+      "name": "“铺开找”探查得太多",
+      "plan": "bfs",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxExpanded"
+        ]
+      }
+    },
+    {
+      "name": "“铺开找”比“走到黑”至少多探查 15 格",
+      "compare": {
+        "a": "bfs",
+        "b": "dfs",
+        "metric": "expanded",
+        "aMinusB": {
+          "min": 15
+        }
+      }
+    },
+    {
+      "name": "“走到黑”绕了远路，至少多走 4 步",
+      "task": "short",
+      "plan": "dfs",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxExtraSteps"
+        ]
+      },
+      "expectMetric": {
+        "extraSteps": {
+          "min": 4
+        }
+      }
+    },
+    {
+      "name": "“铺开找”的路步数最少",
+      "task": "short",
+      "plan": "bfs",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "不摆障碍难不住它：只探查 15 格",
+      "task": "snare",
+      "plan": "dfs",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "minExpanded"
+        ]
+      },
+      "expectMetric": {
+        "expanded": {
+          "max": 15
+        }
+      }
+    },
+    {
+      "name": "只在装配线上面堵一格还不够",
+      "task": "snare",
+      "plan": "one-wall",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "minExpanded"
+        ]
+      }
+    },
+    {
+      "name": "两个障碍就够：上面、左面各堵一格，它退回去把车间转了一遍",
+      "task": "snare",
+      "plan": "two",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "simplicity": "excellent"
+        }
+      },
+      "expectMetric": {
+        "expanded": {
+          "min": 35,
+          "max": 35
+        }
+      }
+    },
+    {
+      "name": "三个障碍可以让它探查 43 格",
+      "task": "snare",
+      "plan": "three",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "simplicity": "good"
+        }
+      },
+      "expectMetric": {
+        "expanded": {
+          "min": 43
+        }
+      }
+    },
+    {
+      "name": "障碍超过 4 个不能运行",
+      "task": "snare",
+      "plan": "too-many",
+      "expect": {
+        "halted": true,
+        "issues": [
+          "tooManyWalls"
+        ]
+      }
+    },
+    {
+      "name": "把装配线围死不算难住它",
+      "task": "snare",
+      "plan": "sealed",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "arrive"
+        ]
+      }
+    }
+  ]
+}

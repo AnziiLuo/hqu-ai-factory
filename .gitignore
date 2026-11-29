@@ -1,0 +1,25 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+dist-single/
+dist-teacher/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.swp
+.claude/
+
+# Private local backups and recordings (never commit)
+_private_backup/
+*.mp4
+*.mov
+*.mkv

@@ -1,0 +1,233 @@
+{
+  "id": "C01",
+  "version": 1,
+  "kind": "control",
+  "workshop": "control",
+  "title": "换产品",
+  "intro": [
+    "控制中心接的是综合订单：一张订单牵涉好几个车间。每个车间都有一张以前验收过的蓝图。",
+    "对每个环节，你有三种做法：直接沿用旧蓝图；先用新数据把它重验一遍；或者从元件库重搭。越往后越贵。",
+    "规矩只有一条：订单让哪个环节的条件变了，那个环节的旧蓝图就不能不经验证直接沿用。条件没变的，沿用就行。"
+  ],
+  "order": [
+    "新型号轴承投产：毛坯换了一家供应商，托盘也统一换了。",
+    "用电和厂内运输路线都和原来一样。",
+    "每个环节都要达标；条件变了的环节不能不经验证就沿用。"
+  ],
+  "hints": [
+    "先读订单：三个环节里，哪一个的输入变了？没变的环节直接沿用，不用花钱。",
+    "质检线的零件换了来源。先选“用新数据重验”，当场看旧蓝图在新零件上的结果。",
+    "质检线旧蓝图靠托盘颜色判断，新托盘上不灵了：选“从元件库重搭”。能源站和物流区直接沿用。"
+  ],
+  "debrief": [
+    "一张蓝图验收通过，说的是“在当时那样的数据上通过”。数据的来源变了，这个结论就要重新验证。",
+    "质检线的旧蓝图学到的是“灰托盘就是坏件”。换了托盘，这条规律不存在了。这种情况叫“分布变化”。",
+    "没有变的环节不用动。分清哪些要重验、哪些可以沿用，本身就是工程判断：全部重搭最保险，也最贵。"
+  ],
+  "terms": [
+    "distribution-shift",
+    "revalidation"
+  ],
+  "tags": [
+    "reuse",
+    "distribution-shift"
+  ],
+  "stages": [
+    {
+      "id": "quality",
+      "name": "质检线",
+      "brief": "毛坯换了供应商，托盘统一换成了新的。",
+      "changed": true,
+      "type": "classification",
+      "blueprint": {
+        "label": "旧蓝图：三种传感器加学习机",
+        "level": "Q05",
+        "plan": "learner-all",
+        "fit": true
+      },
+      "rebuild": [
+        {
+          "label": "只装裂纹仪和圆度仪，重新训练",
+          "level": "Q05",
+          "plan": "learner-two",
+          "fit": true
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "能源站",
+      "brief": "设备和负载范围都没有变。",
+      "changed": false,
+      "type": "regression",
+      "blueprint": {
+        "label": "旧蓝图：一键校准的预估器",
+        "level": "E03",
+        "plan": "auto"
+      },
+      "rebuild": [
+        {
+          "label": "重新校准一条线",
+          "level": "E03",
+          "plan": "auto"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "物流区",
+      "brief": "仓库到装配线的路没有变。",
+      "changed": false,
+      "type": "search",
+      "blueprint": {
+        "label": "旧蓝图：“两头都算”芯片",
+        "level": "L05",
+        "plan": "astar"
+      },
+      "rebuild": [
+        {
+          "label": "重新选一块芯片",
+          "level": "L05",
+          "plan": "astar"
+        }
+      ]
+    }
+  ],
+  "plans": {
+    "reuse-all": {
+      "choices": {
+        "quality": {
+          "action": "reuse"
+        },
+        "energy": {
+          "action": "reuse"
+        },
+        "logistics": {
+          "action": "reuse"
+        }
+      }
+    },
+    "check-quality": {
+      "choices": {
+        "quality": {
+          "action": "revalidate"
+        },
+        "energy": {
+          "action": "reuse"
+        },
+        "logistics": {
+          "action": "reuse"
+        }
+      }
+    },
+    "reference": {
+      "choices": {
+        "quality": {
+          "action": "rebuild"
+        },
+        "energy": {
+          "action": "reuse"
+        },
+        "logistics": {
+          "action": "reuse"
+        }
+      }
+    },
+    "rebuild-all": {
+      "choices": {
+        "quality": {
+          "action": "rebuild"
+        },
+        "energy": {
+          "action": "rebuild"
+        },
+        "logistics": {
+          "action": "rebuild"
+        }
+      }
+    }
+  },
+  "references": [
+    {
+      "plan": "reference",
+      "label": "只重搭质检线"
+    },
+    {
+      "plan": "rebuild-all",
+      "label": "全部重搭"
+    }
+  ],
+  "pass": [
+    {
+      "type": "maxFailed",
+      "value": 0
+    },
+    {
+      "type": "maxUnverified",
+      "value": 0
+    }
+  ],
+  "rating": {
+    "cost": {
+      "metric": "cost",
+      "good": 5,
+      "excellent": 3
+    }
+  },
+  "ratingNames": {
+    "cost": "改造成本"
+  },
+  "contract": [
+    {
+      "name": "全部沿用：质检线不达标，而且没有验证",
+      "plan": "reuse-all",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxFailed",
+          "maxUnverified"
+        ]
+      }
+    },
+    {
+      "name": "重验质检线：验证过了，但它确实不达标",
+      "plan": "check-quality",
+      "expect": {
+        "pass": false,
+        "violates": [
+          "maxFailed"
+        ]
+      },
+      "expectMetric": {
+        "unverified": {
+          "max": 0
+        }
+      }
+    },
+    {
+      "name": "只重搭质检线：通过，成本评为优秀",
+      "plan": "reference",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "cost": "excellent"
+        }
+      }
+    },
+    {
+      "name": "全部重搭：也通过，但成本只是合格",
+      "plan": "rebuild-all",
+      "expect": {
+        "pass": true,
+        "rating": {
+          "cost": "pass"
+        }
+      },
+      "expectMetric": {
+        "cost": {
+          "min": 9
+        }
+      }
+    }
+  ]
+}

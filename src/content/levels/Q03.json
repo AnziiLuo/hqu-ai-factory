@@ -1,0 +1,274 @@
+{
+  "id": "Q03",
+  "version": 1,
+  "kind": "line",
+  "workshop": "quality",
+  "title": "预算有限",
+  "order": [
+    "新订单的零件还可能有圆度问题。",
+    "传感器要花钱了：本单预算为 9。",
+    "验收批 40 件，最多漏放 4 件、错杀 4 件。"
+  ],
+  "scoring": {
+    "kind": "classification",
+    "positive": "缺陷",
+    "negative": "合格"
+  },
+  "palette": [
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "cost": 5
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "round"
+      },
+      "cost": 4
+    },
+    {
+      "type": "sensor",
+      "params": {
+        "reading": "tray"
+      },
+      "cost": 1
+    },
+    {
+      "type": "gate"
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "ship"
+      }
+    },
+    {
+      "type": "bin",
+      "params": {
+        "sink": "scrap"
+      }
+    }
+  ],
+  "limits": {
+    "maxElements": 4,
+    "maxElementCost": 9
+  },
+  "data": {
+    "train": "quality-old#train",
+    "test": [
+      "quality-old#test1",
+      "quality-old#test2",
+      "quality-old#test3"
+    ],
+    "testAttempts": null
+  },
+  "pass": [
+    {
+      "type": "maxMissed",
+      "value": 4
+    },
+    {
+      "type": "maxFalseAlarm",
+      "value": 4
+    }
+  ],
+  "lines": {
+    "two-gates": {
+      "id": "n7",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n6",
+          "type": "gate",
+          "params": {
+            "reading": "crack",
+            "op": ">",
+            "threshold": 0.8
+          },
+          "out": {
+            "yes": {
+              "id": "n1",
+              "type": "bin",
+              "params": {
+                "sink": "scrap"
+              },
+              "out": {}
+            },
+            "no": {
+              "id": "n5",
+              "type": "sensor",
+              "params": {
+                "reading": "round"
+              },
+              "out": {
+                "next": {
+                  "id": "n4",
+                  "type": "gate",
+                  "params": {
+                    "reading": "round",
+                    "op": ">",
+                    "threshold": 0.05
+                  },
+                  "out": {
+                    "yes": {
+                      "id": "n2",
+                      "type": "bin",
+                      "params": {
+                        "sink": "scrap"
+                      },
+                      "out": {}
+                    },
+                    "no": {
+                      "id": "n3",
+                      "type": "bin",
+                      "params": {
+                        "sink": "ship"
+                      },
+                      "out": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tray-only": {
+      "id": "n4",
+      "type": "sensor",
+      "params": {
+        "reading": "tray"
+      },
+      "out": {
+        "next": {
+          "id": "n3",
+          "type": "gate",
+          "params": {
+            "reading": "tray",
+            "op": "=",
+            "threshold": "灰"
+          },
+          "out": {
+            "yes": {
+              "id": "n1",
+              "type": "bin",
+              "params": {
+                "sink": "scrap"
+              },
+              "out": {}
+            },
+            "no": {
+              "id": "n2",
+              "type": "bin",
+              "params": {
+                "sink": "ship"
+              },
+              "out": {}
+            }
+          }
+        }
+      }
+    },
+    "crack-gate": {
+      "id": "n4",
+      "type": "sensor",
+      "params": {
+        "reading": "crack"
+      },
+      "out": {
+        "next": {
+          "id": "n3",
+          "type": "gate",
+          "params": {
+            "reading": "crack",
+            "op": ">",
+            "threshold": 0.8
+          },
+          "out": {
+            "yes": {
+              "id": "n1",
+              "type": "bin",
+              "params": {
+                "sink": "scrap"
+              },
+              "out": {}
+            },
+            "no": {
+              "id": "n2",
+              "type": "bin",
+              "params": {
+                "sink": "ship"
+              },
+              "out": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  "hints": [
+    "点开退货箱里的零件，看它是在哪一道闸门被放行的。",
+    "只看一个读数，能把两类坏件都拦下来吗？",
+    "在第一道闸门“否”的一边，再装一台传感器和一道闸门。"
+  ],
+  "debrief": [
+    "选哪些读数交给机器，叫“特征选择”。每种读数都有成本，选的时候要看它对判断有没有帮助。",
+    "两道闸门串起来，表达的是“裂纹超标，或者圆度超标，就报废”。"
+  ],
+  "terms": [
+    "feature-selection"
+  ],
+  "tags": [
+    "feature-selection"
+  ],
+  "contract": [
+    {
+      "name": "两道闸门的参考解达标",
+      "line": "two-gates",
+      "on": "test",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "只看托盘颜色在旧批次上也能达标",
+      "line": "tray-only",
+      "on": "test",
+      "expect": {
+        "pass": true
+      }
+    },
+    {
+      "name": "只装裂纹仪的一道闸门不达标",
+      "line": "crack-gate",
+      "on": "test1",
+      "expect": {
+        "pass": false
+      }
+    }
+  ],
+  "rating": {
+    "quality": {
+      "metric": "errors",
+      "good": 4,
+      "excellent": 3
+    },
+    "cost": {
+      "metric": "elementCost",
+      "good": 9,
+      "excellent": 1
+    },
+    "simplicity": {
+      "metric": "elementCount",
+      "good": 4,
+      "excellent": 2
+    }
+  }
+}

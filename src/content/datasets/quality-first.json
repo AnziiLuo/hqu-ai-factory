@@ -1,0 +1,303 @@
+{
+  "id": "quality-first",
+  "generator": {
+    "name": "quality-v1",
+    "seed": 46,
+    "params": {
+      "noise": {
+        "crack": 0.05,
+        "round": 0.004
+      },
+      "oldDefectRate": {
+        "station2": 0.93,
+        "others": 0.04
+      },
+      "newDefectRate": 0.36,
+      "nightLabelErrorRate": 0.15,
+      "sizes": {
+        "train": 120,
+        "test": 40,
+        "arrival": 40,
+        "big": 80,
+        "pools": 3,
+        "sort": 12
+      }
+    }
+  },
+  "readings": {
+    "crack": {
+      "kind": "number",
+      "name": "裂纹长度",
+      "sensor": "裂纹仪",
+      "unit": "mm",
+      "noise": 0.05,
+      "digits": 2
+    },
+    "round": {
+      "kind": "number",
+      "name": "圆度偏差",
+      "sensor": "圆度仪",
+      "unit": "mm",
+      "noise": 0.004,
+      "digits": 3
+    },
+    "rough": {
+      "kind": "number",
+      "name": "表面粗糙度",
+      "sensor": "粗糙度仪",
+      "unit": "μm",
+      "digits": 1
+    },
+    "weight": {
+      "kind": "number",
+      "name": "重量",
+      "sensor": "称重台",
+      "unit": "g",
+      "digits": 1
+    },
+    "tray": {
+      "kind": "category",
+      "name": "托盘颜色",
+      "sensor": "颜色仪",
+      "values": [
+        "灰",
+        "蓝"
+      ]
+    },
+    "station": {
+      "kind": "category",
+      "name": "来源工位",
+      "sensor": "工位读码器",
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "recheck": {
+      "kind": "category",
+      "name": "客户复检单",
+      "sensor": "复检单读取器",
+      "values": [
+        "合格",
+        "缺陷"
+      ],
+      "postHoc": true,
+      "missingNote": "复检单是客户收货以后才出具的。验收批是还没出厂的新零件，查不到复检单。"
+    }
+  },
+  "batches": {
+    "sort": [
+      {
+        "id": "S01",
+        "raw": {
+          "crack": 0.91,
+          "round": 0.015,
+          "rough": 2.1,
+          "weight": 148.6,
+          "tray": "灰",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.905,
+          "round": 0.0171
+        }
+      },
+      {
+        "id": "S02",
+        "raw": {
+          "crack": 0.4,
+          "round": 0.045,
+          "rough": 2.2,
+          "weight": 154.2,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.493,
+          "round": 0.0473
+        }
+      },
+      {
+        "id": "S03",
+        "raw": {
+          "crack": 0.43,
+          "round": 0.012,
+          "rough": 1.6,
+          "weight": 148.1,
+          "tray": "灰",
+          "station": "2",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.458,
+          "round": 0.0142
+        }
+      },
+      {
+        "id": "S04",
+        "raw": {
+          "crack": 0.57,
+          "round": 0.061,
+          "rough": 1,
+          "weight": 151.1,
+          "tray": "灰",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.569,
+          "round": 0.0563
+        }
+      },
+      {
+        "id": "S05",
+        "raw": {
+          "crack": 0.56,
+          "round": 0.019,
+          "rough": 2.5,
+          "weight": 149.8,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.634,
+          "round": 0.0121
+        }
+      },
+      {
+        "id": "S06",
+        "raw": {
+          "crack": 0.45,
+          "round": 0.05,
+          "rough": 3.1,
+          "weight": 151.9,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 0.521,
+          "round": 0.0555
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "S07",
+        "raw": {
+          "crack": 0.55,
+          "round": 0.038,
+          "rough": 1.3,
+          "weight": 152.2,
+          "tray": "灰",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.615,
+          "round": 0.0397
+        }
+      },
+      {
+        "id": "S08",
+        "raw": {
+          "crack": 0.81,
+          "round": 0.046,
+          "rough": 3,
+          "weight": 152.9,
+          "tray": "蓝",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.797,
+          "round": 0.0481
+        },
+        "tags": [
+          "boundary"
+        ]
+      },
+      {
+        "id": "S09",
+        "raw": {
+          "crack": 1.29,
+          "round": 0.046,
+          "rough": 2.7,
+          "weight": 151.7,
+          "tray": "灰",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.269,
+          "round": 0.0448
+        }
+      },
+      {
+        "id": "S10",
+        "raw": {
+          "crack": 1.32,
+          "round": 0.061,
+          "rough": 1.2,
+          "weight": 151,
+          "tray": "灰",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 1,
+        "truth": {
+          "crack": 1.245,
+          "round": 0.056
+        }
+      },
+      {
+        "id": "S11",
+        "raw": {
+          "crack": 0.31,
+          "round": 0.038,
+          "rough": 2.4,
+          "weight": 150.6,
+          "tray": "灰",
+          "station": "1",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.414,
+          "round": 0.0453
+        }
+      },
+      {
+        "id": "S12",
+        "raw": {
+          "crack": 0.26,
+          "round": 0.022,
+          "rough": 2.2,
+          "weight": 151.4,
+          "tray": "蓝",
+          "station": "3",
+          "recheck": null
+        },
+        "label": 0,
+        "truth": {
+          "crack": 0.246,
+          "round": 0.0251
+        }
+      }
+    ]
+  }
+}

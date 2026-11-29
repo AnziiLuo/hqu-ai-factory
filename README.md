@@ -16,6 +16,14 @@
 
 <img src="docs/images/campus.png" alt="华大数智工厂全景" width="900" />
 
+<br />
+
+### 🎬 8 分钟实机试玩演示 & 免安装体验
+
+[![在线试玩演示（抖音）](https://img.shields.io/badge/🎬_在线观看-抖音_8分钟实机试玩-fe2c55?style=for-the-badge)](https://v.douyin.com/mp20L6NknbI/)
+[![高清原片下载](https://img.shields.io/badge/📥_高清原片-GitHub_Release_MP4-24292f?style=for-the-badge)](https://github.com/AnziiLuo/hqu-ai-factory/releases/download/v3.0.0/hqu-ai-factory-demo-8min.mp4)
+[![下载单文件离线版](https://img.shields.io/badge/🚀_免安装试玩-下载单文件_HTML-2ea44f?style=for-the-badge)](https://github.com/AnziiLuo/hqu-ai-factory/releases/tag/v3.0.0)
+
 </div>
 
 ---
